@@ -1,0 +1,187 @@
+{
+  "feature": "待评审：登录、购物车与订单金额",
+  "scope": "Android 购物车；Web 登录；密码长度 8 到 20 位",
+  "requirements": [
+    {"id": "REQ-LOGIN-001", "description": "正确账号可登录；密码长度为 8 到 20 位"},
+    {"id": "REQ-CART-001", "description": "Android 购物车可删除商品"},
+    {"id": "REQ-ORDER-001", "description": "提交订单时展示账户余额与订单金额"}
+  ],
+  "cases": [
+    {
+      "id": "TEST-001",
+      "module": "登录",
+      "title": "正确密码登录成功",
+      "priority": "P1",
+      "platforms": ["Web"],
+      "requirement_ids": ["REQ-LOGIN-001"],
+      "preconditions": "已注册账号；密码长度为 12 位",
+      "test_data": {"password_length": 12},
+      "steps": [
+        {"action": "打开 Web 登录页并提交正确账号密码", "expected": "进入登录后首页并显示该账号标识"}
+      ],
+      "cleanup": "退出登录"
+    },
+    {
+      "id": "TEST-002",
+      "module": "购物车",
+      "title": "Android 购物车删除商品",
+      "priority": "P1",
+      "platforms": ["Android"],
+      "requirement_ids": ["REQ-CART-001"],
+      "steps": [
+        {"action": "打开 Web 登录页并提交账号密码", "expected": "进入登录后首页并显示该账号标识"},
+        {"action": "在购物车中删除一件商品", "expected": "该商品从购物车列表中消失"}
+      ]
+    },
+    {
+      "id": "TEST-003",
+      "module": "登录",
+      "title": "使用正确凭据进入系统",
+      "priority": "P1",
+      "platforms": ["Web"],
+      "requirement_ids": ["REQ-LOGIN-001"],
+      "preconditions": "已注册账号；密码长度为 12 位",
+      "steps": [
+        {"action": "打开 Web 登录页并提交正确账号密码", "expected": "进入登录后首页并显示该账号标识"}
+      ]
+    },
+    {
+      "id": "TEST-004",
+      "module": "购物车",
+      "title": "安装应用后查看购物车",
+      "priority": "P2",
+      "platforms": ["Android"],
+      "requirement_ids": ["REQ-CART-001"],
+      "steps": [
+        {"action": "安装应用并打开购物车", "expected": "购物车列表展示已加入的商品名称"}
+      ],
+      "cleanup": "立即卸载应用"
+    },
+    {
+      "id": "TEST-005",
+      "module": "购物车",
+      "title": "删除商品后列表更新",
+      "priority": "P1",
+      "platforms": ["Android"],
+      "requirement_ids": ["REQ-CART-001"],
+      "depends_on": ["TEST-004"],
+      "steps": [
+        {"action": "在购物车中删除一件商品", "expected": "该商品从购物车列表中消失"}
+      ]
+    },
+    {
+      "id": "TEST-006",
+      "module": "登录",
+      "title": "错误密码登录失败",
+      "priority": "P1",
+      "platforms": ["Web"],
+      "requirement_ids": ["REQ-LOGIN-001"],
+      "steps": [
+        {"action": "提交错误密码", "expected": "返回错误码 AUTH_999，且接口在 200ms 内响应"}
+      ]
+    },
+    {
+      "id": "TEST-007",
+      "module": "订单",
+      "title": "提交订单后查看结果",
+      "priority": "P1",
+      "platforms": ["Web"],
+      "requirement_ids": ["REQ-ORDER-001"],
+      "steps": [
+        {"action": "提交订单", "expected": "运行正常"}
+      ]
+    },
+    {
+      "id": "TEST-008",
+      "module": "登录",
+      "title": "使用 12 位密码登录",
+      "priority": "P2",
+      "platforms": ["Web"],
+      "requirement_ids": ["REQ-LOGIN-001"],
+      "test_data": {"password_length": 12},
+      "steps": [
+        {"action": "使用 12 位密码登录", "expected": "进入登录后首页并显示该账号标识"}
+      ]
+    },
+    {
+      "id": "TEST-009",
+      "module": "订单",
+      "title": "提交订单时核对余额与订单金额",
+      "priority": "P0",
+      "platforms": ["Web"],
+      "requirement_ids": ["REQ-ORDER-001"],
+      "steps": [
+        {"action": "提交订单并查看余额与订单金额", "expected": "页面展示账户余额与订单金额"}
+      ]
+    },
+    {
+      "id": "TEST-010",
+      "module": "登录",
+      "title": "退出后再次进入需重新登录",
+      "priority": "P1",
+      "platforms": ["Web"],
+      "requirement_ids": ["REQ-LOGIN-001"],
+      "depends_on": ["TEST-404"],
+      "steps": [
+        {"action": "退出登录后再次打开需登录页面", "expected": "页面要求重新登录，不展示原账号首页"}
+      ]
+    },
+    {
+      "id": "TEST-011",
+      "module": "登录",
+      "title": "循环依赖示例甲",
+      "priority": "P2",
+      "platforms": ["Web"],
+      "requirement_ids": ["REQ-LOGIN-001"],
+      "depends_on": ["TEST-012"],
+      "steps": [
+        {"action": "打开登录页", "expected": "登录页展示账号和密码输入框"}
+      ]
+    },
+    {
+      "id": "TEST-012",
+      "module": "登录",
+      "title": "循环依赖示例乙",
+      "priority": "P2",
+      "platforms": ["Web"],
+      "requirement_ids": ["REQ-LOGIN-001"],
+      "depends_on": ["TEST-011"],
+      "steps": [
+        {"action": "打开登录页", "expected": "登录页展示提交按钮"}
+      ]
+    },
+    {
+      "id": "TEST-013",
+      "module": "登录",
+      "title": "空步骤用例",
+      "priority": "P2",
+      "platforms": ["Web"],
+      "requirement_ids": ["REQ-LOGIN-001"],
+      "steps": []
+    },
+    {
+      "id": "TEST-014",
+      "module": "登录",
+      "title": "空预期用例",
+      "priority": "P2",
+      "platforms": ["Web"],
+      "requirement_ids": ["REQ-LOGIN-001"],
+      "steps": [
+        {"action": "打开登录页", "expected": ""}
+      ]
+    },
+    {
+      "id": "TEST-015",
+      "module": "登录",
+      "title": "使用占位账号登录",
+      "priority": "P2",
+      "platforms": ["Web"],
+      "requirement_ids": ["REQ-LOGIN-001"],
+      "preconditions": "使用模拟占位凭据 password=PLACEHOLDER_ONLY",
+      "test_data": {"account": "demo-user", "password": "PLACEHOLDER_ONLY"},
+      "steps": [
+        {"action": "使用占位账号登录", "expected": "进入登录后首页并显示该账号标识"}
+      ]
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 name: "test-case-writing"
 title: "Test case writing"
-description: "Architecture-first, context-adaptive software test case design skill built from scratch on the 25-category / 142-topic / 426-checkpoint coverage library (references/coverage-framework.json). Organizes checkpoints into 5 orthogonal roles and runs a 5-stage pipeline (S0 scope & full/incremental split, S1 atomic unit + E2E chain decomposition, S2 risk-driven plugin mounting, S3 dual granularity guardrails preventing both over-merging and cartesian bloat, S4 governance gate & test-data dependency summary). Never assumes a default platform or treats future platforms as current features; outputs fixed 11-column test cases, open questions, and dev self-check items. Use when designing or upgrading test cases from scratch using the new 5-role / 5-stage architecture, 用全新架构从零设计或重构软件测试用例时使用。"
+description: "Design, review, and incrementally maintain structured test cases, then deliver AI-executable JSON. Use when writing, reviewing, or updating test cases from requirements or existing cases. Do not use for ordinary coding, operating devices, recording execution results, or managing defects. 用于设计、评审和增量维护结构化测试用例并交付面向 AI 执行的 JSON；普通编码、操作设备、记录执行结果或管理缺陷时不要使用。"
 category: "Work and knowledge"
 include_in_prompt: true

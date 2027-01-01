@@ -1,66 +1,51 @@
 ---
 name: "test-case-writing"
-description: "Architecture-first, context-adaptive software test case design skill built from scratch on the 25-category / 142-topic / 426-checkpoint coverage library (references/coverage-framework.json). Organizes checkpoints into 5 orthogonal roles and runs a 5-stage pipeline (S0 scope & full/incremental split, S1 atomic unit + E2E chain decomposition, S2 risk-driven plugin mounting, S3 dual granularity guardrails preventing both over-merging and cartesian bloat, S4 governance gate & test-data dependency summary). Never assumes a default platform or treats future platforms as current features; outputs fixed 11-column test cases, open questions, and dev self-check items. Use when designing or upgrading test cases from scratch using the new 5-role / 5-stage architecture, 用全新架构从零设计或重构软件测试用例时使用。"
+description: "Design, review, and incrementally maintain structured test cases, then deliver AI-executable JSON. Use when writing, reviewing, or updating test cases from requirements or existing cases. Do not use for ordinary coding, operating devices, recording execution results, or managing defects. 用于设计、评审和增量维护结构化测试用例并交付面向 AI 执行的 JSON；普通编码、操作设备、记录执行结果或管理缺陷时不要使用。"
 ---
-# 测试用例架构设计（5 角色正交 + 5 阶段流水线）
 
-## 一、定位与核心原则
+# 测试用例编写
 
-从 0 设计的跨项目通用、自适应测试用例设计技能，内置完整 **25 大类 / 142 主题 / 426 检查点** 候选知识库（`references/coverage-framework.json`）与架构手册（`references/architecture-guide.md`）。给材料即出成稿，存放位置按当次指令执行；未指定时交付在当前工作目录并告知路径。
+本技能只做四件事：测试用例设计、测试用例评审、测试用例增量维护、输出面向 AI 自动化执行的结构化 JSON。
 
-- **不预设平台与测试形态**：结合项目上下文、输入材料与已有记忆动态识别实际平台（APP、H5、Web、PWA、桌面客户端、纯后端接口等）与测试重心；**绝不把未来或未涉及的平台当作当前已有功能**。
-- **信息缺失分级处理**：
-  - **阻断级缺失**（不知测哪些平台、核心业务规则完全空白）→ 先向需求方确认再动笔；
-  - **非阻断级缺失**（局部文案、错误码、次要交互未明）→ 不停工，正常成稿并将缺口写入「待澄清清单」且关联受影响用例编号。
-- **候选知识库按需组合**：25 大类 JSON 重构为 **5 个正交角色**（被测对象 1 类、场景与输入引擎 3 类、插件式专项库 18 类、预期验证器 2 类、治理门禁 1 类），按适用性与风险动态挂载，双向卡死「写太粗」与「写太水」。
+职责止于测试设计及其结构化交付。设备操作、执行、记录、汇总和缺陷管理交给独立执行 Agent 或宿主 AI。
 
-## 二、输入审查
+## 按任务读取
 
-支持需求文档、UI 设计稿、接口文档/契约、原型图、已有用例文件、口述或文字说明，任意一种或多种皆可。
+| 任务 | 读取 |
+| --- | --- |
+| 简单设计或补字段 | `references/case-format.md`；需要时再读对应专项 |
+| 正式设计 / 补漏 | `references/case-format.md`、`references/task-modes.md`、`references/coverage-rules.md`；复杂规则再读 `references/design-methods.md`、`references/risk-and-priority.md`、`references/architecture-guide.md` |
+| 评审 | `references/case-format.md`、`references/task-modes.md` |
+| 增量维护 | `references/incremental-design.md`、`references/case-format.md` |
+| 规则冲突 | `references/conflict-resolution.md` |
+| 专项 | `references/specializations/` |
+| 检查点抽取 | `python3 scripts/query_framework.py --role R3 --category 金额与数值计算` |
+| 格式样例 | `examples/` |
 
-- **有 UI 设计稿必先看稿**：实际核对设计稿中的布局、文案、状态与交互细节，不得凭文字脑补；缺失或冲突记入待澄清清单。
-- **有接口文档必核契约**：按契约覆盖方法路径、请求头、字段约束、鉴权、错误码、幂等、分页筛选与限流边界；不一致记入待澄清清单。
-- **以材料为据**：缺失、冲突或不可判定的点全部入待澄清清单，不脑补假规则。
+知识库当前为 **34 个一级分类、184 个二级主题、659 个三级检查点、877 个唯一节点**。
 
-## 三、5 阶段强制执行流水线（S0–S4）
+## 三条路径
 
-动笔前先阅读 `references/architecture-guide.md` 与 `references/coverage-framework.json`，严格按以下顺序执行：
+1. **设计用例**：默认写出用户项目中的 `test-cases.json` 并运行 `python3 scripts/validate_cases.py test-cases.json`。用户要求仅会话展示时不写文件。
+2. **评审用例**：默认只读，不改原文件，不新建 `test-cases.json`。仅当用户明确要求修改时才写。
+3. **增量维护**：只读保护原输入，不擅自覆盖同名文件。新结果写入新文件或用户指定路径。
 
-1. **S0 · 上下文定界与模式分流**
-   - 确认当次真实平台范围、测试重心与 N/A 边界（阻断级缺失先问，不预设默认平台）。
-   - 分流模式：**全量新需求/大版本**走完整 S1–S4；**增量变更/回归**先做变更影响面分析，拆出「新增/改动点」与「受影响存量回归面」，严格只追加新编号不改旧记录。
-2. **S1 · 双清单原子化拆解**
-   - 基于「测试对象」将输入拆成两张清单：**单点原子单元清单**（对齐 PRD 每个独立功能点/编号、有稿页面、核心接口、后台任务与数据上报点）+ **跨模块端到端主链路清单**（跨模块/多角色闭环联动）。
-3. **S2 · 风险分级与插件挂载**
-   - 为每个单元和链路标定高/中/低风险，从 18 类插件式专项库按实际平台与特性挂载检查点：高风险挂全套（功能+异常边界+安全 6 大攻击面+接口契约+数据完整性+弱网/可靠性），中低风险逐级收敛；每个模块必用**错误推测法**收底至少落 1 条。
-4. **S3 · 双向颗粒度红线实例化**
-   - **防太粗（下限）**：一用例一主判定点；**禁止合并红线**——不同优先级/失败后果、不同归属专项（功能/UI兼容/接口性能/安全）、不同独立页面或接口、需逐项核销的安全攻击面或数据上报点，严禁硬塞成一条大用例；高风险单元须拆出主干、异常边界、安全/权限、弱网/数据一致性独立用例。
-   - **防太水（上限）**：禁无关维度笛卡尔积；同类无效输入按等价类代表值合并；多参数用正交两两组合 + 高风险手工补点；未涉及平台零混入；清库/直改 DB/服务端故障注入桩等极端不可执行兜底剥离至「研发单测与代码自查项」。
-5. **S4 · 治理门禁与交付汇总**
-   - 按「用例记录与覆盖审查」过 7 项硬门禁，交付时在统计页/汇报中一并汇总**前置测试数据与环境依赖清单**（所需角色/账号态、样本数据、外部配置）。
+不要写入本 Skill 安装目录。
 
-## 四、产出结构与固定 11 列标准
+## 任务模式
 
-一次交付包含三部分（交付为 XLSX 时按 4 个工作表组织：`测试用例`、`统计`、`待澄清清单`、`研发单测与代码自查项`；`统计` 页附实际平台/N/A 说明与前置测试数据/环境依赖汇总）：
+全量设计、增量设计、冒烟测试、回归测试、专项测试、缺陷回归、用例评审、覆盖补充。
 
-- `测试用例` 固定 **11 列与顺序**：`用例编号`、`所属模块`、`用例标题`、`优先级`、`前置条件`、`测试步骤`、`执行方式`、`期待结果`、`测试结果`、`归属专项`、`执行备注`。
-  - `用例编号`：`TEST-001` 起连续三位或以上序号。
-  - `所属模块`：尽量对齐 PRD 功能模块/编号，便于单点查漏与回归追踪。
-  - `用例标题`：保留完整准确的业务原意，不乱缩词，不加层级前缀。
-  - `执行方式`：仅 `AI 执行` 或 `人工执行`（标人工执行须在前置条件注明原因）。
-  - `测试结果`：新写一律填 `未执行`。
-  - `归属专项`：通用为 `功能`、`UI/兼容`、`接口/性能`、`安全`（团队可按需映射，不硬编码内部成员名）。
-  - `执行备注`：可留空或记需求追踪点/接口路径/性能判定口径/待澄清编号。
-- **步骤与结果严格可判定**：逐条编号、一一对应、两边行数 100% 相等；期待结果写清可观察输出、数值、状态变化、接口码、副作用或清理恢复，禁用「正常显示」等模糊词。
-- **优先级（P0–P3）**：按失败后果定级——P0 致命（崩溃、无法登录、主流程不通、数据错乱/丢失、资损、高危安全越权/泄露）；P1 严重；P2 一般；P3 轻微。全套 P0 > 30% 或单模块 > 50% 须复核压实。
-- **待澄清用例**：照常编写并关联待澄清清单，未确认部分标「待澄清」，澄清前不计入可执行覆盖。
+## 设计流程
 
-## 五、交付前硬门禁（任何一项不过不交付）
+正式设计走 S0–S4：定界 → 拆解 → 适用性/风险/深度/可执行性 → 实例化 → 覆盖审查。评审和增量维护不重跑无关全套设计。
 
-1. 已基于上下文与记忆完成平台定界（阻断级缺失已先确认，未预设默认平台），未涉及/未来平台零混入且已在说明中注 N/A。
-2. 已核对 `references/coverage-framework.json` 25 大类候选知识库，S1 双清单（单点原子单元 + 跨模块端到端链路）覆盖无遗漏。
-3. 严守双向颗粒度红线：无违反「禁止合并红线」的粗颗粒用例，无机械笛卡尔积水用例；极端不可执行兜底已剥离至「研发单测与代码自查项」。
-4. 有 UI 设计稿已实际看稿、有接口文档已核契约；安全 6 大通用攻击面已下沉到高风险功能点；每个模块至少 1 条错误推测法用例。
-5. 优先级按失败后果定级，P0 占比符合阈值；每条 `测试步骤` 与 `期待结果` 逐条编号、行数 100% 相等且全部可判定。
-6. 11 列字段与顺序无误，`人工执行` 均注原因，性能用例写明判定口径或标观察项。
-7. 交付汇报给出核心数字（总数、P0 条数及占比、各专项分布、实际平台与 N/A 说明、待澄清项数）及**前置测试数据与环境依赖汇总**。
+## 红线
+
+- 不虚构阈值、超时、重试、错误码、接口字段、SLA、文案或平台。
+- 每步预期必须可观察，禁止“运行正常”“符合预期”一类模糊判定。
+- 不因真机平台默认改成人工执行；自动化条件只在确有必要时写入 `execution_requirements`。
+- 不默认生成 Playwright/Appium/XPath/CSS 脚本。
+- 不保存真实凭据，不操作真实生产环境，不自动安装依赖。
+- 失效历史用例不得留在当前可执行 `cases` 中。
+- 不覆盖用户原文件，不删除未知业务信息，不复用已有编号。

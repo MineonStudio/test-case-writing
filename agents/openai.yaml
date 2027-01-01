@@ -1,0 +1,6 @@
+interface:
+  display_name: "测试用例编写"
+  short_description: "设计、评审并增量维护结构化测试用例"
+  default_prompt: "Use $test-case-writing to design structured test cases and save test-cases.json when the user wants a file; if the user asks only for review, inspect the original file read-only and do not create or overwrite test-cases.json unless the user explicitly asks to edit."
+policy:
+  allow_implicit_invocation: true

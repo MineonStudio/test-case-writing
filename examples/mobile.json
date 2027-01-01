@@ -1,0 +1,108 @@
+{
+  "feature": "省流量开关",
+  "scope": "Android 与 iOS 行为一致则合并设计；仅本机，不跨设备同步",
+  "requirements": [
+    {"id": "REQ-SAVE-001", "description": "新安装后开关默认关闭"},
+    {"id": "REQ-SAVE-002", "description": "打开后重启仍保持开启"},
+    {"id": "REQ-SAVE-003", "description": "关闭后重启仍保持关闭"},
+    {"id": "REQ-SAVE-004", "description": "覆盖升级后保留旧值"},
+    {"id": "REQ-SAVE-005", "description": "文案为省流量，开启后显示已开启，关闭后隐藏"},
+    {"id": "REQ-SAVE-006", "description": "两台设备状态相互独立"}
+  ],
+  "cases": [
+    {
+      "id": "TEST-001",
+      "module": "省流量开关",
+      "title": "新安装后省流量开关默认关闭并展示约定文案",
+      "priority": "P1",
+      "platforms": ["Android", "iOS"],
+      "requirement_ids": ["REQ-SAVE-001", "REQ-SAVE-005"],
+      "preconditions": "对应平台真机一台；当前未安装应用；准备当前安装包",
+      "steps": [
+        {"action": "全新安装并打开应用", "expected": "应用可进入设置页"},
+        {"action": "查看省流量开关", "expected": "开关文案为「省流量」，开关为关闭，且不展示「已开启」"}
+      ],
+      "execution_requirements": {"environment": "Android 或 iOS 真机", "capabilities": ["device", "install", "screenshot"]},
+      "evidence": "设置页开关截图",
+      "cleanup": "本组用例完成后再卸载本次新装应用；后续依赖本安装的用例完成前保持安装"
+    },
+    {
+      "id": "TEST-002",
+      "module": "省流量开关",
+      "title": "开启省流量后重启应用仍保持开启",
+      "priority": "P1",
+      "platforms": ["Android", "iOS"],
+      "requirement_ids": ["REQ-SAVE-002", "REQ-SAVE-005"],
+      "depends_on": ["TEST-001"],
+      "preconditions": "应用已安装；开关当前为关闭",
+      "steps": [
+        {"action": "打开省流量开关", "expected": "开关变为开启，并展示「已开启」"},
+        {"action": "完全退出并重新启动应用后再次进入设置页", "expected": "开关仍为开启，并展示「已开启」"}
+      ],
+      "cleanup": "将开关恢复为关闭"
+    },
+    {
+      "id": "TEST-003",
+      "module": "省流量开关",
+      "title": "关闭省流量后重启应用仍保持关闭",
+      "priority": "P1",
+      "platforms": ["Android", "iOS"],
+      "requirement_ids": ["REQ-SAVE-003", "REQ-SAVE-005"],
+      "preconditions": "应用已安装；先将开关置于开启，作为本用例初始态",
+      "steps": [
+        {"action": "确认开关当前为开启并展示「已开启」", "expected": "开关为开启，并展示「已开启」"},
+        {"action": "关闭省流量开关", "expected": "开关变为关闭，且「已开启」隐藏"},
+        {"action": "完全退出并重新启动应用后再次进入设置页", "expected": "开关仍为关闭，且「已开启」保持隐藏"}
+      ],
+      "cleanup": "将开关恢复为开启，回到本用例开始前的初始态"
+    },
+    {
+      "id": "TEST-004",
+      "module": "省流量开关",
+      "title": "覆盖升级后保留开启状态",
+      "priority": "P1",
+      "platforms": ["Android", "iOS"],
+      "requirement_ids": ["REQ-SAVE-004"],
+      "preconditions": "真机已安装旧包且开关为开启；准备新包",
+      "steps": [
+        {"action": "确认旧包中开关为开启", "expected": "旧包设置页开关为开启并展示「已开启」"},
+        {"action": "用新包覆盖安装并打开设置页", "expected": "开关仍为开启并展示「已开启」"}
+      ],
+      "cleanup": "将开关恢复为升级前的开启状态；不卸载用户原装应用，不删除用户数据"
+    },
+    {
+      "id": "TEST-005",
+      "module": "省流量开关",
+      "title": "覆盖升级后保留关闭状态",
+      "priority": "P1",
+      "platforms": ["Android", "iOS"],
+      "requirement_ids": ["REQ-SAVE-004"],
+      "preconditions": "真机已安装旧包且开关为关闭；准备新包",
+      "steps": [
+        {"action": "确认旧包中开关为关闭", "expected": "旧包设置页开关为关闭且不展示「已开启」"},
+        {"action": "用新包覆盖安装并打开设置页", "expected": "开关仍为关闭且不展示「已开启」"}
+      ],
+      "cleanup": "将开关恢复为升级前的关闭状态；不卸载用户原装应用，不删除用户数据"
+    },
+    {
+      "id": "TEST-006",
+      "module": "省流量开关",
+      "title": "两台设备上的开关状态相互独立",
+      "priority": "P1",
+      "platforms": ["Android", "iOS"],
+      "requirement_ids": ["REQ-SAVE-006"],
+      "preconditions": "同一平台两台真机均已安装目标应用；账号是否关联尚未确认",
+      "steps": [
+        {"action": "分别打开设备甲与设备乙设置页，确认两台设备开关初始均为关闭并记录初始态", "expected": "设备甲与设备乙开关均为关闭，且均不展示「已开启」"},
+        {"action": "仅在设备甲开启省流量开关", "expected": "设备甲开关为开启并展示「已开启」"},
+        {"action": "在设备乙重新进入设置页查看省流量开关", "expected": "设备乙开关仍为关闭，且未出现「已开启」"}
+      ],
+      "cleanup": "将设备甲开关恢复为关闭",
+      "notes": "账号是否跨设备关联待澄清，不把本机重装当作跨设备证据"
+    }
+  ],
+  "clarifications": [
+    {"id": "Q-001", "description": "跨设备独立性验证时，两台设备是否使用同一账号未说明", "requirement_ids": ["REQ-SAVE-006"]}
+  ],
+  "residual_risks": ["真机操作未在本次设计阶段执行；不得以单端结果替代双端验收"]
+}

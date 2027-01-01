@@ -1,0 +1,110 @@
+{
+  "feature": "Web 商城结算运费",
+  "scope": "仅 Web；会员优惠后满 120.00 元免运费，否则运费 8.00 元，精确到分",
+  "requirements": [
+    {"id": "REQ-SHIP-001", "description": "会员优惠后满 120.00 元免运费，否则收取 8.00 元"},
+    {"id": "REQ-SHIP-002", "description": "非会员不享受免运费"}
+  ],
+  "cases": [
+    {
+      "id": "TEST-001",
+      "module": "结算运费",
+      "title": "会员优惠后 99.99 元收取运费 8.00 元",
+      "priority": "P1",
+      "platforms": ["Web"],
+      "requirement_ids": ["REQ-SHIP-001"],
+      "preconditions": "Web 结算页；会员账号；优惠后应付 99.99 元",
+      "test_data": {"member": true, "payable_after_discount": "99.99"},
+      "steps": [
+        {"action": "打开结算页并查看运费与应付总额", "expected": "优惠后商品金额为 99.99 元，运费为 8.00 元，含运费应付总额为 107.99 元"}
+      ],
+      "assertions": [{"target": "运费", "equals": "8.00", "unit": "元"}]
+    },
+    {
+      "id": "TEST-002",
+      "module": "结算运费",
+      "title": "会员优惠后 119.99 元收取运费 8.00 元",
+      "priority": "P1",
+      "platforms": ["Web"],
+      "requirement_ids": ["REQ-SHIP-001"],
+      "preconditions": "Web 结算页；会员账号；优惠后应付 119.99 元",
+      "test_data": {"member": true, "payable_after_discount": "119.99"},
+      "steps": [
+        {"action": "打开结算页并查看运费与应付总额", "expected": "优惠后商品金额为 119.99 元，运费为 8.00 元，含运费应付总额为 127.99 元"}
+      ],
+      "assertions": [{"target": "运费", "equals": "8.00", "unit": "元"}]
+    },
+    {
+      "id": "TEST-003",
+      "module": "结算运费",
+      "title": "会员优惠后 120.00 元免运费",
+      "priority": "P0",
+      "platforms": ["Web"],
+      "requirement_ids": ["REQ-SHIP-001"],
+      "preconditions": "Web 结算页；会员账号；优惠后应付 120.00 元",
+      "test_data": {"member": true, "payable_after_discount": "120.00"},
+      "steps": [
+        {"action": "打开结算页并查看运费与应付总额", "expected": "优惠后商品金额为 120.00 元，运费为 0.00 元，含运费应付总额为 120.00 元"}
+      ],
+      "assertions": [{"target": "运费", "equals": "0.00", "unit": "元"}]
+    },
+    {
+      "id": "TEST-004",
+      "module": "结算运费",
+      "title": "会员优惠后 120.01 元免运费",
+      "priority": "P1",
+      "platforms": ["Web"],
+      "requirement_ids": ["REQ-SHIP-001"],
+      "preconditions": "Web 结算页；会员账号；优惠后应付 120.01 元",
+      "test_data": {"member": true, "payable_after_discount": "120.01"},
+      "steps": [
+        {"action": "打开结算页并查看运费与应付总额", "expected": "优惠后商品金额为 120.01 元，运费为 0.00 元，含运费应付总额为 120.01 元"}
+      ],
+      "assertions": [{"target": "运费", "equals": "0.00", "unit": "元"}]
+    },
+    {
+      "id": "TEST-005",
+      "module": "结算运费",
+      "title": "会员优惠后 100.00 元按新门槛收取运费 8.00 元",
+      "priority": "P1",
+      "platforms": ["Web"],
+      "requirement_ids": ["REQ-SHIP-001"],
+      "preconditions": "Web 结算页；会员账号；优惠后应付 100.00 元",
+      "test_data": {"member": true, "payable_after_discount": "100.00"},
+      "steps": [
+        {"action": "打开结算页并查看运费与应付总额", "expected": "优惠后商品金额为 100.00 元，运费为 8.00 元，含运费应付总额为 108.00 元"}
+      ],
+      "assertions": [{"target": "运费", "equals": "8.00", "unit": "元"}]
+    },
+    {
+      "id": "TEST-006",
+      "module": "结算运费",
+      "title": "会员优惠前满 120 但优惠后 119.99 元仍收取运费",
+      "priority": "P0",
+      "platforms": ["Web"],
+      "requirement_ids": ["REQ-SHIP-001"],
+      "preconditions": "Web 结算页；会员账号；优惠前商品金额 130.00 元，优惠金额 10.01 元",
+      "test_data": {"member": true, "amount_before_discount": "130.00", "discount": "10.01", "payable_after_discount": "119.99"},
+      "steps": [
+        {"action": "核对优惠前商品金额、优惠金额与优惠后商品金额", "expected": "优惠后商品金额显示 119.99 元"},
+        {"action": "查看运费与含运费应付总额", "expected": "运费为 8.00 元，含运费应付总额为 127.99 元"}
+      ],
+      "assertions": [{"target": "运费", "equals": "8.00", "unit": "元"}]
+    },
+    {
+      "id": "TEST-007",
+      "module": "结算运费",
+      "title": "非会员 150.00 元仍收取运费 8.00 元",
+      "priority": "P1",
+      "platforms": ["Web"],
+      "requirement_ids": ["REQ-SHIP-002"],
+      "preconditions": "Web 结算页；非会员；应付 150.00 元",
+      "test_data": {"member": false, "payable_after_discount": "150.00"},
+      "steps": [
+        {"action": "以非会员进入结算页并查看运费", "expected": "优惠后商品金额为 150.00 元，运费为 8.00 元，含运费应付总额为 158.00 元"}
+      ],
+      "assertions": [{"target": "运费", "equals": "8.00", "unit": "元"}]
+    }
+  ],
+  "residual_risks": ["未覆盖其他浏览器；未提供优惠叠加规则"]
+}

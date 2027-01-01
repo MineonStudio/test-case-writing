@@ -1,0 +1,77 @@
+name: validate
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Syntax check
+        run: python3 -m py_compile scripts/query_framework.py scripts/validate_cases.py tests/*.py
+      - name: Metadata, scenarios, and stale references
+        run: |
+          python3 - <<'PY'
+          import json, re
+          from pathlib import Path
+          skill = Path("SKILL.md").read_text(encoding="utf-8")
+          assert skill.startswith("---")
+          assert "name:" in skill and "description:" in skill
+          openai = Path("agents/openai.yaml").read_text(encoding="utf-8")
+          assert "review" in openai and "read-only" in openai
+          assert "do not create or overwrite test-cases.json" in openai
+          skill_yaml = Path("skill.yaml").read_text(encoding="utf-8")
+          assert "Design, review, and incrementally maintain" in skill_yaml
+          scenarios = json.loads(Path("evals/scenarios.json").read_text(encoding="utf-8"))
+          ids = [item["id"] for item in scenarios["scenarios"]]
+          assert len(ids) == 22 and len(set(ids)) == 22
+          modes = {item["task_mode"] for item in scenarios["scenarios"]}
+          assert modes == {"全量设计", "增量设计", "冒烟测试", "回归测试", "专项测试", "缺陷回归", "用例评审", "覆盖补充"}
+          blob = json.dumps(scenarios, ensure_ascii=False)
+          for banned in ("执行实例", "执行矩阵", "11 列", "统计页", "当前轮次结果初始化未执行"):
+              assert banned not in blob, banned
+          stale = re.compile(r"(writing-standard\.md|delivery-standard\.md|asset-management\.md|scripts/(validate_run|summarize_run|export_xlsx|export_csv|query_cases|select_regression|migrate_asset)\.py)")
+          for path in Path(".").rglob("*"):
+              if not path.is_file() or ".git" in path.parts or path.suffix.lower() not in {".md", ".json", ".yaml", ".yml", ".py"}:
+                  continue
+              if path.as_posix() == "references/coverage-framework.json":
+                  continue
+              text = path.read_text(encoding="utf-8")
+              assert not stale.search(text), path
+          PY
+      - name: Validate examples and host-eval files
+        run: |
+          python3 scripts/validate_cases.py examples/web.json
+          python3 scripts/validate_cases.py examples/api.json
+          python3 scripts/validate_cases.py examples/mobile.json
+          python3 scripts/validate_cases.py examples/incremental.json
+          python3 scripts/validate_cases.py evals/host-eval/01-static-page.json
+          python3 scripts/validate_cases.py evals/host-eval/05-incremental-history-input.json
+          python3 - <<'PY'
+          import json, subprocess, sys
+          proc = subprocess.run(
+              [sys.executable, "scripts/validate_cases.py", "evals/host-eval/06-review-input.json", "--json"],
+              capture_output=True,
+              text=True,
+          )
+          assert proc.returncode != 0, proc.stdout + proc.stderr
+          report = json.loads(proc.stdout)
+          assert report["ok"] is False, report
+          assert report["errors"] >= 4, report
+          findings = report["findings"]
+          error_codes = {item["code"] for item in findings if item["level"] == "ERROR"}
+          warning_codes = {item["code"] for item in findings if item["level"] == "WARNING"}
+          assert "STEP_EMPTY" in error_codes, findings
+          assert "DEPENDS" in error_codes, findings
+          assert "SECRET" in warning_codes, findings
+          assert "VAGUE_EXPECTED" in warning_codes, findings
+          PY
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Confirm worktree clean
+        run: git status --porcelain && test -z "$(git status --porcelain)"
