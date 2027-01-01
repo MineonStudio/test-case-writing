@@ -43,9 +43,12 @@ def main(argv=None):
         applicability = (cat.get("defaults") or {}).get("applicability", "")
         if args.platform:
             plat = args.platform.lower()
-            if plat in {"api", "backend", "纯后端"} and "ui" in cat.get("name", "").lower():
+            name = cat.get("name", "")
+            client_only = {"客户端安装卸载", "客户端生命周期", "客户端性能专项", "跨端同步"}
+            ui_only = {"UI测试", "易用性测试"}
+            if plat in {"api", "backend", "纯后端"} and (name in client_only or name in ui_only):
                 continue
-            if plat in {"web"} and cat.get("name") in {"客户端安装卸载", "客户端生命周期", "客户端性能专项"}:
+            if plat in {"web"} and name in client_only:
                 continue
         for topic in cat.get("topics") or []:
             for cp in topic.get("checkpoints") or []:

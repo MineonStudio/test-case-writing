@@ -5,7 +5,7 @@ JSON 是唯一权威结构化数据源，Schema 见 `schemas/test-cases.schema.j
 ## 文件组织
 
 - 小项目：单个 `test-assets.json`
-- 大项目：`test-assets/metadata.json` + 分模块 cases，但对外校验前应能汇总为同一逻辑资产
+- 大项目：当前完整实现以单文件 JSON 资产为准。多文件目录事务加载与跨文件锁尚未实现，属于后续规划。
 - 资产放在用户项目目录，不放进 Skill 仓库
 
 ## 关键对象

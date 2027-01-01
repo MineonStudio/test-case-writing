@@ -9,6 +9,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = ROOT / "scripts" / "validate_cases.py"
 SAMPLES = ROOT / "evals" / "samples"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from helpers import formal_asset  # noqa: E402
+from validate_cases import MAIN_COLUMNS  # noqa: E402
 
 
 def run(path):
@@ -25,7 +28,8 @@ def base_case(**overrides):
         "优先级": "P0",
         "前置条件": "已注册账号",
         "测试步骤": "1. 打开登录页\n2. 输入正确账号密码并提交",
-        "执行方式": "AI 执行",
+        "执行方式": "人工执行",
+        "execution_reason": "需人工核对",
         "期待结果": "1. 登录页展示账号和密码输入框\n2. 进入登录后首页，并显示该账号标识",
         "测试结果": "未执行",
         "归属专项": "功能",
@@ -37,14 +41,24 @@ def base_case(**overrides):
 
 class CaseValidatorTests(unittest.TestCase):
     def write(self, payload):
+        data = formal_asset()
+        if "cases" in payload:
+            data["cases"] = payload["cases"]
+            data["execution_plans"][0]["selected_case_ids"] = [c.get("用例编号") or c.get("case_id") for c in payload["cases"]]
+            data["stats"] = {}
+        if "stats" in payload:
+            data["stats"].update(payload["stats"])
+        for key in ("historical_cases", "change_relations", "platform_matrix", "task_mode", "requirement_matrix"):
+            if key in payload:
+                data[key] = payload[key]
         tmp = tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8")
-        json.dump(payload, tmp, ensure_ascii=False)
+        json.dump(data, tmp, ensure_ascii=False)
         tmp.close()
         self.addCleanup(lambda: Path(tmp.name).unlink(missing_ok=True))
         return Path(tmp.name)
 
     def test_normal_input(self):
-        path = self.write({"cases": [base_case()], "stats": {"用例总数": 1, "P0条数": 1}})
+        path = self.write({"cases": [base_case()], "stats": {"用例总数": 1}})
         code, report = run(path)
         self.assertEqual(code, 0, report)
         self.assertTrue(report["ok"])
@@ -114,16 +128,15 @@ class CaseValidatorTests(unittest.TestCase):
         payload = {
             "cases": [base_case(**{"执行方式": "人工执行", "前置条件": "真机，需人工执行"})],
             "platform_matrix": [
-                {"用例编号": "TEST-001", "平台": "iOS", "执行结果": "未执行"},
-                {"用例编号": "TEST-001", "平台": "Android", "执行结果": "未执行"},
+                {"用例编号": "TEST-001", "平台": "Web", "执行结果": "未执行"},
             ],
-            "stats": {"用例总数": 1, "测试用例数": 1, "计划执行实例数": 2, "P0条数": 1},
+            "stats": {"用例总数": 1, "计划执行实例数": 1},
         }
         path = self.write(payload)
         code, report = run(path)
         self.assertEqual(code, 0, report)
 
-        payload["stats"]["计划执行实例数"] = 1
+        payload["stats"] = {"计划执行实例数": 9}
         path = self.write(payload)
         code, report = run(path)
         self.assertEqual(code, 1)
@@ -141,12 +154,13 @@ class CaseValidatorTests(unittest.TestCase):
     def test_csv_normal(self):
         tmp = tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False, encoding="utf-8", newline="")
         case = base_case()
-        tmp.write(",".join(case.keys()) + "\n")
-        tmp.write(",".join('"' + str(v).replace('"', '""') + '"' for v in case.values()) + "\n")
+        tmp.write(",".join(MAIN_COLUMNS) + "\n")
+        tmp.write(",".join('"' + str(case.get(c, "")).replace('"', '""') + '"' for c in MAIN_COLUMNS) + "\n")
         tmp.close()
         self.addCleanup(lambda: Path(tmp.name).unlink(missing_ok=True))
         code, report = run(Path(tmp.name))
-        self.assertEqual(code, 0, report)
+        self.assertEqual(report.get("status"), "PARTIAL", report)
+        self.assertEqual(report.get("errors"), 0, report)
 
     def test_xlsx_missing_dependency_or_ok(self):
         try:

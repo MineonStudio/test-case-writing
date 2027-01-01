@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""One-click local checks for the skill repository."""
+"""One-click local checks. Does not modify tracked files."""
 from __future__ import annotations
 
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -9,13 +10,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def run(args):
+def run(args, env=None):
     print("+", " ".join(args))
-    proc = subprocess.run(args, cwd=str(ROOT))
+    proc = subprocess.run(args, cwd=str(ROOT), env=env)
     return proc.returncode
 
 
 def main():
+    env = os.environ.copy()
+    env["TCW_REPORT_OUT"] = "/tmp/tcw-stdlib-report.json"
     cmds = [
         [sys.executable, "scripts/validate_framework.py"],
         [sys.executable, "scripts/validate_cases.py", "evals/samples/scenario-a-web-mall-incremental.json"],
@@ -25,8 +28,13 @@ def main():
     ]
     code = 0
     for cmd in cmds:
-        if run(cmd) != 0:
+        if run(cmd, env=env) != 0:
             code = 1
+    dirty = subprocess.run(["git", "status", "--porcelain"], cwd=str(ROOT), capture_output=True, text=True)
+    if dirty.stdout.strip():
+        print("worktree dirty:")
+        print(dirty.stdout)
+        code = 1
     return code
 
 

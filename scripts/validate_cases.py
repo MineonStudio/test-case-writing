@@ -19,7 +19,6 @@ from asset_lib import (  # noqa: E402
     MAIN_COLUMNS,
     add,
     load_json_file,
-    normalize_asset,
     validate_asset,
 )
 
@@ -94,7 +93,7 @@ def load_xlsx(path: Path, findings):
             for row in rows:
                 first = row[0].strip() if row else ""
                 if first in {"统计项", "需求覆盖矩阵", "变更关系", "多平台执行矩阵", "前置测试数据与环境依赖"}:
-                    section = first
+                    section = "stats" if first == "统计项" else first
                     headers = []
                     continue
                 if section == "stats" and len(row) >= 2 and first and first != "统计项":
