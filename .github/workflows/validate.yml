@@ -33,6 +33,7 @@ jobs:
           assert workflow["count"] == 11, workflow
           assert len(results) == 127, len(results)
           assert len(set(results)) == 127
+          assert all(item.get("detail") for item in results.values())
           PY
       - name: Confirm worktree clean
         run: git status --porcelain && test -z "$(git status --porcelain)"
@@ -70,6 +71,9 @@ jobs:
           missing = [f"EXPORT-{i:03d}" for i in range(1, 13) if results.get(f"EXPORT-{i:03d}", {}).get("status") != "PASS"]
           assert not missing, missing
           assert len(results) == 127
+          assert all(item.get("detail") for item in results.values())
+          workflow = json.loads(Path("/tmp/excel-workflow-results.json").read_text())
+          assert workflow["count"] == 11
           PY
       - name: Confirm worktree clean
         run: git status --porcelain && test -z "$(git status --porcelain)"
@@ -78,4 +82,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: excel-reports
-          path: /tmp/excel-test-report.json
+          path: |
+            /tmp/excel-test-report.json
+            /tmp/excel-workflow-results.json

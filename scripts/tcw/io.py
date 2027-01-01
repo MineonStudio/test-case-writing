@@ -75,7 +75,9 @@ class AssetLock:
         self.lock_path.parent.mkdir(parents=True, exist_ok=True)
         self.fh = open(self.lock_path, "a+", encoding="utf-8")
         if fcntl is None:
-            return self
+            self.fh.close()
+            self.fh = None
+            raise AssetError("file locking unavailable; refusing unsafe concurrent write")
         deadline = time.time() + self.timeout
         while True:
             try:

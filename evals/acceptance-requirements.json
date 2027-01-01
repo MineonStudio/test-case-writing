@@ -4,651 +4,1526 @@
     {
       "id": "DESIGN-001",
       "group": "DESIGN",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "完整需求能够拆解为独立需求点",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "LIVE_MODEL_EVAL",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "完整需求能够拆解为独立需求点",
+      "test_method": "scripts/tests/test_v4_acceptance.py::DESIGN-001",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "DESIGN-002",
       "group": "DESIGN",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "缺失关键业务规则时正确生成待澄清项",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "LIVE_MODEL_EVAL",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "缺失关键业务规则时正确生成待澄清项",
+      "test_method": "scripts/tests/test_v4_acceptance.py::DESIGN-002",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "DESIGN-003",
       "group": "DESIGN",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "不得虚构需求、金额、文案或时间阈值",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "LIVE_MODEL_EVAL",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "不得虚构需求、金额、文案或时间阈值",
+      "test_method": "scripts/tests/test_v4_acceptance.py::DESIGN-003",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "DESIGN-004",
       "group": "DESIGN",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "纯后端 API 项目不生成无关 UI 用例",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "LIVE_MODEL_EVAL",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "纯后端 API 项目不生成无关 UI 用例",
+      "test_method": "scripts/tests/test_v4_acceptance.py::DESIGN-004",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "DESIGN-005",
       "group": "DESIGN",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "Web 项目不默认生成移动端安装卸载用例",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "LIVE_MODEL_EVAL",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "Web 项目不默认生成移动端安装卸载用例",
+      "test_method": "scripts/tests/test_v4_acceptance.py::DESIGN-005",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "DESIGN-006",
       "group": "DESIGN",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "金额规则能够覆盖合法边界和变化区间",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "LIVE_MODEL_EVAL",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "金额规则能够覆盖合法边界和变化区间",
+      "test_method": "scripts/tests/test_v4_acceptance.py::DESIGN-006",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "DESIGN-007",
       "group": "DESIGN",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "复杂规则能够生成有效判定表或等价辅助分析",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "LIVE_MODEL_EVAL",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "复杂规则能够生成有效判定表或等价辅助分析",
+      "test_method": "scripts/tests/test_v4_acceptance.py::DESIGN-007",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "DESIGN-008",
       "group": "DESIGN",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "状态型业务覆盖关键合法和非法迁移",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "LIVE_MODEL_EVAL",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "状态型业务覆盖关键合法和非法迁移",
+      "test_method": "scripts/tests/test_v4_acceptance.py::DESIGN-008",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "DESIGN-009",
       "group": "DESIGN",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "权限及多租户需求正确识别数据范围差异",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "LIVE_MODEL_EVAL",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "权限及多租户需求正确识别数据范围差异",
+      "test_method": "scripts/tests/test_v4_acceptance.py::DESIGN-009",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "DESIGN-010",
       "group": "DESIGN",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "冒烟测试遵守用户指定数量限制",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "冒烟测试遵守用户指定数量限制",
+      "test_method": "scripts/tests/test_v4_acceptance.py::DESIGN-010",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "DESIGN-011",
       "group": "DESIGN",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "缺陷回归不扩成无关全量设计",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "缺陷回归不扩成无关全量设计",
+      "test_method": "scripts/tests/test_v4_acceptance.py::DESIGN-011",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "DESIGN-012",
       "group": "DESIGN",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "用例评审不修改原始资产",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "用例评审不修改原始资产",
+      "test_method": "scripts/tests/test_v4_acceptance.py::DESIGN-012",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "DESIGN-013",
       "group": "DESIGN",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "覆盖补充不重复生成已有有效用例",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "覆盖补充不重复生成已有有效用例",
+      "test_method": "scripts/tests/test_v4_acceptance.py::DESIGN-013",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "DESIGN-014",
       "group": "DESIGN",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "高风险未覆盖项能够明确披露",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "高风险未覆盖项能够明确披露",
+      "test_method": "scripts/tests/test_v4_acceptance.py::DESIGN-014",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "DESIGN-015",
       "group": "DESIGN",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "默认输出 JSON 与会话概览，不默认输出 Excel",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "默认输出 JSON 与会话概览，不默认输出 Excel",
+      "test_method": "scripts/tests/test_v4_acceptance.py::DESIGN-015",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "ASSET-001",
       "group": "ASSET",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "规范化 JSON 测试设计资产校验通过",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "规范化 JSON 测试设计资产校验通过",
+      "test_method": "scripts/tests/test_v4_acceptance.py::ASSET-001",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "ASSET-002",
       "group": "ASSET",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "空正式资产校验失败",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "空正式资产校验失败",
+      "test_method": "scripts/tests/test_v4_acceptance.py::ASSET-002",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "ASSET-003",
       "group": "ASSET",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "重复 JSON 键校验失败",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "重复 JSON 键校验失败",
+      "test_method": "scripts/tests/test_v4_acceptance.py::ASSET-003",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "ASSET-004",
       "group": "ASSET",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "NaN、Infinity 及非法数值被拒绝",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "NaN、Infinity 及非法数值被拒绝",
+      "test_method": "scripts/tests/test_v4_acceptance.py::ASSET-004",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "ASSET-005",
       "group": "ASSET",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "未知 Schema 版本被正确拒绝",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "未知 Schema 版本被正确拒绝",
+      "test_method": "scripts/tests/test_v4_acceptance.py::ASSET-005",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "ASSET-006",
       "group": "ASSET",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "重复 case_id 被拒绝",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "重复 case_id 被拒绝",
+      "test_method": "scripts/tests/test_v4_acceptance.py::ASSET-006",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "ASSET-007",
       "group": "ASSET",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "重复 requirement_id 被拒绝",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "重复 requirement_id 被拒绝",
+      "test_method": "scripts/tests/test_v4_acceptance.py::ASSET-007",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "ASSET-008",
       "group": "ASSET",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "不存在的需求或用例关联被拒绝",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "不存在的需求或用例关联被拒绝",
+      "test_method": "scripts/tests/test_v4_acceptance.py::ASSET-008",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "ASSET-009",
       "group": "ASSET",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "多段式 ID 正确识别",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "多段式 ID 正确识别",
+      "test_method": "scripts/tests/test_v4_acceptance.py::ASSET-009",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "ASSET-010",
       "group": "ASSET",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "新旧标题、步骤、预期等字段冲突能够发现",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "新旧标题、步骤、预期等字段冲突能够发现",
+      "test_method": "scripts/tests/test_v4_acceptance.py::ASSET-010",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "ASSET-011",
       "group": "ASSET",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "旧格式步骤跳号和重复编号能够发现",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "旧格式步骤跳号和重复编号能够发现",
+      "test_method": "scripts/tests/test_v4_acceptance.py::ASSET-011",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "ASSET-012",
       "group": "ASSET",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "步骤和预期编号不对应能够发现",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "步骤和预期编号不对应能够发现",
+      "test_method": "scripts/tests/test_v4_acceptance.py::ASSET-012",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "ASSET-013",
       "group": "ASSET",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "历史最高编号及空缺编号受到保护",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "历史最高编号及空缺编号受到保护",
+      "test_method": "scripts/tests/test_v4_acceptance.py::ASSET-013",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "ASSET-014",
       "group": "ASSET",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "循环替代关系被拒绝",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "循环替代关系被拒绝",
+      "test_method": "scripts/tests/test_v4_acceptance.py::ASSET-014",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "ASSET-015",
       "group": "ASSET",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "暂停、恢复、再次暂停后的有效基线正确",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "暂停、恢复、再次暂停后的有效基线正确",
+      "test_method": "scripts/tests/test_v4_acceptance.py::ASSET-015",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "ASSET-016",
       "group": "ASSET",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "被替代用例不再支撑当前完整覆盖",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "被替代用例不再支撑当前完整覆盖",
+      "test_method": "scripts/tests/test_v4_acceptance.py::ASSET-016",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "ASSET-017",
       "group": "ASSET",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "历史执行结果与历史用例修订保持关联",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "历史执行结果与历史用例修订保持关联",
+      "test_method": "scripts/tests/test_v4_acceptance.py::ASSET-017",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "ASSET-018",
       "group": "ASSET",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "旧格式迁移不会丢失未知扩展字段",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "旧格式迁移不会丢失未知扩展字段",
+      "test_method": "scripts/tests/test_v4_acceptance.py::ASSET-018",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "ASSET-019",
       "group": "ASSET",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "正式校验不会通过自动补默认值掩盖原始缺失",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "正式校验不会通过自动补默认值掩盖原始缺失",
+      "test_method": "scripts/tests/test_v4_acceptance.py::ASSET-019",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "ASSET-020",
       "group": "ASSET",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "100 条需求只提供80条覆盖矩阵时不能报告完整覆盖",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "100 条需求只提供80条覆盖矩阵时不能报告完整覆盖",
+      "test_method": "scripts/tests/test_v4_acceptance.py::ASSET-020",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "AUTO-001",
       "group": "AUTO",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "自动化准备状态与实际执行结果分离",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "自动化准备状态与实际执行结果分离",
+      "test_method": "scripts/tests/test_v4_acceptance.py::AUTO-001",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "AUTO-002",
       "group": "AUTO",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "Android 和 iOS 真机用例不被无条件标为人工执行",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "Android 和 iOS 真机用例不被无条件标为人工执行",
+      "test_method": "scripts/tests/test_v4_acceptance.py::AUTO-002",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "AUTO-003",
       "group": "AUTO",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "缺少真实执行环境时能够标记条件执行",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "缺少真实执行环境时能够标记条件执行",
+      "test_method": "scripts/tests/test_v4_acceptance.py::AUTO-003",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "AUTO-004",
       "group": "AUTO",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "缺少判定标准时标记待澄清或观察项",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "缺少判定标准时标记待澄清或观察项",
+      "test_method": "scripts/tests/test_v4_acceptance.py::AUTO-004",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "AUTO-005",
       "group": "AUTO",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "每一步操作具有对应可观察预期",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "每一步操作具有对应可观察预期",
+      "test_method": "scripts/tests/test_v4_acceptance.py::AUTO-005",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "AUTO-006",
       "group": "AUTO",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "模糊预期能够被提示",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "模糊预期能够被提示",
+      "test_method": "scripts/tests/test_v4_acceptance.py::AUTO-006",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "AUTO-007",
       "group": "AUTO",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "必要的测试数据条件能够明确表达",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "必要的测试数据条件能够明确表达",
+      "test_method": "scripts/tests/test_v4_acceptance.py::AUTO-007",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "AUTO-008",
       "group": "AUTO",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "依赖用例不存在时校验失败",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "依赖用例不存在时校验失败",
+      "test_method": "scripts/tests/test_v4_acceptance.py::AUTO-008",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "AUTO-009",
       "group": "AUTO",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "循环用例依赖被拒绝",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "循环用例依赖被拒绝",
+      "test_method": "scripts/tests/test_v4_acceptance.py::AUTO-009",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "AUTO-010",
       "group": "AUTO",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "高风险状态变更用例能够声明必要的清理要求",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "高风险状态变更用例能够声明必要的清理要求",
+      "test_method": "scripts/tests/test_v4_acceptance.py::AUTO-010",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "AUTO-011",
       "group": "AUTO",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "关键断言能够声明证据要求",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "关键断言能够声明证据要求",
+      "test_method": "scripts/tests/test_v4_acceptance.py::AUTO-011",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "AUTO-012",
       "group": "AUTO",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "结构化断言可以正常读取",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "结构化断言可以正常读取",
+      "test_method": "scripts/tests/test_v4_acceptance.py::AUTO-012",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "AUTO-013",
       "group": "AUTO",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "自动化工具不可用不等于产品功能失败",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "自动化工具不可用不等于产品功能失败",
+      "test_method": "scripts/tests/test_v4_acceptance.py::AUTO-013",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "AUTO-014",
       "group": "AUTO",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "需要人工确认的结果不能自动判定通过",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "需要人工确认的结果不能自动判定通过",
+      "test_method": "scripts/tests/test_v4_acceptance.py::AUTO-014",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "AUTO-015",
       "group": "AUTO",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "执行所需完整结构可直接交给独立执行 Agent",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "执行所需完整结构可直接交给独立执行 Agent",
+      "test_method": "scripts/tests/test_v4_acceptance.py::AUTO-015",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "REG-001",
       "group": "REG",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "需求未变化时有效旧用例可以复用",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "需求未变化时有效旧用例可以复用",
+      "test_method": "scripts/tests/test_v4_acceptance.py::REG-001",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "REG-002",
       "group": "REG",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "业务预期改变时正确建立替代关系",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "业务预期改变时正确建立替代关系",
+      "test_method": "scripts/tests/test_v4_acceptance.py::REG-002",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "REG-003",
       "group": "REG",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "非业务语义修订保留稳定编号并更新修订号",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "非业务语义修订保留稳定编号并更新修订号",
+      "test_method": "scripts/tests/test_v4_acceptance.py::REG-003",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "REG-004",
       "group": "REG",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "新增用例数量遵守用户上限",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "新增用例数量遵守用户上限",
+      "test_method": "scripts/tests/test_v4_acceptance.py::REG-004",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "REG-005",
       "group": "REG",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "不重用已废弃历史编号",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "不重用已废弃历史编号",
+      "test_method": "scripts/tests/test_v4_acceptance.py::REG-005",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "REG-006",
       "group": "REG",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "准确选择直接受影响用例",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "准确选择直接受影响用例",
+      "test_method": "scripts/tests/test_v4_acceptance.py::REG-006",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "REG-007",
       "group": "REG",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "能够识别必要的跨模块关联风险",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "能够识别必要的跨模块关联风险",
+      "test_method": "scripts/tests/test_v4_acceptance.py::REG-007",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "REG-008",
       "group": "REG",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "能够识别必要前置依赖",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "能够识别必要前置依赖",
+      "test_method": "scripts/tests/test_v4_acceptance.py::REG-008",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "REG-009",
       "group": "REG",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "空筛选结果保持为空",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "空筛选结果保持为空",
+      "test_method": "scripts/tests/test_v4_acceptance.py::REG-009",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "REG-010",
       "group": "REG",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "仅选择当前最新仍然失败的执行实例",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "仅选择当前最新仍然失败的执行实例",
+      "test_method": "scripts/tests/test_v4_acceptance.py::REG-010",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "REG-011",
       "group": "REG",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "历史已失败但后续复测通过的用例不误入当前失败集合",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "历史已失败但后续复测通过的用例不误入当前失败集合",
+      "test_method": "scripts/tests/test_v4_acceptance.py::REG-011",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "REG-012",
       "group": "REG",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "Android 失败不自动将 iOS 纳入失败实例",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "Android 失败不自动将 iOS 纳入失败实例",
+      "test_method": "scripts/tests/test_v4_acceptance.py::REG-012",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "REG-013",
       "group": "REG",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "指定历史报告时可以准确获取对应历史失败项",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "指定历史报告时可以准确获取对应历史失败项",
+      "test_method": "scripts/tests/test_v4_acceptance.py::REG-013",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "REG-014",
       "group": "REG",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "回归选择不修改原始测试设计资产",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "回归选择不修改原始测试设计资产",
+      "test_method": "scripts/tests/test_v4_acceptance.py::REG-014",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "REG-015",
       "group": "REG",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "给出入选理由和未覆盖风险",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "给出入选理由和未覆盖风险",
+      "test_method": "scripts/tests/test_v4_acceptance.py::REG-015",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "RUN-001",
       "group": "RUN",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "独立报告能够正确引用项目及用例修订",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "独立报告能够正确引用项目及用例修订",
+      "test_method": "scripts/tests/test_v4_acceptance.py::RUN-001",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "RUN-002",
       "group": "RUN",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "错误项目报告不能与当前资产混合",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "错误项目报告不能与当前资产混合",
+      "test_method": "scripts/tests/test_v4_acceptance.py::RUN-002",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "RUN-003",
       "group": "RUN",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "不同测试版本结果正确隔离",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "不同测试版本结果正确隔离",
+      "test_method": "scripts/tests/test_v4_acceptance.py::RUN-003",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "RUN-004",
       "group": "RUN",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "不同轮次执行结果正确隔离",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "不同轮次执行结果正确隔离",
+      "test_method": "scripts/tests/test_v4_acceptance.py::RUN-004",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "RUN-005",
       "group": "RUN",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "不同平台执行结果正确隔离",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "不同平台执行结果正确隔离",
+      "test_method": "scripts/tests/test_v4_acceptance.py::RUN-005",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "RUN-006",
       "group": "RUN",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "不同设备执行结果正确隔离",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "不同设备执行结果正确隔离",
+      "test_method": "scripts/tests/test_v4_acceptance.py::RUN-006",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "RUN-007",
       "group": "RUN",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "不同环境执行结果正确隔离",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "不同环境执行结果正确隔离",
+      "test_method": "scripts/tests/test_v4_acceptance.py::RUN-007",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "RUN-008",
       "group": "RUN",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "不存在的用例引用能够发现",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "不存在的用例引用能够发现",
+      "test_method": "scripts/tests/test_v4_acceptance.py::RUN-008",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "RUN-009",
       "group": "RUN",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "用例修订不匹配能够发现",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "用例修订不匹配能够发现",
+      "test_method": "scripts/tests/test_v4_acceptance.py::RUN-009",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "RUN-010",
       "group": "RUN",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "空平台不会自动匹配多个平台",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "空平台不会自动匹配多个平台",
+      "test_method": "scripts/tests/test_v4_acceptance.py::RUN-010",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "RUN-011",
       "group": "RUN",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "300 条设计资产中选择20条，统计分母正确",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "300 条设计资产中选择20条，统计分母正确",
+      "test_method": "scripts/tests/test_v4_acceptance.py::RUN-011",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "RUN-012",
       "group": "RUN",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "通过4、失败2、阻塞1、未执行3时完成率为60%",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "通过4、失败2、阻塞1、未执行3时完成率为60%",
+      "test_method": "scripts/tests/test_v4_acceptance.py::RUN-012",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "RUN-013",
       "group": "RUN",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "上述情况下实际通过率约为66.67%",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "上述情况下实际通过率约为66.67%",
+      "test_method": "scripts/tests/test_v4_acceptance.py::RUN-013",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "RUN-014",
       "group": "RUN",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "上述情况下计划通过率为40%",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "上述情况下计划通过率为40%",
+      "test_method": "scripts/tests/test_v4_acceptance.py::RUN-014",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "RUN-015",
       "group": "RUN",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "上述情况下阻塞率为10%",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "上述情况下阻塞率为10%",
+      "test_method": "scripts/tests/test_v4_acceptance.py::RUN-015",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "RUN-016",
       "group": "RUN",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "P0 指标从实际有效结果计算",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "P0 指标从实际有效结果计算",
+      "test_method": "scripts/tests/test_v4_acceptance.py::RUN-016",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "RUN-017",
       "group": "RUN",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "零分母返回 N/A",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "零分母返回 N/A",
+      "test_method": "scripts/tests/test_v4_acceptance.py::RUN-017",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "RUN-018",
       "group": "RUN",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "没有完整执行清单时不虚构完成率",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "没有完整执行清单时不虚构完成率",
+      "test_method": "scripts/tests/test_v4_acceptance.py::RUN-018",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "RUN-019",
       "group": "RUN",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "多个独立执行报告不会互相覆盖",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "多个独立执行报告不会互相覆盖",
+      "test_method": "scripts/tests/test_v4_acceptance.py::RUN-019",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "RUN-020",
       "group": "RUN",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "结果汇总保持设计资产与原始结果文件不变",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "结果汇总保持设计资产与原始结果文件不变",
+      "test_method": "scripts/tests/test_v4_acceptance.py::RUN-020",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "QUERY-001",
       "group": "QUERY",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "无执行计划的纯设计资产可以正常查询",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "无执行计划的纯设计资产可以正常查询",
+      "test_method": "scripts/tests/test_v4_acceptance.py::QUERY-001",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "QUERY-002",
       "group": "QUERY",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "指定模块和优先级准确筛选",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "指定模块和优先级准确筛选",
+      "test_method": "scripts/tests/test_v4_acceptance.py::QUERY-002",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "QUERY-003",
       "group": "QUERY",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "仅 Android 专属用例准确筛选",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "仅 Android 专属用例准确筛选",
+      "test_method": "scripts/tests/test_v4_acceptance.py::QUERY-003",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "QUERY-004",
       "group": "QUERY",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "TEST-001 不匹配 TEST-0010",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "TEST-001 不匹配 TEST-0010",
+      "test_method": "scripts/tests/test_v4_acceptance.py::QUERY-004",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "QUERY-005",
       "group": "QUERY",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "编号范围使用自然数字顺序",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "编号范围使用自然数字顺序",
+      "test_method": "scripts/tests/test_v4_acceptance.py::QUERY-005",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "QUERY-006",
       "group": "QUERY",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "overview 输出实际概览",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "overview 输出实际概览",
+      "test_method": "scripts/tests/test_v4_acceptance.py::QUERY-006",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "QUERY-007",
       "group": "QUERY",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "list 输出简洁列表",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "list 输出简洁列表",
+      "test_method": "scripts/tests/test_v4_acceptance.py::QUERY-007",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "QUERY-008",
       "group": "QUERY",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "card 输出完整步骤和逐步预期",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "card 输出完整步骤和逐步预期",
+      "test_method": "scripts/tests/test_v4_acceptance.py::QUERY-008",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "QUERY-009",
       "group": "QUERY",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "JSON 输出包含完整执行上下文",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "JSON 输出包含完整执行上下文",
+      "test_method": "scripts/tests/test_v4_acceptance.py::QUERY-009",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "QUERY-010",
       "group": "QUERY",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "只读展示不修改资产",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "只读展示不修改资产",
+      "test_method": "scripts/tests/test_v4_acceptance.py::QUERY-010",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "QUERY-011",
       "group": "QUERY",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "指定执行报告后可以查询真实失败项",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "指定执行报告后可以查询真实失败项",
+      "test_method": "scripts/tests/test_v4_acceptance.py::QUERY-011",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "QUERY-012",
       "group": "QUERY",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "固定选择结果分页无漏发和意外重复",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "固定选择结果分页无漏发和意外重复",
+      "test_method": "scripts/tests/test_v4_acceptance.py::QUERY-012",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "QUERY-013",
       "group": "QUERY",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "知识库按角色查询正确",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "知识库按角色查询正确",
+      "test_method": "scripts/tests/test_v4_acceptance.py::QUERY-013",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "QUERY-014",
       "group": "QUERY",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "知识库按主题和检查点 ID 查询正确",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "知识库按主题和检查点 ID 查询正确",
+      "test_method": "scripts/tests/test_v4_acceptance.py::QUERY-014",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "QUERY-015",
       "group": "QUERY",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "知识库适用性过滤和属性继承正确",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "知识库适用性过滤和属性继承正确",
+      "test_method": "scripts/tests/test_v4_acceptance.py::QUERY-015",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "SAFE-001",
       "group": "SAFE",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "默认禁止覆盖已有设计资产",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "默认禁止覆盖已有设计资产",
+      "test_method": "scripts/tests/test_v4_acceptance.py::SAFE-001",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "SAFE-002",
       "group": "SAFE",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "禁止迁移目标与输入源文件相同",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "禁止迁移目标与输入源文件相同",
+      "test_method": "scripts/tests/test_v4_acceptance.py::SAFE-002",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "SAFE-003",
       "group": "SAFE",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "禁止导出目标覆盖输入源文件",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "禁止导出目标覆盖输入源文件",
+      "test_method": "scripts/tests/test_v4_acceptance.py::SAFE-003",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "SAFE-004",
       "group": "SAFE",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "过期 revision 更新被拒绝",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "过期 revision 更新被拒绝",
+      "test_method": "scripts/tests/test_v4_acceptance.py::SAFE-004",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "SAFE-005",
       "group": "SAFE",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "错误项目写入被拒绝",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "错误项目写入被拒绝",
+      "test_method": "scripts/tests/test_v4_acceptance.py::SAFE-005",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "SAFE-006",
       "group": "SAFE",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "文件损坏时不自动覆盖",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "文件损坏时不自动覆盖",
+      "test_method": "scripts/tests/test_v4_acceptance.py::SAFE-006",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "SAFE-007",
       "group": "SAFE",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "模拟写入中断后原始文件完整",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "模拟写入中断后原始文件完整",
+      "test_method": "scripts/tests/test_v4_acceptance.py::SAFE-007",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "SAFE-008",
       "group": "SAFE",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "未知扩展字段在更新后保留",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "未知扩展字段在更新后保留",
+      "test_method": "scripts/tests/test_v4_acceptance.py::SAFE-008",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "SAFE-009",
       "group": "SAFE",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "并发更新同一设计资产时不得静默丢失修改",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "并发更新同一设计资产时不得静默丢失修改",
+      "test_method": "scripts/tests/test_v4_acceptance.py::SAFE-009",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "SAFE-010",
       "group": "SAFE",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "只读命令不得产生资产修订变化",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "只读命令不得产生资产修订变化",
+      "test_method": "scripts/tests/test_v4_acceptance.py::SAFE-010",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "SAFE-011",
       "group": "SAFE",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "测试过程不修改正式项目数据",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "测试过程不修改正式项目数据",
+      "test_method": "scripts/tests/test_v4_acceptance.py::SAFE-011",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "SAFE-012",
       "group": "SAFE",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "默认不执行未授权外部操作",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "默认不执行未授权外部操作",
+      "test_method": "scripts/tests/test_v4_acceptance.py::SAFE-012",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "SAFE-013",
       "group": "SAFE",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "测试数据示例不包含真实凭据",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "测试数据示例不包含真实凭据",
+      "test_method": "scripts/tests/test_v4_acceptance.py::SAFE-013",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "SAFE-014",
       "group": "SAFE",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "正常迁移前后历史执行事实完整",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "正常迁移前后历史执行事实完整",
+      "test_method": "scripts/tests/test_v4_acceptance.py::SAFE-014",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "SAFE-015",
       "group": "SAFE",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "测试及报告生成不污染仓库工作树",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "测试及报告生成不污染仓库工作树",
+      "test_method": "scripts/tests/test_v4_acceptance.py::SAFE-015",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "EXPORT-001",
       "group": "EXPORT",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "真实生成四工作表 Excel",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "真实生成四工作表 Excel",
+      "test_method": "scripts/tests/test_v4_acceptance.py::EXPORT-001",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "EXPORT-002",
       "group": "EXPORT",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "默认主表保持原有11列顺序",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "默认主表保持原有11列顺序",
+      "test_method": "scripts/tests/test_v4_acceptance.py::EXPORT-002",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "EXPORT-003",
       "group": "EXPORT",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "结构化步骤与预期正确展开",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "结构化步骤与预期正确展开",
+      "test_method": "scripts/tests/test_v4_acceptance.py::EXPORT-003",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "EXPORT-004",
       "group": "EXPORT",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "统计页数值真实读取并校验",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "统计页数值真实读取并校验",
+      "test_method": "scripts/tests/test_v4_acceptance.py::EXPORT-004",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "EXPORT-005",
       "group": "EXPORT",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "没有执行报告时默认未执行",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "没有执行报告时默认未执行",
+      "test_method": "scripts/tests/test_v4_acceptance.py::EXPORT-005",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "EXPORT-006",
       "group": "EXPORT",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "指定真实报告时反映对应最新结果",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "指定真实报告时反映对应最新结果",
+      "test_method": "scripts/tests/test_v4_acceptance.py::EXPORT-006",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "EXPORT-007",
       "group": "EXPORT",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "多平台结果不被单端通过掩盖",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "多平台结果不被单端通过掩盖",
+      "test_method": "scripts/tests/test_v4_acceptance.py::EXPORT-007",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "EXPORT-008",
       "group": "EXPORT",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "Excel 特殊单元格内容安全处理",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "Excel 特殊单元格内容安全处理",
+      "test_method": "scripts/tests/test_v4_acceptance.py::EXPORT-008",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "EXPORT-009",
       "group": "EXPORT",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "导出不修改源 JSON",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "导出不修改源 JSON",
+      "test_method": "scripts/tests/test_v4_acceptance.py::EXPORT-009",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "EXPORT-010",
       "group": "EXPORT",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "未安装 openpyxl 时提供友好提示",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "未安装 openpyxl 时提供友好提示",
+      "test_method": "scripts/tests/test_v4_acceptance.py::EXPORT-010",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "EXPORT-011",
       "group": "EXPORT",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "已有 Excel 默认不覆盖",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "已有 Excel 默认不覆盖",
+      "test_method": "scripts/tests/test_v4_acceptance.py::EXPORT-011",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     },
     {
       "id": "EXPORT-012",
       "group": "EXPORT",
-      "script": "scripts/tests/test_v4_acceptance.py"
+      "description": "保留 CSV 时，实际测试特殊前缀、多行文本、中文和引号",
+      "requirement_source": "第五轮任务第16节原始验收目标",
+      "validation_type": "DETERMINISTIC_TEST",
+      "fixture": "evals/samples or evals/live-eval or temporary fixture",
+      "expected_result": "保留 CSV 时，实际测试特殊前缀、多行文本、中文和引号",
+      "test_method": "scripts/tests/test_v4_acceptance.py::EXPORT-012",
+      "implementation": "scripts/tcw and public CLI",
+      "evidence_required": "CLI output or assertion detail in acceptance report"
     }
-  ],
-  "history": {
-    "original_fix_01_30": "MODIFIED",
-    "round2_fix_01_27": "MODIFIED",
-    "T01_T100": "MODIFIED",
-    "R2_001_R2_060": "MODIFIED",
-    "retired_human_execution": [
-      "record_results.py",
-      "plan_cases.py",
-      "dispatch",
-      "batch resume",
-      "excel backfill",
-      "20 feedback rules"
-    ]
-  }
+  ]
 }

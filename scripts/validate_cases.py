@@ -84,8 +84,13 @@ def load_delivery(path: Path, findings):
     suffix = path.suffix.lower()
     if suffix == ".json":
         data = load_json_file(path)
-        if isinstance(data, list):
-            return {"cases": data, "columns": MAIN_COLUMNS, "completeness": "PARTIAL"}
+        if not isinstance(data, dict):
+            add(findings, "ERROR", "SCHEMA", "formal JSON root must be an object")
+            return None
+        if "completeness" in data and data.get("completeness") not in {None, "FULL"}:
+            add(findings, "ERROR", "INVALID_COMPLETENESS", "formal JSON cannot lower validation via completeness")
+        data = dict(data)
+        data["completeness"] = "FULL"
         return data
     if suffix == ".csv":
         return load_csv(path, findings)
@@ -96,18 +101,22 @@ def load_delivery(path: Path, findings):
 
 
 def validate_cases(data, findings):
-    completeness = "FULL"
-    if isinstance(data, dict):
-        completeness = data.get("completeness") or "FULL"
-        version = str(data.get("schema_version") or "")
-        if version in LEGACY_SCHEMA:
-            add(findings, "ERROR", "LEGACY_SCHEMA", "3.x assets must be migrated with scripts/migrate_asset.py before formal validation")
-            return
+    if not isinstance(data, dict):
+        add(findings, "ERROR", "SCHEMA", "formal JSON root must be an object")
+        return
+    completeness = data.get("completeness") or "FULL"
+    if completeness not in {"FULL", "PARTIAL"}:
+        add(findings, "ERROR", "INVALID_COMPLETENESS", f"unsupported completeness: {completeness}")
+        return
+    version = str(data.get("schema_version") or "")
+    if completeness == "FULL" and version in LEGACY_SCHEMA:
+        add(findings, "ERROR", "LEGACY_SCHEMA", "3.x assets must be migrated with scripts/migrate_asset.py before formal validation")
+        return
     if completeness == "PARTIAL":
-        if isinstance(data, dict) and data.get("columns") and data.get("columns") != MAIN_COLUMNS:
+        if data.get("columns") and data.get("columns") != MAIN_COLUMNS:
             add(findings, "ERROR", "COLUMNS", "main columns/order mismatch")
         return
-    validate_design_asset(data, findings, completeness=completeness)
+    validate_design_asset(data, findings, completeness="FULL")
 
 
 def build_report(path, findings, completeness="FULL"):

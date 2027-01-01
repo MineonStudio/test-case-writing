@@ -1,0 +1,40 @@
+{
+  "schema_version": "4.0.0",
+  "metadata": {"project_id": "PROJ-LIVE-API", "asset_revision": 1, "platforms": ["API"], "task_mode": "全量设计", "scope": "优惠券查询接口"},
+  "requirements": [
+    {"requirement_id": "REQ-CPN-001", "title": "按券码查询返回状态与面额", "source": "现场需求", "module": "优惠券接口", "risk_level": "高", "scope": "API", "confirm_status": "已确认", "requirement_version": "v1"},
+    {"requirement_id": "REQ-CPN-002", "title": "未知券码返回未找到且不创建记录", "source": "现场需求", "module": "优惠券接口", "risk_level": "中", "scope": "API", "confirm_status": "已确认", "requirement_version": "v1"}
+  ],
+  "cases": [
+    {
+      "case_id": "TEST-001", "case_revision": 1, "module": "优惠券接口", "title": "查询已存在券码返回状态和面额", "priority": "P0",
+      "preconditions": "测试环境已准备一张状态为可用、面额为10.00的券", "requirement_ids": ["REQ-CPN-001"], "design_status": "可执行", "lifecycle_status": "新增",
+      "applicable_platforms": ["API"], "risk_level": "高", "depends_on": [],
+      "test_data": {"coupon_code": "fixture-coupon-available"},
+      "execution": {"preferred_method": "AI", "readiness": "AI_CONDITIONAL", "reason": "需要已授权的测试 API 调用能力", "required_capabilities": ["http"], "required_environment": "测试 API", "required_permissions": ["调用测试接口"]},
+      "evidence_requirements": ["请求与响应正文"], "cleanup": "不修改券状态",
+      "steps": [
+        {"index": 1, "action": "使用已存在券码调用查询接口", "expected": "响应表示查询成功"},
+        {"index": 2, "action": "核对响应中的状态和面额", "expected": "状态为可用，面额为10.00", "assertions": [{"type": "displayed_value", "target": "面额", "operator": "equals", "value": "10.00"}]}
+      ]
+    },
+    {
+      "case_id": "TEST-002", "case_revision": 1, "module": "优惠券接口", "title": "查询未知券码不创建记录", "priority": "P1",
+      "preconditions": "测试环境不存在该券码", "requirement_ids": ["REQ-CPN-002"], "design_status": "可执行", "lifecycle_status": "新增",
+      "applicable_platforms": ["API"], "depends_on": [], "test_data": {"coupon_code": "fixture-coupon-missing"},
+      "execution": {"preferred_method": "AI", "readiness": "AI_CONDITIONAL", "reason": "需要已授权的测试 API 调用能力", "required_capabilities": ["http"], "required_environment": "测试 API", "required_permissions": ["调用测试接口"]},
+      "evidence_requirements": ["响应正文与随后再次查询结果"], "cleanup": "确认未新增券记录",
+      "steps": [
+        {"index": 1, "action": "使用未知券码调用查询接口", "expected": "响应表示未找到"},
+        {"index": 2, "action": "再次查询同一券码", "expected": "仍然未找到，没有新增可用券"}
+      ]
+    }
+  ],
+  "requirement_matrix": [
+    {"需求编号": "REQ-CPN-001", "需求来源": "现场需求", "所属模块": "优惠券接口", "独立需求点": "按券码查询返回状态与面额", "测试对象": "查询接口", "风险等级": "高", "适用测试专项": "接口测试", "关联用例编号": "TEST-001", "覆盖状态": "已覆盖", "未覆盖原因": "", "待澄清项编号": ""},
+    {"需求编号": "REQ-CPN-002", "需求来源": "现场需求", "所属模块": "优惠券接口", "独立需求点": "未知券码返回未找到且不创建记录", "测试对象": "查询接口", "风险等级": "中", "适用测试专项": "接口测试", "关联用例编号": "TEST-002", "覆盖状态": "已覆盖", "未覆盖原因": "", "待澄清项编号": ""}
+  ],
+  "clarifications": [],
+  "residual_risks": ["未提供错误码枚举，未把具体错误码写成确定预期"],
+  "stats": {"需求总数": 2, "已确认适用需求数": 2, "已完整覆盖需求数": 2, "部分覆盖需求数": 0, "未覆盖需求数": 0, "待澄清需求数": 0, "不适用需求数": 0, "需求设计覆盖率": "100%", "可执行需求覆盖率": "100%", "高风险需求完整覆盖率": "100%"}
+}

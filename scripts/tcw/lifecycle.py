@@ -22,7 +22,17 @@ def next_case_id(asset, prefix="TEST"):
                 nums.append(int(tail))
             except ValueError:
                 pass
-    return f"{prefix}-{(max(nums) + 1) if nums else 1:03d}"
+    nxt = (max(nums) + 1) if nums else 1
+    width = 3
+    for cid in all_known_ids(asset):
+        if cid.startswith(prefix + "-"):
+            tail = cid.split("-")[-1]
+            if tail.isdigit():
+                width = max(width, len(tail)) if prefix == "TEST" else len(tail)
+    if prefix != "TEST":
+        width = max((len(cid.split("-")[-1]) for cid in all_known_ids(asset) if cid.startswith(prefix + "-") and cid.split("-")[-1].isdigit()), default=1)
+        return f"{prefix}-{nxt}"
+    return f"{prefix}-{nxt:0{width}d}"
 
 
 def restore_to_baseline(asset, case_id):

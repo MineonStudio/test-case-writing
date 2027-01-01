@@ -141,6 +141,10 @@ def validate_design_asset(data, findings, completeness="FULL"):
         if not isinstance(data.get("cases"), list) or not data.get("cases"):
             add(findings, "ERROR", "EMPTY_CASES", "empty case list")
             return
+        if not isinstance(data.get("requirements"), list) or not data.get("requirements"):
+            add(findings, "ERROR", "TRACE", "formal asset requires an independent requirements list")
+        if not isinstance(data.get("requirement_matrix"), list) or not data.get("requirement_matrix"):
+            add(findings, "ERROR", "TRACE", "formal asset requires a requirement matrix")
 
     cases = data.get("cases") or []
     ids = []
@@ -165,13 +169,30 @@ def validate_design_asset(data, findings, completeness="FULL"):
             add(findings, "ERROR", "READINESS", f"{cid} invalid readiness")
         if ready == "MANUAL_ONLY" and not text(execution.get("reason") or case.get("execution_reason")).strip():
             add(findings, "ERROR", "MANUAL_REASON", f"{cid} MANUAL_ONLY requires reason")
-        steps = case.get("steps") or []
-        indexes = [s.get("index") for s in steps]
+        steps = case.get("steps")
+        if completeness == "FULL" and (not isinstance(steps, list) or not steps):
+            add(findings, "ERROR", "STEP_EMPTY", f"{cid} requires at least one executable step")
+            steps = steps if isinstance(steps, list) else []
+        steps = steps or []
+        indexes = []
+        for step in steps:
+            if not isinstance(step, dict):
+                add(findings, "ERROR", "STEP_NUMBERING", f"{cid} step is not an object")
+                continue
+            idx = step.get("index")
+            if not isinstance(idx, int) or isinstance(idx, bool) or idx < 1:
+                add(findings, "ERROR", "STEP_NUMBERING", f"{cid} step index invalid")
+            indexes.append(idx)
+            if not text(step.get("action")).strip() or not text(step.get("expected")).strip():
+                add(findings, "ERROR", "STEP_EMPTY", f"{cid} empty step content")
+            for assertion in step.get("assertions") or []:
+                if not isinstance(assertion, dict) or not text(assertion.get("type")) or "value" not in assertion:
+                    add(findings, "ERROR", "ASSERTION", f"{cid} assertion structure invalid")
         if steps and indexes != list(range(1, len(steps) + 1)):
             add(findings, "ERROR", "STEP_NUMBERING", f"{cid} steps index invalid")
         for step in steps:
-            if not text(step.get("action")).strip() or not text(step.get("expected")).strip():
-                add(findings, "ERROR", "STEP_EMPTY", f"{cid} empty step content")
+            if not isinstance(step, dict):
+                continue
             expected = text(step.get("expected"))
             if any(v in expected for v in VAGUE_EXPECTED) and len(expected) <= 8:
                 add(findings, "WARNING", "VAGUE_EXPECTED", f"{cid} vague expected result", deterministic=False)
@@ -182,8 +203,22 @@ def validate_design_asset(data, findings, completeness="FULL"):
             basis = set(split_ids(case.get("requirement_ids")))
             linked = any(cid in split_ids(row.get("关联用例编号") or row.get("case_ids")) for row in data.get("requirement_matrix") or [])
             notes = text(case.get("notes") or case.get("执行备注"))
-            if not basis and not linked:
-                add(findings, "ERROR", "TRACE", f"{cid} missing trace basis")
+            if not basis:
+                add(findings, "ERROR", "TRACE", f"{cid} missing requirement_ids")
+            req_set = {text(r.get("requirement_id")) for r in data.get("requirements") or []}
+            for rid in basis:
+                if rid not in req_set:
+                    add(findings, "ERROR", "BAD_REF", f"{cid} references missing requirement {rid}")
+            matrix_links = set()
+            for row in data.get("requirement_matrix") or []:
+                if cid in split_ids(row.get("关联用例编号") or row.get("case_ids")):
+                    matrix_links.add(req_id_of(row))
+            if basis and matrix_links and basis != matrix_links and not basis.issubset(matrix_links | basis):
+                pass
+            if matrix_links - basis:
+                add(findings, "ERROR", "TRACE", f"{cid} matrix links {sorted(matrix_links - basis)} missing from requirement_ids")
+            if basis - matrix_links and matrix_links:
+                add(findings, "ERROR", "TRACE", f"{cid} requirement_ids {sorted(basis - matrix_links)} missing from matrix links")
             if not basis and not linked and any(k in notes for k in ("风险", "专项", "REQ")):
                 add(findings, "ERROR", "TRACE", f"{cid} keyword notes cannot replace requirement tracing")
 
@@ -213,6 +248,9 @@ def validate_design_asset(data, findings, completeness="FULL"):
     if [i for i, c in Counter(req_ids).items() if i and c > 1]:
         add(findings, "ERROR", "DUP_ID", "duplicate requirement ids")
     matrix = data.get("requirement_matrix") or []
+    matrix_ids = [req_id_of(r) for r in matrix if req_id_of(r)]
+    if [i for i, c in Counter(matrix_ids).items() if i and c > 1]:
+        add(findings, "ERROR", "DUP_ID", "duplicate matrix requirement ids")
     if reqs:
         req_set = set(req_ids)
         matrix_ids = {req_id_of(r) for r in matrix}

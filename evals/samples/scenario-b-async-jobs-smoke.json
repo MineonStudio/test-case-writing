@@ -14,21 +14,9 @@
   },
   "cases": [
     {
-      "用例编号": "TEST-001",
-      "所属模块": "异步任务接口",
-      "用例标题": "提交合法任务返回202与jobId",
-      "优先级": "P1",
-      "前置条件": "已提供测试环境与服务账号；设计阶段不实际发请求；执行前需确认调用工具已授权",
-      "测试步骤": "1. 使用非空 text 与新的 requestId 调用 POST /jobs\n2. 记录响应状态码与响应体",
-      "执行方式": "人工执行",
-      "期待结果": "1. 请求被测试环境受理\n2. 状态码为202，响应体包含非空 jobId",
-      "测试结果": "未执行",
-      "归属专项": "接口/性能",
-      "执行备注": "REQ-JOB-001；设计状态=可执行",
       "requirement_ids": [
         "REQ-JOB-001"
       ],
-      "execution_reason": "设计阶段不实际发请求，且尚未确认自动化调用工具已授权可用",
       "design_status": "可执行",
       "risk_level": "高",
       "case_id": "TEST-001",
@@ -51,37 +39,30 @@
         }
       ],
       "execution": {
-        "preferred_method": "MANUAL",
-        "readiness": "MANUAL_ONLY",
-        "reason": "设计阶段不实际发请求，且尚未确认自动化调用工具已授权可用",
-        "required_capabilities": [],
-        "required_environment": "已提供测试环境与服务账号；设计阶段不实际发请求；执行前需确认调用工具已授权",
+        "preferred_method": "AI",
+        "readiness": "AI_CONDITIONAL",
+        "reason": "需确认 API 调用工具与测试授权后可由 AI 执行",
+        "required_capabilities": [
+          "http"
+        ],
+        "required_environment": "已授权的测试 API 环境",
         "required_permissions": []
       },
       "lifecycle_status": "有效",
       "depends_on": [],
-      "test_data": {},
+      "test_data": {
+        "requestId": "generated-per-run",
+        "text": "non-empty fixture text"
+      },
       "evidence_requirements": [
         "关键步骤截图或日志"
       ],
-      "cleanup": "恢复本次测试改动的可控数据"
+      "cleanup": "仅清理本次创建的任务数据"
     },
     {
-      "用例编号": "TEST-002",
-      "所属模块": "异步任务接口",
-      "用例标题": "同一调用方相同requestId与相同内容重试返回原jobId",
-      "优先级": "P1",
-      "前置条件": "已成功创建任务并记录 requestId、text 与 jobId；执行前需确认调用工具已授权",
-      "测试步骤": "1. 使用相同调用方、相同 requestId、相同 text 再次调用 POST /jobs\n2. 比较两次返回的 jobId",
-      "执行方式": "人工执行",
-      "期待结果": "1. 重试请求被受理\n2. 返回的 jobId 与首次相同",
-      "测试结果": "未执行",
-      "归属专项": "接口/性能",
-      "执行备注": "REQ-JOB-002；仅验证外部返回相同 jobId，内部未重复创建见 DEV-001",
       "requirement_ids": [
         "REQ-JOB-002"
       ],
-      "execution_reason": "设计阶段不实际发请求，且尚未确认自动化调用工具已授权可用",
       "design_status": "可执行",
       "risk_level": "高",
       "case_id": "TEST-002",
@@ -104,37 +85,38 @@
         }
       ],
       "execution": {
-        "preferred_method": "MANUAL",
-        "readiness": "MANUAL_ONLY",
-        "reason": "设计阶段不实际发请求，且尚未确认自动化调用工具已授权可用",
-        "required_capabilities": [],
-        "required_environment": "已成功创建任务并记录 requestId、text 与 jobId；执行前需确认调用工具已授权",
+        "preferred_method": "AI",
+        "readiness": "AI_CONDITIONAL",
+        "reason": "需确认 API 调用工具与测试授权后可由 AI 执行",
+        "required_capabilities": [
+          "http"
+        ],
+        "required_environment": "已授权的测试 API 环境",
         "required_permissions": []
       },
       "lifecycle_status": "有效",
-      "depends_on": [],
-      "test_data": {},
+      "depends_on": [
+        "TEST-001"
+      ],
+      "test_data": {
+        "requestId": {
+          "source_case": "TEST-001",
+          "source_field": "request.requestId"
+        },
+        "jobId": {
+          "source_case": "TEST-001",
+          "source_field": "response.jobId"
+        }
+      },
       "evidence_requirements": [
         "关键步骤截图或日志"
       ],
       "cleanup": "恢复本次测试改动的可控数据"
     },
     {
-      "用例编号": "TEST-003",
-      "所属模块": "异步任务接口",
-      "用例标题": "使用已返回的jobId查询任务状态",
-      "优先级": "P1",
-      "前置条件": "已获得有效 jobId；执行前需确认调用工具已授权",
-      "测试步骤": "1. 调用 GET /jobs/{jobId}\n2. 记录响应状态码与返回的状态字段",
-      "执行方式": "人工执行",
-      "期待结果": "1. 查询请求被受理\n2. 返回该 jobId 对应的状态字段，不预设材料未声明的状态枚举",
-      "测试结果": "未执行",
-      "归属专项": "接口/性能",
-      "执行备注": "REQ-JOB-003",
       "requirement_ids": [
         "REQ-JOB-003"
       ],
-      "execution_reason": "设计阶段不实际发请求，且尚未确认自动化调用工具已授权可用",
       "design_status": "可执行",
       "risk_level": "中",
       "case_id": "TEST-003",
@@ -157,37 +139,34 @@
         }
       ],
       "execution": {
-        "preferred_method": "MANUAL",
-        "readiness": "MANUAL_ONLY",
-        "reason": "设计阶段不实际发请求，且尚未确认自动化调用工具已授权可用",
-        "required_capabilities": [],
-        "required_environment": "已获得有效 jobId；执行前需确认调用工具已授权",
+        "preferred_method": "AI",
+        "readiness": "AI_CONDITIONAL",
+        "reason": "需确认 API 调用工具与测试授权后可由 AI 执行",
+        "required_capabilities": [
+          "http"
+        ],
+        "required_environment": "已授权的测试 API 环境",
         "required_permissions": []
       },
       "lifecycle_status": "有效",
-      "depends_on": [],
-      "test_data": {},
+      "depends_on": [
+        "TEST-001"
+      ],
+      "test_data": {
+        "jobId": {
+          "source_case": "TEST-001",
+          "source_field": "response.jobId"
+        }
+      },
       "evidence_requirements": [
         "关键步骤截图或日志"
       ],
       "cleanup": "恢复本次测试改动的可控数据"
     },
     {
-      "用例编号": "TEST-004",
-      "所属模块": "异步任务接口",
-      "用例标题": "text为空时拒绝创建任务",
-      "优先级": "P2",
-      "前置条件": "测试环境可用；错误码与文案尚未确认；执行前需确认调用工具已授权",
-      "测试步骤": "1. 提交 text 为空的 POST /jobs\n2. 记录响应是否表示拒绝创建",
-      "执行方式": "人工执行",
-      "期待结果": "1. 请求被拒绝，响应不表示创建成功\n2. 不使用不存在的 jobId 做后续查询；具体错误码与文案待澄清，不作为本次通过口径",
-      "测试结果": "未执行",
-      "归属专项": "接口/性能",
-      "执行备注": "REQ-JOB-004；Q-001；设计状态=部分可执行",
       "requirement_ids": [
         "REQ-JOB-004"
       ],
-      "execution_reason": "设计阶段不实际发请求，且尚未确认自动化调用工具已授权可用",
       "design_status": "部分可执行",
       "risk_level": "中",
       "case_id": "TEST-004",
@@ -210,11 +189,13 @@
         }
       ],
       "execution": {
-        "preferred_method": "MANUAL",
-        "readiness": "MANUAL_ONLY",
-        "reason": "设计阶段不实际发请求，且尚未确认自动化调用工具已授权可用",
-        "required_capabilities": [],
-        "required_environment": "测试环境可用；错误码与文案尚未确认；执行前需确认调用工具已授权",
+        "preferred_method": "AI",
+        "readiness": "AI_CONDITIONAL",
+        "reason": "需确认 API 调用工具与测试授权后可由 AI 执行",
+        "required_capabilities": [
+          "http"
+        ],
+        "required_environment": "已授权的测试 API 环境",
         "required_permissions": []
       },
       "lifecycle_status": "有效",
@@ -226,21 +207,9 @@
       "cleanup": "恢复本次测试改动的可控数据"
     },
     {
-      "用例编号": "TEST-005",
-      "所属模块": "异步任务接口",
-      "用例标题": "创建接口在无SLA条件下记录响应耗时观察值",
-      "优先级": "P2",
-      "前置条件": "测试环境可用；需求仅要求响应快，未给出时限；执行前需确认调用工具已授权",
-      "测试步骤": "1. 调用一次合法 POST /jobs\n2. 记录实测响应耗时",
-      "执行方式": "人工执行",
-      "期待结果": "1. 请求完成并返回可记录的响应\n2. 将实测耗时写入执行备注，不按虚构毫秒阈值判定通过或失败",
-      "测试结果": "未执行",
-      "归属专项": "接口/性能",
-      "执行备注": "REQ-JOB-005；设计状态=观察项",
       "requirement_ids": [
         "REQ-JOB-005"
       ],
-      "execution_reason": "设计阶段不实际发请求，且尚未确认自动化调用工具已授权可用",
       "design_status": "观察项",
       "risk_level": "低",
       "case_id": "TEST-005",
@@ -263,11 +232,13 @@
         }
       ],
       "execution": {
-        "preferred_method": "MANUAL",
-        "readiness": "MANUAL_ONLY",
-        "reason": "设计阶段不实际发请求，且尚未确认自动化调用工具已授权可用",
-        "required_capabilities": [],
-        "required_environment": "测试环境可用；需求仅要求响应快，未给出时限；执行前需确认调用工具已授权",
+        "preferred_method": "AI",
+        "readiness": "AI_CONDITIONAL",
+        "reason": "需确认 API 调用工具与测试授权后可由 AI 执行",
+        "required_capabilities": [
+          "http"
+        ],
+        "required_environment": "已授权的测试 API 环境",
         "required_permissions": []
       },
       "lifecycle_status": "有效",

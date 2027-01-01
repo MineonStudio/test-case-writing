@@ -1,0 +1,36 @@
+{
+  "schema_version": "4.0.0",
+  "metadata": {"project_id": "PROJ-LIVE-REG", "asset_revision": 2, "platforms": ["Web"], "task_mode": "增量设计", "scope": "会员运费封顶"},
+  "requirements": [
+    {"requirement_id": "REQ-SHIP-010", "title": "非会员运费仍为8.00元", "source": "历史需求", "module": "结算运费", "risk_level": "中", "scope": "Web", "confirm_status": "已确认", "requirement_version": "v1"},
+    {"requirement_id": "REQ-SHIP-011", "title": "会员应付运费最高6.00元", "source": "本次变更", "module": "结算运费", "risk_level": "高", "scope": "Web", "confirm_status": "已确认", "requirement_version": "v2"}
+  ],
+  "historical_cases": [
+    {"case_id": "TEST-001", "case_revision": 1, "module": "结算运费", "title": "会员固定运费8.00元", "priority": "P1", "requirement_ids": ["REQ-SHIP-011"], "steps": [{"index": 1, "action": "会员进入结算页", "expected": "运费为8.00元"}], "execution": {"preferred_method": "AI", "readiness": "AI_CONDITIONAL", "reason": "历史规则", "required_capabilities": ["browser"], "required_environment": "Web", "required_permissions": []}}
+  ],
+  "cases": [
+    {
+      "case_id": "TEST-002", "case_revision": 1, "module": "结算运费", "title": "非会员结算运费为8.00元", "priority": "P1",
+      "preconditions": "Web 结算页，非会员账号", "requirement_ids": ["REQ-SHIP-010"], "design_status": "可执行", "lifecycle_status": "复用",
+      "applicable_platforms": ["Web"],
+      "execution": {"preferred_method": "AI", "readiness": "AI_CONDITIONAL", "reason": "需要浏览器和测试账号", "required_capabilities": ["browser"], "required_environment": "Web 测试环境", "required_permissions": []},
+      "steps": [{"index": 1, "action": "非会员进入结算页并查看运费", "expected": "运费为8.00元", "assertions": [{"type": "displayed_value", "target": "运费", "operator": "equals", "value": "8.00", "unit": "元"}]}]
+    },
+    {
+      "case_id": "TEST-003", "case_revision": 1, "module": "结算运费", "title": "会员结算运费不超过6.00元", "priority": "P0",
+      "preconditions": "Web 结算页，会员账号，原运费规则将产生高于6.00元的运费", "requirement_ids": ["REQ-SHIP-011"], "design_status": "可执行", "lifecycle_status": "新增",
+      "applicable_platforms": ["Web"], "risk_level": "高",
+      "execution": {"preferred_method": "AI", "readiness": "AI_CONDITIONAL", "reason": "需要浏览器和测试账号", "required_capabilities": ["browser"], "required_environment": "Web 测试环境", "required_permissions": []},
+      "steps": [{"index": 1, "action": "会员进入结算页并查看运费", "expected": "运费为6.00元", "assertions": [{"type": "displayed_value", "target": "运费", "operator": "equals", "value": "6.00", "unit": "元"}]}]
+    }
+  ],
+  "change_relations": [
+    {"原用例编号": "TEST-001", "新用例编号": "TEST-003", "变更类型": "替代", "变更原因": "会员运费由固定8.00元改为最高6.00元", "生效版本": "v2", "失效版本": "v1", "当前是否参与执行": "否"},
+    {"原用例编号": "TEST-002", "新用例编号": "TEST-002", "变更类型": "复用", "变更原因": "非会员规则未变", "生效版本": "v2", "失效版本": "", "当前是否参与执行": "是"}
+  ],
+  "requirement_matrix": [
+    {"需求编号": "REQ-SHIP-010", "需求来源": "历史需求", "所属模块": "结算运费", "独立需求点": "非会员运费仍为8.00元", "测试对象": "结算运费", "风险等级": "中", "适用测试专项": "金额与数值计算", "关联用例编号": "TEST-002", "覆盖状态": "已覆盖", "未覆盖原因": "", "待澄清项编号": ""},
+    {"需求编号": "REQ-SHIP-011", "需求来源": "本次变更", "所属模块": "结算运费", "独立需求点": "会员应付运费最高6.00元", "测试对象": "结算运费", "风险等级": "高", "适用测试专项": "金额与数值计算", "关联用例编号": "TEST-003", "覆盖状态": "已覆盖", "未覆盖原因": "", "待澄清项编号": ""}
+  ],
+  "stats": {"需求总数": 2, "已确认适用需求数": 2, "已完整覆盖需求数": 2, "部分覆盖需求数": 0, "未覆盖需求数": 0, "待澄清需求数": 0, "不适用需求数": 0, "需求设计覆盖率": "100%", "可执行需求覆盖率": "100%", "高风险需求完整覆盖率": "100%"}
+}

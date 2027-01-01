@@ -36,7 +36,17 @@ def main(argv=None):
     if out.exists() or out.resolve() == src.resolve():
         print("ERROR: refusing to overwrite existing or source file", file=sys.stderr)
         return 1
+    if args.run_report and out.resolve() == Path(args.run_report).resolve():
+        print("ERROR: refusing to overwrite run report", file=sys.stderr)
+        return 1
     report = load_json_file(Path(args.run_report)) if args.run_report else None
+    if report:
+        from tcw.runs import validate_run
+        findings = []
+        validate_run(load_json_file(src), report, findings)
+        if any(f["level"] == "ERROR" for f in findings):
+            print("ERROR: run report failed identity validation", file=sys.stderr)
+            return 1
     asset = prepare_export_asset(load_json_file(src), report)
     with out.open("w", encoding="utf-8-sig", newline="") as fh:
         writer = csv.DictWriter(fh, fieldnames=MAIN_COLUMNS)

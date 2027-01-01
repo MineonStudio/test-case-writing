@@ -40,5 +40,5 @@ LEGACY_SCHEMA = {"3.0.0", "3.1.0"}
 SCHEMA_VERSION = "4.0.0"
 RUN_SCHEMA_VERSION = "1.0.0"
 INACTIVE_LIFECYCLE = {"替代", "废弃", "暂停", "失效"}
-VAGUE_EXPECTED = ["正常显示", "运行正常", "符合预期", "无异常", "成功即可", "页面正确", "显示正常"]
+VAGUE_EXPECTED = ["正常显示", "运行正常", "符合预期", "无异常", "成功即可", "页面正确", "显示正常", "功能正常", "操作成功", "没有异常", "逻辑正确", "数据正常", "体验良好", "响应较快"]
 SECRET_MARKERS = ["password=", "passwd=", "token=", "cookie=", "authorization:", "bearer "]

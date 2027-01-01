@@ -66,8 +66,14 @@ def main(argv=None):
                 blob = json.dumps({"category": cat.get("name"), "topic": topic.get("name"), "checkpoint": cp, "attrs": attrs}, ensure_ascii=False)
                 if args.keyword and args.keyword not in blob:
                     continue
-                if args.applicability and args.applicability not in json.dumps(attrs, ensure_ascii=False):
-                    continue
+                if args.applicability:
+                    values = attrs.get("applicability")
+                    if isinstance(values, list):
+                        matched = args.applicability in values
+                    else:
+                        matched = args.applicability == values
+                    if not matched:
+                        continue
                 hits.append(
                     {
                         "category_id": cat.get("id"),

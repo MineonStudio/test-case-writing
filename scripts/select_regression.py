@@ -27,6 +27,7 @@ def main(argv=None):
     parser.add_argument("--priority")
     parser.add_argument("--limit", type=int)
     parser.add_argument("--rerun-failed", action="store_true")
+    parser.add_argument("--case-id", action="append", default=[])
     args = parser.parse_args(argv)
     path = Path(args.path)
     before = path.read_bytes()
@@ -42,6 +43,7 @@ def main(argv=None):
         priority=args.priority,
         limit=args.limit,
         rerun_failed=args.rerun_failed,
+        case_ids=args.case_id,
     )
     if path.read_bytes() != before:
         raise SystemExit("selection mutated asset")

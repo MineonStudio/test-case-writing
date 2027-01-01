@@ -364,6 +364,16 @@ def main(argv=None):
     if output_path.resolve() == input_path.resolve():
         print("ERROR: output path must not overwrite the source JSON.", file=sys.stderr)
         return 1
+    if args.run_report and output_path.resolve() == Path(args.run_report).resolve():
+        print("ERROR: output path must not overwrite the run report.", file=sys.stderr)
+        return 1
+    if args.run_report:
+        from tcw.runs import validate_run
+        findings = []
+        validate_run(data, load_json_file(Path(args.run_report)), findings)
+        if any(f["level"] == "ERROR" for f in findings):
+            print("ERROR: run report failed identity validation", file=sys.stderr)
+            return 1
 
     try:
         require_openpyxl()

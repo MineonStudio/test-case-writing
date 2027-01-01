@@ -6,12 +6,21 @@
     "requirement_version": "v1",
     "asset_version": "v1",
     "asset_revision": 1,
-    "platforms": ["iOS", "Android"],
+    "platforms": [
+      "iOS",
+      "Android"
+    ],
     "task_mode": "全量设计"
   },
   "requirements": [
-    {"requirement_id": "REQ-SAVE-001", "title": "新安装后省流量开关默认关闭"},
-    {"requirement_id": "REQ-SAVE-002", "title": "打开后重启仍保持开启"}
+    {
+      "requirement_id": "REQ-SAVE-001",
+      "title": "新安装后省流量开关默认关闭"
+    },
+    {
+      "requirement_id": "REQ-SAVE-002",
+      "title": "打开后重启仍保持开启"
+    }
   ],
   "cases": [
     {
@@ -22,26 +31,57 @@
       "priority": "P0",
       "preconditions": "iOS 与 Android 真机各一台，已安装当前包",
       "specialty": "功能",
-      "requirement_ids": ["REQ-SAVE-001"],
+      "requirement_ids": [
+        "REQ-SAVE-001"
+      ],
       "design_status": "可执行",
       "lifecycle_status": "有效",
-      "applicable_platforms": ["iOS", "Android"],
+      "applicable_platforms": [
+        "iOS",
+        "Android"
+      ],
       "depends_on": [],
-      "test_data": {"account_role": "普通用户"},
-      "evidence_requirements": ["设置页开关截图"],
-      "cleanup": "卸载本次安装的测试包",
+      "test_data": {
+        "account_role": "普通用户"
+      },
+      "evidence_requirements": [
+        "设置页开关截图"
+      ],
+      "cleanup": "本组测试结束后再卸载；TEST-002 完成前保持安装",
       "execution": {
         "preferred_method": "AI",
         "readiness": "AI_CONDITIONAL",
         "reason": "需要已连接的真机与截图能力",
-        "required_capabilities": ["device", "screenshot"],
+        "required_capabilities": [
+          "device",
+          "screenshot"
+        ],
         "required_environment": "iOS/Android 真机",
-        "required_permissions": ["安装应用"]
+        "required_permissions": [
+          "安装应用"
+        ]
       },
       "steps": [
-        {"index": 1, "action": "全新安装应用", "expected": "应用可打开并进入设置页"},
-        {"index": 2, "action": "查看省流量开关", "expected": "开关为关闭且文案为省流量"}
-      ]
+        {
+          "index": 1,
+          "action": "全新安装应用",
+          "expected": "应用可打开并进入设置页"
+        },
+        {
+          "index": 2,
+          "action": "查看省流量开关",
+          "expected": "开关为关闭且文案为省流量",
+          "assertions": [
+            {
+              "type": "displayed_value",
+              "target": "省流量开关",
+              "operator": "equals",
+              "value": "关闭"
+            }
+          ]
+        }
+      ],
+      "cleanup_timing": "after_dependents"
     },
     {
       "case_id": "TEST-002",
@@ -51,40 +91,123 @@
       "priority": "P1",
       "preconditions": "已安装当前包",
       "specialty": "功能",
-      "requirement_ids": ["REQ-SAVE-002"],
+      "requirement_ids": [
+        "REQ-SAVE-002"
+      ],
       "design_status": "可执行",
       "lifecycle_status": "有效",
-      "applicable_platforms": ["Android"],
-      "depends_on": ["TEST-001"],
+      "applicable_platforms": [
+        "Android"
+      ],
+      "depends_on": [
+        "TEST-001"
+      ],
       "test_data": {},
-      "evidence_requirements": ["重启前后开关截图"],
+      "evidence_requirements": [
+        "重启前后开关截图"
+      ],
       "cleanup": "将开关恢复为关闭",
       "execution": {
         "preferred_method": "AI",
         "readiness": "AI_CONDITIONAL",
         "reason": "需要 Android 真机",
-        "required_capabilities": ["device"],
+        "required_capabilities": [
+          "device"
+        ],
         "required_environment": "Android 真机",
         "required_permissions": []
       },
       "steps": [
-        {"index": 1, "action": "打开省流量开关", "expected": "开关显示已开启"},
-        {"index": 2, "action": "重启应用", "expected": "开关仍为开启"}
+        {
+          "index": 1,
+          "action": "打开省流量开关",
+          "expected": "开关显示已开启"
+        },
+        {
+          "index": 2,
+          "action": "重启应用",
+          "expected": "开关仍为开启"
+        }
       ]
     }
   ],
   "requirement_matrix": [
-    {"需求编号": "REQ-SAVE-001", "需求来源": "PRD", "所属模块": "省流量开关", "独立需求点": "新装默认关", "测试对象": "省流量开关", "风险等级": "高", "适用测试专项": "功能", "关联用例编号": "TEST-001", "覆盖状态": "已覆盖", "未覆盖原因": "", "待澄清项编号": ""},
-    {"需求编号": "REQ-SAVE-002", "需求来源": "PRD", "所属模块": "省流量开关", "独立需求点": "开后重启仍开", "测试对象": "省流量开关", "风险等级": "中", "适用测试专项": "功能", "关联用例编号": "TEST-002", "覆盖状态": "已覆盖", "未覆盖原因": "", "待澄清项编号": ""}
+    {
+      "需求编号": "REQ-SAVE-001",
+      "需求来源": "PRD",
+      "所属模块": "省流量开关",
+      "独立需求点": "新装默认关",
+      "测试对象": "省流量开关",
+      "风险等级": "高",
+      "适用测试专项": "功能",
+      "关联用例编号": "TEST-001",
+      "覆盖状态": "已覆盖",
+      "未覆盖原因": "",
+      "待澄清项编号": ""
+    },
+    {
+      "需求编号": "REQ-SAVE-002",
+      "需求来源": "PRD",
+      "所属模块": "省流量开关",
+      "独立需求点": "开后重启仍开",
+      "测试对象": "省流量开关",
+      "风险等级": "中",
+      "适用测试专项": "功能",
+      "关联用例编号": "TEST-002",
+      "覆盖状态": "已覆盖",
+      "未覆盖原因": "",
+      "待澄清项编号": ""
+    }
   ],
   "change_relations": [],
   "clarifications": [],
   "dev_checks": [],
-  "residual_risks": ["跨设备同步规则未确认"],
-  "decision_tables": [{"id": "DT-001", "conditions": ["install"], "rows": [{"when": {"install": "新装"}, "then": {"switch": "关闭"}}]}],
-  "permission_matrices": [{"id": "PM-001", "roles": ["普通用户"], "rules": [{"role": "普通用户", "resource": "设置页", "action": "查看", "allowed": true}]}],
+  "residual_risks": [
+    "跨设备同步规则未确认"
+  ],
+  "decision_tables": [
+    {
+      "id": "DT-001",
+      "conditions": [
+        "install"
+      ],
+      "rows": [
+        {
+          "when": {
+            "install": "新装"
+          },
+          "then": {
+            "switch": "关闭"
+          }
+        }
+      ]
+    }
+  ],
+  "permission_matrices": [
+    {
+      "id": "PM-001",
+      "roles": [
+        "普通用户"
+      ],
+      "rules": [
+        {
+          "role": "普通用户",
+          "resource": "设置页",
+          "action": "查看",
+          "allowed": true
+        }
+      ]
+    }
+  ],
   "promotion_matrices": [],
-  "state_transitions": [{"id": "ST-001", "from": "关闭", "event": "打开", "to": "开启"}],
+  "state_transitions": [
+    {
+      "id": "ST-001",
+      "from": "关闭",
+      "event": "打开",
+      "to": "开启"
+    }
+  ],
   "stats": {
     "需求总数": 2,
     "已确认适用需求数": 2,

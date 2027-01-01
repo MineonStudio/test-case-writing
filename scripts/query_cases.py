@@ -50,6 +50,8 @@ def case_view(case, result=None):
         "depends_on": case.get("depends_on") or [],
         "evidence_requirements": case.get("evidence_requirements") or [],
         "cleanup": case.get("cleanup"),
+        "cleanup_timing": case.get("cleanup_timing"),
+        "risk_level": case.get("risk_level"),
         "result": result,
     }
 
@@ -135,23 +137,48 @@ def main(argv=None):
         page = rows[start:start + size] if size else rows[start:]
         if path.read_bytes() != before:
             raise RuntimeError("query mutated asset")
+        meta = asset.get("metadata") or {}
         if args.mode == "json":
-            print(json.dumps({"count": len(rows), "page_count": len(page), "cases": page, "readonly": True}, ensure_ascii=False, indent=2))
+            print(json.dumps({
+                "project_id": meta.get("project_id"),
+                "asset_revision": meta.get("asset_revision"),
+                "count": len(rows),
+                "page_count": len(page),
+                "offset": start,
+                "cases": page,
+                "readonly": True,
+                "executed": False,
+            }, ensure_ascii=False, indent=2))
         elif args.mode == "overview":
-            meta = asset.get("metadata") or {}
-            print(f"project={meta.get('project_id')} revision={meta.get('asset_revision')} cases={len(rows)}")
+            from collections import Counter
+            print(f"scope={meta.get('scope') or meta.get('task_mode') or '未提供'}")
+            print(f"cases={len(rows)}")
+            print("modules=" + json.dumps(dict(Counter(r.get("module") or "未提供" for r in rows)), ensure_ascii=False))
+            print("priorities=" + json.dumps(dict(Counter(r.get("priority") or "未提供" for r in rows)), ensure_ascii=False))
+            print("readiness=" + json.dumps(dict(Counter((r.get("execution") or {}).get("readiness") or "未提供" for r in rows)), ensure_ascii=False))
+            print("clarifications=" + str(len(asset.get("clarifications") or [])))
+            print("residual_risks=" + json.dumps(asset.get("residual_risks") or [], ensure_ascii=False))
         elif args.mode == "list":
             for row in page:
-                print(f"{row['case_id']}\t{row['priority']}\t{row['title']}")
+                plats = ",".join(row.get("applicable_platforms") or []) or "未提供"
+                print(f"{row['case_id']}\t{row['priority']}\t{plats}\t{(row.get('execution') or {}).get('readiness')}\t{row['title']}")
         else:
             for row in page:
                 print(f"# {row['case_id']} {row['title']}")
+                print(f"module: {row.get('module')}")
                 print(f"priority: {row['priority']}")
+                print(f"platforms: {','.join(row.get('applicable_platforms') or []) or '未提供'}")
                 print(f"readiness: {(row.get('execution') or {}).get('readiness')}")
                 print(f"preconditions: {row.get('preconditions')}")
+                print(f"test_data: {json.dumps(row.get('test_data') or {}, ensure_ascii=False)}")
+                print(f"depends_on: {','.join(row.get('depends_on') or [])}")
                 for step in row.get("steps") or []:
                     print(f"{step.get('index')}. {step.get('action')}")
                     print(f"   expected: {step.get('expected')}")
+                    if step.get("assertions"):
+                        print(f"   assertions: {json.dumps(step.get('assertions'), ensure_ascii=False)}")
+                print(f"evidence: {','.join(row.get('evidence_requirements') or [])}")
+                print(f"cleanup: {row.get('cleanup')}")
         return 0
     except Exception as exc:
         print(json.dumps({"ok": False, "error": str(exc)}, ensure_ascii=False))
