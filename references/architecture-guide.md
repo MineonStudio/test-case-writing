@@ -84,4 +84,4 @@
 
 ## 五、与旧版标准的关系
 
-上一版 `writing-standard.md` 中的 14 个范围维度、8 种设计方法、金额计算、风控、埋点、主端/次端执行策略均已恢复，并分别落入 `coverage-rules.md`、`design-methods.md` 与对应专项文档。本手册不再重复那些细则。
+14 个范围维度、8 种设计方法、金额计算、风控、埋点、主端/次端策略分别见 `coverage-rules.md`、`design-methods.md` 与对应专项文档。本手册不再重复那些细则。

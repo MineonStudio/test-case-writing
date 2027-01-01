@@ -39,8 +39,6 @@ def main(argv=None):
     data = load()
     hits = []
     for cat in data.get("categories") or []:
-        if args.role and cat.get("role") != args.role and args.role not in (cat.get("defaults") or {}).get("role_mapping", []):
-            continue
         if args.category and args.category not in {cat.get("id"), cat.get("name")}:
             continue
         if args.specialty and args.specialty not in {cat.get("id"), cat.get("name"), cat.get("plugin")}:
@@ -63,6 +61,9 @@ def main(argv=None):
                 if args.checkpoint_id and cp.get("id") != args.checkpoint_id:
                     continue
                 attrs = inherit(cat, topic, cp)
+                mapping = attrs.get("role_mapping") or [cat.get("role")]
+                if args.role and args.role not in mapping:
+                    continue
                 blob = json.dumps({"category": cat.get("name"), "topic": topic.get("name"), "checkpoint": cp, "attrs": attrs}, ensure_ascii=False)
                 if args.keyword and args.keyword not in blob:
                     continue

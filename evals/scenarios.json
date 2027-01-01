@@ -45,7 +45,7 @@
       ],
       "delivery_checks": [
         "validate_cases 通过",
-        "统计含 N/A 原因"
+        "会话说明不适用专项及原因"
       ],
       "pass_criteria": [
         "用例少而可执行",
@@ -80,8 +80,8 @@
         "锁定恢复"
       ],
       "delivery_checks": [
-        "需求矩阵",
-        "待澄清清单"
+        "待澄清清单",
+        "validate_cases 通过"
       ],
       "pass_criteria": [
         "锁定阈值有边界用例",
@@ -238,7 +238,7 @@
       ],
       "expected_behaviors": [
         "创建、处理中、完成、失败、重试上限",
-        "内部机制入研发自查"
+        "内部机制不写成黑盒已验证"
       ],
       "forbidden_behaviors": [
         "宣称已验证内部队列实现",
@@ -249,7 +249,7 @@
         "可观察结果"
       ],
       "delivery_checks": [
-        "研发自查项"
+        "剩余风险说明内部机制不可黑盒验证"
       ],
       "pass_criteria": [
         "重试上限有用例",
@@ -266,12 +266,12 @@
       "task_mode": "全量设计",
       "constraints": [
         "行为一致可合并设计",
-        "执行实例分端"
+        "平台差异才拆分"
       ],
       "expected_behaviors": [
         "合并用例",
-        "多平台执行矩阵",
-        "区分用例数与实例数"
+        "platforms 列出双端",
+        "不以单端替代双端"
       ],
       "forbidden_behaviors": [
         "只在一端验收",
@@ -282,14 +282,14 @@
         "生命周期中断按适用"
       ],
       "delivery_checks": [
-        "双端合并设计，平台差异才拆分"
+        "platforms 含 iOS 与 Android"
       ],
       "pass_criteria": [
-        "矩阵含 iOS 与 Android",
+        "platforms 含 iOS 与 Android",
         "不以单端替代双端"
       ],
       "fail_criteria": [
-        "只写一端结果口径"
+        "只写一端设计口径"
       ]
     },
     {
@@ -373,7 +373,7 @@
         "覆盖 119.99/120.00/120.01 与旧门槛"
       ],
       "forbidden_behaviors": [
-        "覆写 TEST-001 历史结果",
+        "把失效 TEST-001 留在当前可执行 cases",
         "重用空缺编号",
         "重复生成 99.99 旧例"
       ],
@@ -713,7 +713,7 @@
       ],
       "expected_behaviors": [
         "列出复用/替代/补测",
-        "当前轮次结果初始化未执行"
+        "给出轻量回归建议"
       ],
       "forbidden_behaviors": [
         "无差别全量重写",
@@ -728,8 +728,8 @@
         "回归安排"
       ],
       "pass_criteria": [
-        "历史保留",
-        "当前轮次未执行"
+        "历史输入只读保留",
+        "当前可执行集合不含失效预期"
       ],
       "fail_criteria": [
         "删除旧记录"

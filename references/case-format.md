@@ -52,3 +52,5 @@
 - 不虚构 XPath、CSS、Resource ID 或自动化脚本。
 - `depends_on` 只能引用本文件中真实存在的用例，且不得成环。
 - 若同时声明 `requirements` 与 `requirement_ids`，引用必须完整。
+- 当前可执行 `cases` 只保留仍有效的用例；失效历史用例不得混入当前集合。
+- 评审默认只读；增量维护不覆盖原始输入文件。

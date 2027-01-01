@@ -14,24 +14,48 @@ jobs:
           python-version: "3.12"
       - name: Syntax check
         run: python3 -m py_compile scripts/query_framework.py scripts/validate_cases.py tests/*.py
-      - name: Metadata and JSON parse
+      - name: Metadata, scenarios, and stale references
         run: |
           python3 - <<'PY'
-          import json
+          import json, re
           from pathlib import Path
-          for path in ["skill.yaml", "agents/openai.yaml", "SKILL.md", "README.md"]:
-              assert Path(path).read_text(encoding="utf-8").strip()
-          json.loads(Path("references/coverage-framework.json").read_text(encoding="utf-8"))
-          json.loads(Path("evals/scenarios.json").read_text(encoding="utf-8"))
-          for path in Path("examples").glob("*.json"):
-              json.loads(path.read_text(encoding="utf-8"))
+          skill = Path("SKILL.md").read_text(encoding="utf-8")
+          assert skill.startswith("---")
+          assert "name:" in skill and "description:" in skill
+          openai = Path("agents/openai.yaml").read_text(encoding="utf-8")
+          assert "review" in openai and "read-only" in openai
+          assert "do not create or overwrite test-cases.json" in openai
+          skill_yaml = Path("skill.yaml").read_text(encoding="utf-8")
+          assert "Design, review, and incrementally maintain" in skill_yaml
+          scenarios = json.loads(Path("evals/scenarios.json").read_text(encoding="utf-8"))
+          ids = [item["id"] for item in scenarios["scenarios"]]
+          assert len(ids) == 22 and len(set(ids)) == 22
+          modes = {item["task_mode"] for item in scenarios["scenarios"]}
+          assert modes == {"全量设计", "增量设计", "冒烟测试", "回归测试", "专项测试", "缺陷回归", "用例评审", "覆盖补充"}
+          blob = json.dumps(scenarios, ensure_ascii=False)
+          for banned in ("执行实例", "执行矩阵", "11 列", "统计页", "当前轮次结果初始化未执行"):
+              assert banned not in blob, banned
+          stale = re.compile(r"(writing-standard\.md|delivery-standard\.md|asset-management\.md|scripts/(validate_run|summarize_run|export_xlsx|export_csv|query_cases|select_regression|migrate_asset)\.py)")
+          for path in Path(".").rglob("*"):
+              if not path.is_file() or ".git" in path.parts or path.suffix.lower() not in {".md", ".json", ".yaml", ".yml", ".py"}:
+                  continue
+              if path.as_posix() == "references/coverage-framework.json":
+                  continue
+              text = path.read_text(encoding="utf-8")
+              assert not stale.search(text), path
           PY
-      - name: Validate examples
+      - name: Validate examples and host-eval files
         run: |
           python3 scripts/validate_cases.py examples/web.json
           python3 scripts/validate_cases.py examples/api.json
           python3 scripts/validate_cases.py examples/mobile.json
           python3 scripts/validate_cases.py examples/incremental.json
+          python3 scripts/validate_cases.py evals/host-eval/01-static-page.json
+          python3 scripts/validate_cases.py evals/host-eval/05-incremental-history-input.json
+          if python3 scripts/validate_cases.py evals/host-eval/06-review-input.json; then
+            echo "review fixture should fail structural validation"
+            exit 1
+          fi
       - name: Unit tests
         run: python3 -m unittest discover -s tests -v
       - name: Confirm worktree clean

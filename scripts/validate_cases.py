@@ -6,6 +6,7 @@ import argparse
 import json
 import math
 import sys
+from collections import Counter
 from pathlib import Path
 
 PRIORITIES = {"P0", "P1", "P2", "P3"}
@@ -37,8 +38,11 @@ def parse_finite_float(value):
     return number
 
 
-def load_json(path: Path):
-    raw = path.read_text(encoding="utf-8")
+def nonempty_str(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
+def load_json_text(raw):
     if not raw.strip():
         raise ValueError("empty file")
     return json.loads(raw, object_pairs_hook=no_duplicate_pairs, parse_constant=reject_nan, parse_float=parse_finite_float)
@@ -48,32 +52,38 @@ def add(findings, level, code, message):
     findings.append({"level": level, "code": code, "message": message})
 
 
-def text(value):
-    return "" if value is None else str(value)
-
-
-def cycle(graph):
-    seen, stack = set(), set()
-
-    def dfs(node):
-        if node in stack:
-            return True
-        if node in seen:
-            return False
-        seen.add(node)
-        stack.add(node)
-        for nxt in graph.get(node, []):
-            if dfs(nxt):
-                return True
-        stack.remove(node)
-        return False
-
-    return any(dfs(node) for node in list(graph))
+def has_cycle(graph):
+    indegree = {node: 0 for node in graph}
+    for node, deps in graph.items():
+        for dep in deps:
+            if dep in indegree:
+                indegree[node] += 1
+    ready = [node for node, degree in indegree.items() if degree == 0]
+    seen = 0
+    outgoing = {node: [] for node in graph}
+    for node, deps in graph.items():
+        for dep in deps:
+            if dep in outgoing:
+                outgoing[dep].append(node)
+    while ready:
+        node = ready.pop()
+        seen += 1
+        for nxt in outgoing.get(node, []):
+            indegree[nxt] -= 1
+            if indegree[nxt] == 0:
+                ready.append(nxt)
+    return seen != len(graph)
 
 
 def validate_cases(data, findings):
+    if data is None:
+        add(findings, "ERROR", "SCHEMA", "top-level value must be an object, got null")
+        return
     if not isinstance(data, dict):
-        add(findings, "ERROR", "SCHEMA", "top-level value must be an object")
+        add(findings, "ERROR", "SCHEMA", f"top-level value must be an object, got {type(data).__name__}")
+        return
+    if not data:
+        add(findings, "ERROR", "SCHEMA", "empty object is not a valid case file")
         return
     if "completeness" in data:
         add(findings, "ERROR", "INVALID_COMPLETENESS", "input JSON cannot lower validation via completeness")
@@ -81,20 +91,21 @@ def validate_cases(data, findings):
     if not isinstance(cases, list) or not cases:
         add(findings, "ERROR", "EMPTY_CASES", "cases must be a non-empty array")
         return
+    requirements_declared = "requirements" in data
     requirements = data.get("requirements")
     req_ids = set()
-    if requirements is not None:
+    if requirements_declared:
         if not isinstance(requirements, list):
             add(findings, "ERROR", "TYPE", "requirements must be an array")
-        else:
-            for item in requirements:
-                if not isinstance(item, dict) or not text(item.get("id")).strip():
-                    add(findings, "ERROR", "REQUIREMENT", "each requirement needs a non-empty id")
-                    continue
-                rid = text(item.get("id")).strip()
-                if rid in req_ids:
-                    add(findings, "ERROR", "DUP_ID", f"duplicate requirement id {rid}")
-                req_ids.add(rid)
+            requirements = []
+        for item in requirements:
+            if not isinstance(item, dict) or not nonempty_str(item.get("id")):
+                add(findings, "ERROR", "REQUIREMENT", "each requirement needs a non-empty string id")
+                continue
+            rid = item.get("id").strip()
+            if rid in req_ids:
+                add(findings, "ERROR", "DUP_ID", f"duplicate requirement id {rid}")
+            req_ids.add(rid)
     ids = []
     titles = []
     graph = {}
@@ -102,22 +113,27 @@ def validate_cases(data, findings):
         if not isinstance(case, dict):
             add(findings, "ERROR", "TYPE", f"case #{idx} must be an object")
             continue
-        cid = text(case.get("id")).strip()
-        if not cid:
+        cid = case.get("id")
+        if not nonempty_str(cid):
             add(findings, "ERROR", "MISSING_FIELD", f"case #{idx} empty id")
+            cid = ""
+        else:
+            cid = cid.strip()
         ids.append(cid)
-        title = text(case.get("title")).strip()
-        if not title:
+        title = case.get("title")
+        if not nonempty_str(title):
             add(findings, "ERROR", "MISSING_FIELD", f"{cid or idx} empty title")
-        titles.append(title)
-        if not text(case.get("module")).strip():
+            titles.append("")
+        else:
+            titles.append(title.strip())
+        if not nonempty_str(case.get("module")):
             add(findings, "ERROR", "MISSING_FIELD", f"{cid or idx} empty module")
-        priority = text(case.get("priority")).strip()
-        if priority not in PRIORITIES:
+        priority = case.get("priority")
+        if not nonempty_str(priority) or priority.strip() not in PRIORITIES:
             add(findings, "ERROR", "ENUM", f"{cid or idx} invalid priority")
         if "platforms" in case:
             platforms = case.get("platforms")
-            if not isinstance(platforms, list) or not platforms or any(not text(p).strip() for p in platforms):
+            if not isinstance(platforms, list) or not platforms or any(not nonempty_str(p) for p in platforms):
                 add(findings, "ERROR", "TYPE", f"{cid or idx} platforms must be a non-empty string array")
         steps = case.get("steps")
         if not isinstance(steps, list) or not steps:
@@ -127,28 +143,27 @@ def validate_cases(data, findings):
             if not isinstance(step, dict):
                 add(findings, "ERROR", "TYPE", f"{cid or idx} step #{sidx} must be an object")
                 continue
-            action = text(step.get("action")).strip()
-            expected = text(step.get("expected")).strip()
-            if not action or not expected:
+            if not nonempty_str(step.get("action")) or not nonempty_str(step.get("expected")):
                 add(findings, "ERROR", "STEP_EMPTY", f"{cid or idx} step #{sidx} needs action and expected")
+            expected = step.get("expected").strip() if nonempty_str(step.get("expected")) else ""
             if expected and any(v == expected or (v in expected and len(expected) <= 8) for v in VAGUE):
                 add(findings, "WARNING", "VAGUE_EXPECTED", f"{cid or idx} vague expected result")
         if "requirement_ids" in case:
             rids = case.get("requirement_ids")
-            if not isinstance(rids, list) or any(not text(r).strip() for r in rids):
+            if not isinstance(rids, list) or any(not nonempty_str(r) for r in rids):
                 add(findings, "ERROR", "TYPE", f"{cid or idx} requirement_ids must be a string array")
-            elif req_ids:
-                missing = [r for r in rids if r not in req_ids]
+            elif requirements_declared:
+                missing = [r.strip() for r in rids if r.strip() not in req_ids]
                 if missing:
                     add(findings, "ERROR", "BAD_REF", f"{cid or idx} references missing requirements {missing}")
+        deps = []
         if "depends_on" in case:
-            deps = case.get("depends_on")
-            if not isinstance(deps, list) or any(not text(d).strip() for d in deps):
+            raw_deps = case.get("depends_on")
+            if not isinstance(raw_deps, list) or any(not nonempty_str(d) for d in raw_deps):
                 add(findings, "ERROR", "TYPE", f"{cid or idx} depends_on must be a string array")
-                deps = []
-            graph[cid] = [text(d).strip() for d in deps]
-        else:
-            graph[cid] = []
+            else:
+                deps = [d.strip() for d in raw_deps]
+        graph[cid or f"#{idx}"] = deps
         if "assertions" in case:
             assertions = case.get("assertions")
             if not isinstance(assertions, list):
@@ -167,20 +182,46 @@ def validate_cases(data, findings):
         exe = case.get("execution_requirements")
         if isinstance(exe, dict) and exe.get("manual_only") and "android" in blob and "浏览器" in blob:
             add(findings, "WARNING", "EXECUTION", f"{cid or idx} has contradictory execution requirements")
-    known = {i for i in ids if i}
-    if [i for i in ids if i and ids.count(i) > 1]:
+    id_counts = Counter(i for i in ids if i)
+    if any(count > 1 for count in id_counts.values()):
         add(findings, "ERROR", "DUP_ID", "duplicate case ids")
-    dup_titles = [t for t in titles if t and titles.count(t) > 1]
+    title_counts = Counter(t for t in titles if t)
+    dup_titles = [title for title, count in title_counts.items() if count > 1]
     if dup_titles:
-        add(findings, "WARNING", "DUP_TITLE", f"duplicate titles: {sorted(set(dup_titles))}")
+        add(findings, "WARNING", "DUP_TITLE", f"duplicate titles: {sorted(dup_titles)}")
+    known = {i for i in ids if i}
     for cid, deps in graph.items():
         for dep in deps:
             if dep not in known:
                 add(findings, "ERROR", "DEPENDS", f"{cid} depends on missing {dep}")
             if dep == cid:
                 add(findings, "ERROR", "DEPENDS", f"{cid} cannot depend on itself")
-    if cycle(graph):
+    if has_cycle({cid: [d for d in deps if d in graph] for cid, deps in graph.items()}):
         add(findings, "ERROR", "DEPENDS", "cyclic depends_on")
+
+
+def read_input(path: Path, findings):
+    if not path.exists():
+        add(findings, "ERROR", "NOT_FOUND", f"file not found: {path}")
+        return False, None, None
+    if path.is_dir():
+        add(findings, "ERROR", "NOT_FILE", f"path is a directory: {path}")
+        return False, None, None
+    try:
+        raw_bytes = path.read_bytes()
+    except OSError as exc:
+        add(findings, "ERROR", "UNREADABLE", str(exc))
+        return False, None, None
+    try:
+        raw = raw_bytes.decode("utf-8")
+    except UnicodeDecodeError as exc:
+        add(findings, "ERROR", "INVALID_UTF8", str(exc))
+        return False, None, raw_bytes
+    try:
+        return True, load_json_text(raw), raw_bytes
+    except (ValueError, json.JSONDecodeError) as exc:
+        add(findings, "ERROR", "INVALID_JSON", str(exc))
+        return False, None, raw_bytes
 
 
 def main(argv=None):
@@ -190,19 +231,15 @@ def main(argv=None):
     args = parser.parse_args(argv)
     path = Path(args.path)
     findings = []
-    before = path.read_bytes() if path.exists() else None
-    if not path.exists():
-        add(findings, "ERROR", "NOT_FOUND", f"file not found: {path}")
-    else:
+    parsed, data, before = read_input(path, findings)
+    if parsed:
+        validate_cases(data, findings)
+    if before is not None and path.exists() and path.is_file():
         try:
-            data = load_json(path)
-        except (OSError, ValueError, json.JSONDecodeError) as exc:
-            add(findings, "ERROR", "INVALID_JSON", str(exc))
-            data = None
-        if data is not None:
-            validate_cases(data, findings)
-        if path.read_bytes() != before:
-            add(findings, "ERROR", "MUTATED", "validation modified the input file")
+            if path.read_bytes() != before:
+                add(findings, "ERROR", "MUTATED", "validation modified the input file")
+        except OSError:
+            pass
     errors = [f for f in findings if f["level"] == "ERROR"]
     report = {
         "ok": not errors,

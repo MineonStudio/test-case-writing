@@ -9,28 +9,28 @@ description: "Design, review, and incrementally maintain structured test cases, 
 
 职责止于测试设计及其结构化交付。设备操作、执行、记录、汇总和缺陷管理交给独立执行 Agent 或宿主 AI。
 
-推荐把结果保存为用户项目中的 `test-cases.json`，不要写入本 Skill 安装目录。
-
 ## 按任务读取
 
 | 任务 | 读取 |
 | --- | --- |
-| 正式设计 / 评审 / 增量 / 补漏 | `references/architecture-guide.md`、`references/case-format.md`、`references/design-methods.md`、`references/risk-and-priority.md`、`references/task-modes.md` |
-| 增量维护 | `references/incremental-design.md` |
-| 覆盖与适用性 | `references/coverage-rules.md` |
+| 简单设计或补字段 | `references/case-format.md`；需要时再读对应专项 |
+| 正式设计 / 补漏 | `references/case-format.md`、`references/task-modes.md`、`references/coverage-rules.md`；复杂规则再读 `references/design-methods.md`、`references/risk-and-priority.md`、`references/architecture-guide.md` |
+| 评审 | `references/case-format.md`、`references/task-modes.md` |
+| 增量维护 | `references/incremental-design.md`、`references/case-format.md` |
 | 规则冲突 | `references/conflict-resolution.md` |
-| 专项 | `references/coverage-rules.md` 与 `references/specializations/` |
+| 专项 | `references/specializations/` |
 | 检查点抽取 | `python3 scripts/query_framework.py --role R3 --category 金额与数值计算` |
 | 格式样例 | `examples/` |
 
 知识库当前为 **34 个一级分类、184 个二级主题、659 个三级检查点、877 个唯一节点**。
 
-## 默认工作方式
+## 三条路径
 
-1. 按任务模式完成设计、评审或增量维护。
-2. 正式交付写入 `test-cases.json`，字段遵守 `references/case-format.md`。
-3. 运行 `python3 scripts/validate_cases.py test-cases.json`。
-4. 会话只给简明汇报：范围、用例数、待澄清、剩余风险。不默认输出整份 JSON 或宽表。
+1. **设计用例**：默认写出用户项目中的 `test-cases.json` 并运行 `python3 scripts/validate_cases.py test-cases.json`。用户要求仅会话展示时不写文件。
+2. **评审用例**：默认只读，不改原文件，不新建 `test-cases.json`。仅当用户明确要求修改时才写。
+3. **增量维护**：只读保护原输入，不擅自覆盖同名文件。新结果写入新文件或用户指定路径。
+
+不要写入本 Skill 安装目录。
 
 ## 任务模式
 
@@ -47,5 +47,5 @@ description: "Design, review, and incrementally maintain structured test cases, 
 - 不因真机平台默认改成人工执行；自动化条件只在确有必要时写入 `execution_requirements`。
 - 不默认生成 Playwright/Appium/XPath/CSS 脚本。
 - 不保存真实凭据，不操作真实生产环境，不自动安装依赖。
-- 评审默认只读，未经授权不改原文件。
+- 失效历史用例不得留在当前可执行 `cases` 中。
 - 不覆盖用户原文件，不删除未知业务信息，不复用已有编号。

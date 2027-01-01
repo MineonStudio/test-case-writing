@@ -83,11 +83,11 @@
       "priority": "P0",
       "platforms": ["Web"],
       "requirement_ids": ["REQ-SHIP-001"],
-      "preconditions": "Web 结算页；会员账号；优惠前 130.00 元，优惠 10.01 元",
+      "preconditions": "Web 结算页；会员账号；优惠前商品金额 130.00 元，优惠金额 10.01 元",
       "test_data": {"member": true, "amount_before_discount": "130.00", "discount": "10.01", "payable_after_discount": "119.99"},
       "steps": [
-        {"action": "核对优惠前金额、优惠额与优惠后金额", "expected": "优惠后金额显示 119.99 元"},
-        {"action": "查看运费", "expected": "运费按优惠后金额计算为 8.00 元"}
+        {"action": "核对优惠前商品金额、优惠金额与优惠后商品金额", "expected": "优惠后商品金额显示 119.99 元"},
+        {"action": "查看运费与含运费应付总额", "expected": "运费为 8.00 元，含运费应付总额为 127.99 元"}
       ],
       "assertions": [{"target": "运费", "equals": "8.00", "unit": "元"}]
     },

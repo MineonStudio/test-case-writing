@@ -15,14 +15,16 @@
       "title": "提交合法任务返回 202 与 jobId",
       "priority": "P1",
       "platforms": ["API"],
-      "requirement_ids": ["REQ-JOB-001"],
-      "preconditions": "已提供测试环境与服务账号；设计阶段不实际发请求",
+      "requirement_ids": ["REQ-JOB-001", "REQ-JOB-005"],
+      "preconditions": "已提供测试环境与同一调用方身份；设计阶段不实际发请求",
       "test_data": {
+        "caller": {"source": "fixture", "value": "test-caller-a"},
         "requestId": {"source": "generated-per-run"},
         "text": {"source": "fixture", "value": "non-empty fixture text"}
       },
       "steps": [
-        {"action": "使用非空 text 与新的 requestId 调用 POST /jobs", "expected": "状态码为 202，响应体包含非空 jobId"}
+        {"action": "使用同一调用方、非空 text 与新的 requestId 调用 POST /jobs", "expected": "状态码为 202，响应体包含非空 jobId"},
+        {"action": "记录本次调用的实测响应耗时", "expected": "得到可记录的实测耗时；无 SLA，不按虚构毫秒阈值判定通过或失败，也不把记录耗时本身当作性能验收"}
       ],
       "execution_requirements": {"environment": "已授权的测试 API", "capabilities": ["http"]},
       "cleanup": "TEST-002 与 TEST-003 完成后再清理本次创建的任务"
@@ -30,18 +32,20 @@
     {
       "id": "TEST-002",
       "module": "异步任务接口",
-      "title": "相同 requestId 与相同内容重试返回原 jobId",
+      "title": "相同调用方、requestId 与内容重试返回原 jobId",
       "priority": "P1",
       "platforms": ["API"],
       "requirement_ids": ["REQ-JOB-002"],
       "depends_on": ["TEST-001"],
+      "preconditions": "沿用 TEST-001 的同一调用方身份与同一测试环境",
       "test_data": {
+        "caller": {"source_case": "TEST-001", "source_field": "request.caller"},
         "requestId": {"source_case": "TEST-001", "source_field": "request.requestId"},
         "text": {"source_case": "TEST-001", "source_field": "request.text"},
         "jobId": {"source_case": "TEST-001", "source_field": "response.jobId"}
       },
       "steps": [
-        {"action": "使用相同 requestId 与相同 text 再次调用 POST /jobs", "expected": "返回的 jobId 与首次相同"}
+        {"action": "使用与 TEST-001 相同的调用方、首次 requestId 与相同 text 再次调用 POST /jobs", "expected": "返回的 jobId 与 TEST-001 首次返回的 jobId 相同"}
       ]
     },
     {
@@ -62,26 +66,20 @@
     {
       "id": "TEST-004",
       "module": "异步任务接口",
-      "title": "text 为空时拒绝创建任务",
+      "title": "仅 text 为空时拒绝创建任务",
       "priority": "P2",
       "platforms": ["API"],
       "requirement_ids": ["REQ-JOB-004"],
-      "preconditions": "错误码与文案尚未确认",
+      "preconditions": "使用合法调用方；错误码与文案尚未确认",
+      "test_data": {
+        "caller": {"source": "fixture", "value": "test-caller-a"},
+        "requestId": {"source": "generated-per-run"},
+        "text": {"source": "fixture", "value": ""}
+      },
       "steps": [
-        {"action": "提交 text 为空的 POST /jobs", "expected": "请求被拒绝，响应不表示创建成功；具体错误码待澄清"}
+        {"action": "使用合法调用方、合法新 requestId，且仅将 text 设为空字符串后调用 POST /jobs", "expected": "请求被拒绝，响应不表示创建成功；具体错误码与文案待澄清"}
       ],
       "cleanup": "确认未创建任务；若产生残留任务则仅清理本次请求相关数据"
-    },
-    {
-      "id": "TEST-005",
-      "module": "异步任务接口",
-      "title": "无 SLA 时只记录响应耗时观察值",
-      "priority": "P2",
-      "platforms": ["API"],
-      "requirement_ids": ["REQ-JOB-005"],
-      "steps": [
-        {"action": "调用一次合法 POST /jobs 并记录耗时", "expected": "得到可记录的实测耗时，不按虚构毫秒阈值判定通过或失败"}
-      ]
     }
   ],
   "clarifications": [

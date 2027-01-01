@@ -13,3 +13,5 @@ python3 -m unittest discover -s tests -v
 ```
 
 推荐交付文件名：`test-cases.json`。格式见 `references/case-format.md`，样例见 `examples/`。
+
+设计任务默认可保存并校验 `test-cases.json`。评审默认只读，不改原文件、不新建交付文件。增量维护不覆盖原始输入。
