@@ -34,6 +34,7 @@ jobs:
           assert len(results) == 127, len(results)
           assert len(set(results)) == 127
           assert all(item.get("detail") for item in results.values())
+          assert results["EXPORT-010"]["status"] == "PASS", results["EXPORT-010"]
           PY
       - name: Confirm worktree clean
         run: git status --porcelain && test -z "$(git status --porcelain)"
@@ -68,12 +69,17 @@ jobs:
           from pathlib import Path
           report = json.loads(Path("/tmp/excel-test-report.json").read_text())
           results = report["results"]
-          missing = [f"EXPORT-{i:03d}" for i in range(1, 13) if results.get(f"EXPORT-{i:03d}", {}).get("status") != "PASS"]
+          required_pass = [f"EXPORT-{i:03d}" for i in (1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12)]
+          missing = [tid for tid in required_pass if results.get(tid, {}).get("status") != "PASS"]
           assert not missing, missing
+          export_010 = results.get("EXPORT-010") or {}
+          assert export_010.get("status") == "NOT_APPLICABLE", export_010
+          assert export_010.get("detail"), export_010
           assert len(results) == 127
           assert all(item.get("detail") for item in results.values())
           workflow = json.loads(Path("/tmp/excel-workflow-results.json").read_text())
           assert workflow["count"] == 11
+          assert (workflow.get("results") or {}).get("K", {}).get("status") == "PASS", workflow.get("results", {}).get("K")
           PY
       - name: Confirm worktree clean
         run: git status --porcelain && test -z "$(git status --porcelain)"

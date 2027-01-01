@@ -34,7 +34,7 @@
       "module": "省流量开关",
       "title": "新安装后省流量开关默认关闭并展示约定文案",
       "priority": "P1",
-      "preconditions": "iOS 与 Android 各一台真机；安装当前新包；无自动化设备，需人工执行",
+      "preconditions": "iOS 与 Android 各一台真机；安装当前新包；需已连接对应平台真机",
       "specialty": "功能",
       "steps": [
         {
@@ -86,7 +86,7 @@
       "module": "省流量开关",
       "title": "开启省流量后重启应用仍保持开启",
       "priority": "P1",
-      "preconditions": "真机已安装应用；开关当前为关闭；无自动化设备，需人工执行",
+      "preconditions": "真机已安装应用；开关当前为关闭；需已连接对应平台真机",
       "specialty": "功能",
       "steps": [
         {
@@ -143,7 +143,7 @@
       "module": "省流量开关",
       "title": "关闭省流量后重启应用仍保持关闭",
       "priority": "P1",
-      "preconditions": "真机已安装应用；开关当前为开启；无自动化设备，需人工执行",
+      "preconditions": "真机已安装应用；开关当前为开启；需已连接对应平台真机",
       "specialty": "功能",
       "steps": [
         {
@@ -199,7 +199,7 @@
       "module": "省流量开关",
       "title": "覆盖升级后保留开启状态",
       "priority": "P1",
-      "preconditions": "真机已安装旧包且开关为开启；准备新包覆盖安装；无自动化设备，需人工执行",
+      "preconditions": "真机已安装旧包且开关为开启；准备新包覆盖安装；需已连接对应平台真机",
       "specialty": "UI/兼容",
       "steps": [
         {
@@ -255,7 +255,7 @@
       "module": "省流量开关",
       "title": "覆盖升级后保留关闭状态",
       "priority": "P1",
-      "preconditions": "真机已安装旧包且开关为关闭；准备新包覆盖安装；无自动化设备，需人工执行",
+      "preconditions": "真机已安装旧包且开关为关闭；准备新包覆盖安装；需已连接对应平台真机",
       "specialty": "UI/兼容",
       "steps": [
         {
@@ -311,7 +311,7 @@
       "module": "省流量开关",
       "title": "两台设备上的开关状态相互独立",
       "priority": "P1",
-      "preconditions": "同一平台准备两台真机；若账号是否关联未说明则先记录待澄清；无自动化设备，需人工执行",
+      "preconditions": "同一平台准备两台真机；若账号是否关联未说明则先记录待澄清；需已连接对应平台真机",
       "specialty": "功能",
       "steps": [
         {

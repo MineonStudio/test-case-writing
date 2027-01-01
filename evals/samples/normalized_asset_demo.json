@@ -81,7 +81,12 @@
           ]
         }
       ],
-      "cleanup_timing": "after_dependents"
+      "cleanup_timing": "after_group",
+      "original_state": "未安装应用",
+      "target_state": "已安装且开关关闭",
+      "restore_target": "保持安装直到依赖用例完成后再卸载",
+      "cleanup_failure_note": "若卸载失败，记录设备、包名与残留进程，不得假装已恢复",
+      "affects_dependents": true
     },
     {
       "case_id": "TEST-002",
@@ -128,7 +133,13 @@
           "action": "重启应用",
           "expected": "开关仍为开启"
         }
-      ]
+      ],
+      "original_state": "开关关闭",
+      "target_state": "开关开启并完成重启",
+      "restore_target": "开关恢复为关闭",
+      "cleanup_timing": "after_case",
+      "cleanup_failure_note": "若无法关闭开关，记录当前开关状态并停止后续依赖",
+      "affects_dependents": false
     }
   ],
   "requirement_matrix": [

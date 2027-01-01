@@ -208,7 +208,11 @@
         "required_permissions": []
       },
       "depends_on": [],
-      "test_data": {},
+      "test_data": {
+        "member": true,
+        "payable_after_discount": "99.99",
+        "expected_shipping": "8.00"
+      },
       "evidence_requirements": [
         "关键步骤截图或日志"
       ],
@@ -251,7 +255,11 @@
         "required_permissions": []
       },
       "depends_on": [],
-      "test_data": {},
+      "test_data": {
+        "member": false,
+        "payable_after_discount": "150.00",
+        "expected_shipping": "8.00"
+      },
       "evidence_requirements": [
         "关键步骤截图或日志"
       ],
@@ -294,7 +302,11 @@
         "required_permissions": []
       },
       "depends_on": [],
-      "test_data": {},
+      "test_data": {
+        "member": true,
+        "payable_after_discount": "119.99",
+        "expected_shipping": "8.00"
+      },
       "evidence_requirements": [
         "关键步骤截图或日志"
       ],
@@ -337,7 +349,11 @@
         "required_permissions": []
       },
       "depends_on": [],
-      "test_data": {},
+      "test_data": {
+        "member": true,
+        "payable_after_discount": "120.00",
+        "expected_shipping": "0.00"
+      },
       "evidence_requirements": [
         "关键步骤截图或日志"
       ],
@@ -380,7 +396,11 @@
         "required_permissions": []
       },
       "depends_on": [],
-      "test_data": {},
+      "test_data": {
+        "member": true,
+        "payable_after_discount": "120.01",
+        "expected_shipping": "0.00"
+      },
       "evidence_requirements": [
         "关键步骤截图或日志"
       ],
@@ -415,7 +435,7 @@
               "type": "displayed_value",
               "target": "运费",
               "operator": "equals",
-              "value": "0.00",
+              "value": "8.00",
               "unit": "元"
             }
           ]
@@ -432,7 +452,11 @@
         "required_permissions": []
       },
       "depends_on": [],
-      "test_data": {},
+      "test_data": {
+        "member": true,
+        "payable_after_discount": "100.00",
+        "expected_shipping": "8.00"
+      },
       "evidence_requirements": [
         "关键步骤截图或日志"
       ],
@@ -475,7 +499,13 @@
         "required_permissions": []
       },
       "depends_on": [],
-      "test_data": {},
+      "test_data": {
+        "member": true,
+        "amount_before_discount": "130.00",
+        "discount": "10.01",
+        "payable_after_discount": "119.99",
+        "expected_shipping": "8.00"
+      },
       "evidence_requirements": [
         "关键步骤截图或日志"
       ],
