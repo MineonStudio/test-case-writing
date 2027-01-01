@@ -18,6 +18,7 @@ def run(args, env=None):
 def main():
     env = os.environ.copy()
     env["TCW_ACCEPTANCE_OUT"] = env.get("TCW_ACCEPTANCE_OUT", "/tmp/core-test-report.json")
+    env["TCW_WORKFLOW_OUT"] = env.get("TCW_WORKFLOW_OUT", "/tmp/workflow-results.json")
     cmds = [
         [sys.executable, "scripts/validate_framework.py"],
         [sys.executable, "scripts/validate_cases.py", "evals/samples/scenario-a-web-mall-incremental.json"],

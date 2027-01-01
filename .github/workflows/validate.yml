@@ -15,6 +15,7 @@ jobs:
       - name: Run stdlib checks
         env:
           TCW_ACCEPTANCE_OUT: /tmp/core-test-report.json
+          TCW_WORKFLOW_OUT: /tmp/workflow-results.json
         run: python3 scripts/run_local_checks.py
       - name: Write acceptance summary
         if: always()
@@ -28,7 +29,8 @@ jobs:
           for item in results.values():
               summary["by_status"][item["status"]] = summary["by_status"].get(item["status"], 0) + 1
           Path("/tmp/acceptance-summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n")
-          Path("/tmp/workflow-results.json").write_text(json.dumps({"commit": report["commit"], "note": "workflow statuses are asserted in unittest output"}, ensure_ascii=False, indent=2) + "\n")
+          workflow = json.loads(Path("/tmp/workflow-results.json").read_text())
+          assert workflow["count"] == 11, workflow
           assert len(results) == 127, len(results)
           assert len(set(results)) == 127
           PY
@@ -55,6 +57,7 @@ jobs:
       - name: Run excel acceptance
         env:
           TCW_ACCEPTANCE_OUT: /tmp/excel-test-report.json
+          TCW_WORKFLOW_OUT: /tmp/excel-workflow-results.json
         run: python3 -m unittest scripts.tests.test_v4_acceptance scripts.tests.test_workflows_v4 -v
       - name: Confirm excel report
         if: always()

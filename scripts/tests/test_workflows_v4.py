@@ -21,6 +21,12 @@ def mark(tid, status, detail=""):
 
 
 class Workflows(unittest.TestCase):
+    @classmethod
+    def tearDownClass(cls):
+        out = __import__("os").environ.get("TCW_WORKFLOW_OUT")
+        if out:
+            Path(out).write_text(json.dumps({"results": RESULTS, "count": len(RESULTS)}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
     def test_abc(self):
         for key, name in {
             "A": "scenario-a-web-mall-incremental.json",
