@@ -1,25 +1,5 @@
-# 回归评估集
+# 评估说明
 
-`scenarios.json` 含 22 个固定模拟需求，并增加自动化执行评估维度。核心验收定义见 `evals/acceptance-requirements.json`。每条包含 11 项评估要素：
+`scenarios.json` 保留 22 条业务场景，用于评估设计、评审和增量维护，不评估执行管理、Excel 或独立运行报告。
 
-1. `id`
-2. `name`
-3. `requirement`
-4. `task_mode`
-5. `constraints`
-6. `expected_behaviors`
-7. `forbidden_behaviors`
-8. `coverage_focus`
-9. `delivery_checks`
-10. `pass_criteria`
-11. `fail_criteria`
-
-`samples/` 中的场景 A/B/C 是可被 `scripts/validate_cases.py` 直接校验的交付样例。评估集用于回归技能行为，不替代真实项目材料。
-
-必须区分：
-
-- 静态检查 / 单测 / 固定样例检查
-- 模型真实生成评估
-- 语义评审
-
-预写样例通过，不等于模型已经真实生成过这些用例。`evals/workflows/conversation-scenarios.json` 中 D–M 目前只验证脚本确定性流转；AI 自然语言理解未做现场模型实测。
+`host-eval/` 保存本轮宿主 AI 按重构后 `SKILL.md` 完成的 6 类现场评估记录。脚本测试、固定样例和宿主现场设计分开标注。真机执行未做。

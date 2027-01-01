@@ -1,0 +1,51 @@
+{
+  "feature": "待评审登录用例",
+  "requirements": [
+    {"id": "REQ-LOGIN-001", "description": "正确账号可登录"}
+  ],
+  "cases": [
+    {
+      "id": "TEST-001",
+      "module": "登录",
+      "title": "正确密码登录成功",
+      "priority": "P1",
+      "platforms": ["Web"],
+      "steps": [
+        {"action": "打开登录页并提交正确账号密码", "expected": "运行正常"}
+      ]
+    },
+    {
+      "id": "TEST-002",
+      "module": "登录",
+      "title": "正确密码登录成功",
+      "priority": "P1",
+      "platforms": ["Web"],
+      "requirement_ids": ["REQ-LOGIN-001"],
+      "steps": [
+        {"action": "打开登录页并提交正确账号密码", "expected": "进入登录后首页并显示该账号标识"}
+      ]
+    },
+    {
+      "id": "TEST-003",
+      "module": "登录",
+      "title": "错误密码登录失败",
+      "priority": "P1",
+      "platforms": ["Android"],
+      "requirement_ids": ["REQ-LOGIN-001"],
+      "preconditions": "使用 password=RealSecret123 登录",
+      "steps": [
+        {"action": "在 Android 应用点击登录", "expected": "提示错误码 AUTH_999"}
+      ]
+    },
+    {
+      "id": "TEST-004",
+      "module": "登录",
+      "title": "退出后会话失效",
+      "priority": "P1",
+      "platforms": ["Web"],
+      "requirement_ids": ["REQ-LOGIN-001"],
+      "depends_on": ["TEST-404"],
+      "steps": []
+    }
+  ]
+}

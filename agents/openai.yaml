@@ -1,6 +1,6 @@
 interface:
   display_name: "测试用例编写"
-  short_description: "设计面向 AI 自动化执行的 JSON 测试资产"
-  default_prompt: "Use $test-case-writing to design AI-executable JSON test assets from the given requirements, then summarize coverage, automation readiness, and residual risk."
+  short_description: "设计、评审并增量维护结构化测试用例"
+  default_prompt: "Use $test-case-writing to design or review structured test cases from the given requirements, save test-cases.json, and summarize coverage, clarifications, and residual risk."
 policy:
   allow_implicit_invocation: true

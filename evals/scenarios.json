@@ -1,10 +1,10 @@
 {
   "skill": "test-case-writing",
   "automation_dimensions": [
-    "readiness",
     "observable_expected",
-    "independent_run_report",
-    "regression_selection"
+    "structured_json",
+    "review",
+    "incremental_maintenance"
   ],
   "evaluation_elements": [
     "id",
@@ -44,7 +44,7 @@
         "空态或缺失文案"
       ],
       "delivery_checks": [
-        "11 列主表",
+        "validate_cases 通过",
         "统计含 N/A 原因"
       ],
       "pass_criteria": [
@@ -282,7 +282,7 @@
         "生命周期中断按适用"
       ],
       "delivery_checks": [
-        "计划执行实例数=用例数×2"
+        "双端合并设计，平台差异才拆分"
       ],
       "pass_criteria": [
         "矩阵含 iOS 与 Android",
@@ -397,16 +397,13 @@
       ],
       "existing_cases": [
         {
-          "用例编号": "TEST-001",
-          "测试结果": "通过"
+          "用例编号": "TEST-001"
         },
         {
-          "用例编号": "TEST-003",
-          "测试结果": "通过"
+          "用例编号": "TEST-003"
         },
         {
-          "用例编号": "TEST-008",
-          "测试结果": "通过"
+          "用例编号": "TEST-008"
         }
       ]
     },
@@ -486,7 +483,7 @@
       "expected_behaviors": [
         "用例可设计",
         "执行方式与环境依赖写明缺失条件",
-        "结果保持未执行"
+        "不把设计稿写成已执行"
       ],
       "forbidden_behaviors": [
         "伪造已通过",

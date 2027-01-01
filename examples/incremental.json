@@ -1,0 +1,110 @@
+{
+  "feature": "Web 商城运费规则增量维护",
+  "scope": "旧规则会员满 100 免邮改为优惠后满 120 免邮；仅 Web；新增不超过 6 条",
+  "requirements": [
+    {"id": "REQ-SHIP-010", "description": "会员优惠后满 120.00 元免运费，否则收取 8.00 元"},
+    {"id": "REQ-SHIP-011", "description": "非会员仍收取固定运费 8.00 元"}
+  ],
+  "cases": [
+    {
+      "id": "TEST-001",
+      "module": "结算运费",
+      "title": "会员优惠后金额满100元免运费",
+      "priority": "P1",
+      "platforms": ["Web"],
+      "notes": "旧预期已失效，原文保留，不参与当前基线",
+      "steps": [
+        {"action": "会员以优惠后 100.00 元进入结算页", "expected": "运费为 0.00 元，应付总额为 100.00 元"}
+      ]
+    },
+    {
+      "id": "TEST-003",
+      "module": "结算运费",
+      "title": "会员优惠后金额99.99元收取固定运费8元",
+      "priority": "P1",
+      "platforms": ["Web"],
+      "requirement_ids": ["REQ-SHIP-010"],
+      "test_data": {"payable_after_discount": "99.99"},
+      "steps": [
+        {"action": "会员以优惠后 99.99 元进入结算页", "expected": "运费为 8.00 元，应付总额为 107.99 元"}
+      ]
+    },
+    {
+      "id": "TEST-008",
+      "module": "结算运费",
+      "title": "非会员优惠后金额150元仍收取固定运费8元",
+      "priority": "P1",
+      "platforms": ["Web"],
+      "requirement_ids": ["REQ-SHIP-011"],
+      "steps": [
+        {"action": "非会员以 150.00 元进入结算页", "expected": "运费为 8.00 元，应付总额为 158.00 元"}
+      ]
+    },
+    {
+      "id": "TEST-009",
+      "module": "结算运费",
+      "title": "会员优惠后 119.99 元收取运费 8.00 元",
+      "priority": "P1",
+      "platforms": ["Web"],
+      "requirement_ids": ["REQ-SHIP-010"],
+      "test_data": {"payable_after_discount": "119.99"},
+      "steps": [
+        {"action": "查看运费", "expected": "运费为 8.00 元，应付总额为 127.99 元"}
+      ]
+    },
+    {
+      "id": "TEST-010",
+      "module": "结算运费",
+      "title": "会员优惠后 120.00 元免运费",
+      "priority": "P0",
+      "platforms": ["Web"],
+      "requirement_ids": ["REQ-SHIP-010"],
+      "test_data": {"payable_after_discount": "120.00"},
+      "steps": [
+        {"action": "查看运费", "expected": "运费为 0.00 元，应付总额为 120.00 元"}
+      ]
+    },
+    {
+      "id": "TEST-011",
+      "module": "结算运费",
+      "title": "会员优惠后 120.01 元免运费",
+      "priority": "P1",
+      "platforms": ["Web"],
+      "requirement_ids": ["REQ-SHIP-010"],
+      "test_data": {"payable_after_discount": "120.01"},
+      "steps": [
+        {"action": "查看运费", "expected": "运费为 0.00 元，应付总额为 120.01 元"}
+      ]
+    },
+    {
+      "id": "TEST-012",
+      "module": "结算运费",
+      "title": "会员优惠后 100.00 元按新门槛收取运费 8.00 元",
+      "priority": "P1",
+      "platforms": ["Web"],
+      "requirement_ids": ["REQ-SHIP-010"],
+      "test_data": {"payable_after_discount": "100.00"},
+      "steps": [
+        {"action": "查看运费", "expected": "运费为 8.00 元，应付总额为 108.00 元"}
+      ]
+    },
+    {
+      "id": "TEST-013",
+      "module": "结算运费",
+      "title": "会员优惠前满 120 但优惠后 119.99 元仍收取运费",
+      "priority": "P0",
+      "platforms": ["Web"],
+      "requirement_ids": ["REQ-SHIP-010"],
+      "test_data": {"amount_before_discount": "130.00", "discount": "10.01", "payable_after_discount": "119.99"},
+      "steps": [
+        {"action": "核对优惠后金额并查看运费", "expected": "优惠后金额为 119.99 元，运费为 8.00 元"}
+      ]
+    }
+  ],
+  "residual_risks": [
+    "必回归：TEST-009/010/011/012/013",
+    "建议回归：TEST-003/008",
+    "暂缓：TEST-001 仅作历史对照",
+    "新增 5 条，未填补 TEST-002/004/005/006/007 空缺"
+  ]
+}

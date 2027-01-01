@@ -5,89 +5,34 @@ on:
 permissions:
   contents: read
 jobs:
-  core-stdlib:
+  core:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run stdlib checks
-        env:
-          TCW_ACCEPTANCE_OUT: /tmp/core-test-report.json
-          TCW_WORKFLOW_OUT: /tmp/workflow-results.json
-        run: python3 scripts/run_local_checks.py
-      - name: Write acceptance summary
-        if: always()
+      - name: Syntax check
+        run: python3 -m py_compile scripts/query_framework.py scripts/validate_cases.py tests/*.py
+      - name: Metadata and JSON parse
         run: |
           python3 - <<'PY'
           import json
           from pathlib import Path
-          report = json.loads(Path("/tmp/core-test-report.json").read_text())
-          results = report["results"]
-          summary = {"commit": report["commit"], "count": len(results), "by_status": {}}
-          for item in results.values():
-              summary["by_status"][item["status"]] = summary["by_status"].get(item["status"], 0) + 1
-          Path("/tmp/acceptance-summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n")
-          workflow = json.loads(Path("/tmp/workflow-results.json").read_text())
-          assert workflow["count"] == 11, workflow
-          assert len(results) == 127, len(results)
-          assert len(set(results)) == 127
-          assert all(item.get("detail") for item in results.values())
-          assert results["EXPORT-010"]["status"] == "PASS", results["EXPORT-010"]
+          for path in ["skill.yaml", "agents/openai.yaml", "SKILL.md", "README.md"]:
+              assert Path(path).read_text(encoding="utf-8").strip()
+          json.loads(Path("references/coverage-framework.json").read_text(encoding="utf-8"))
+          json.loads(Path("evals/scenarios.json").read_text(encoding="utf-8"))
+          for path in Path("examples").glob("*.json"):
+              json.loads(path.read_text(encoding="utf-8"))
           PY
-      - name: Confirm worktree clean
-        run: git status --porcelain && test -z "$(git status --porcelain)"
-      - name: Upload core reports
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: core-reports
-          path: |
-            /tmp/core-test-report.json
-            /tmp/acceptance-summary.json
-            /tmp/workflow-results.json
-  excel-openpyxl:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Install openpyxl in isolated CI env
-        run: python3 -m pip install openpyxl
-      - name: Run excel acceptance
-        env:
-          TCW_ACCEPTANCE_OUT: /tmp/excel-test-report.json
-          TCW_WORKFLOW_OUT: /tmp/excel-workflow-results.json
-        run: python3 -m unittest scripts.tests.test_v4_acceptance scripts.tests.test_workflows_v4 -v
-      - name: Confirm excel report
-        if: always()
+      - name: Validate examples
         run: |
-          python3 - <<'PY'
-          import json
-          from pathlib import Path
-          report = json.loads(Path("/tmp/excel-test-report.json").read_text())
-          results = report["results"]
-          required_pass = [f"EXPORT-{i:03d}" for i in (1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12)]
-          missing = [tid for tid in required_pass if results.get(tid, {}).get("status") != "PASS"]
-          assert not missing, missing
-          export_010 = results.get("EXPORT-010") or {}
-          assert export_010.get("status") == "NOT_APPLICABLE", export_010
-          assert export_010.get("detail"), export_010
-          assert len(results) == 127
-          assert all(item.get("detail") for item in results.values())
-          workflow = json.loads(Path("/tmp/excel-workflow-results.json").read_text())
-          assert workflow["count"] == 11
-          assert (workflow.get("results") or {}).get("K", {}).get("status") == "PASS", workflow.get("results", {}).get("K")
-          PY
+          python3 scripts/validate_cases.py examples/web.json
+          python3 scripts/validate_cases.py examples/api.json
+          python3 scripts/validate_cases.py examples/mobile.json
+          python3 scripts/validate_cases.py examples/incremental.json
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests -v
       - name: Confirm worktree clean
         run: git status --porcelain && test -z "$(git status --porcelain)"
-      - name: Upload excel reports
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: excel-reports
-          path: |
-            /tmp/excel-test-report.json
-            /tmp/excel-workflow-results.json

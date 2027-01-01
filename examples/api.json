@@ -1,0 +1,91 @@
+{
+  "feature": "异步任务 API 冒烟",
+  "scope": "仅 API；最多 5 条；无 UI、无文件上传",
+  "requirements": [
+    {"id": "REQ-JOB-001", "description": "POST /jobs 接收 requestId 与非空 text，返回 202 与 jobId"},
+    {"id": "REQ-JOB-002", "description": "同调用方同 requestId 同内容重试返回原 jobId"},
+    {"id": "REQ-JOB-003", "description": "GET /jobs/{jobId} 查询状态"},
+    {"id": "REQ-JOB-004", "description": "text 为空时拒绝，错误码文案待定"},
+    {"id": "REQ-JOB-005", "description": "响应要求快，但无 SLA"}
+  ],
+  "cases": [
+    {
+      "id": "TEST-001",
+      "module": "异步任务接口",
+      "title": "提交合法任务返回 202 与 jobId",
+      "priority": "P1",
+      "platforms": ["API"],
+      "requirement_ids": ["REQ-JOB-001"],
+      "preconditions": "已提供测试环境与服务账号；设计阶段不实际发请求",
+      "test_data": {
+        "requestId": {"source": "generated-per-run"},
+        "text": {"source": "fixture", "value": "non-empty fixture text"}
+      },
+      "steps": [
+        {"action": "使用非空 text 与新的 requestId 调用 POST /jobs", "expected": "状态码为 202，响应体包含非空 jobId"}
+      ],
+      "execution_requirements": {"environment": "已授权的测试 API", "capabilities": ["http"]},
+      "cleanup": "TEST-002 与 TEST-003 完成后再清理本次创建的任务"
+    },
+    {
+      "id": "TEST-002",
+      "module": "异步任务接口",
+      "title": "相同 requestId 与相同内容重试返回原 jobId",
+      "priority": "P1",
+      "platforms": ["API"],
+      "requirement_ids": ["REQ-JOB-002"],
+      "depends_on": ["TEST-001"],
+      "test_data": {
+        "requestId": {"source_case": "TEST-001", "source_field": "request.requestId"},
+        "text": {"source_case": "TEST-001", "source_field": "request.text"},
+        "jobId": {"source_case": "TEST-001", "source_field": "response.jobId"}
+      },
+      "steps": [
+        {"action": "使用相同 requestId 与相同 text 再次调用 POST /jobs", "expected": "返回的 jobId 与首次相同"}
+      ]
+    },
+    {
+      "id": "TEST-003",
+      "module": "异步任务接口",
+      "title": "使用已返回的 jobId 查询任务状态",
+      "priority": "P1",
+      "platforms": ["API"],
+      "requirement_ids": ["REQ-JOB-003"],
+      "depends_on": ["TEST-001"],
+      "test_data": {
+        "jobId": {"source_case": "TEST-001", "source_field": "response.jobId"}
+      },
+      "steps": [
+        {"action": "调用 GET /jobs/{jobId}", "expected": "返回该 jobId 对应的状态字段，不预设材料未声明的状态枚举"}
+      ]
+    },
+    {
+      "id": "TEST-004",
+      "module": "异步任务接口",
+      "title": "text 为空时拒绝创建任务",
+      "priority": "P2",
+      "platforms": ["API"],
+      "requirement_ids": ["REQ-JOB-004"],
+      "preconditions": "错误码与文案尚未确认",
+      "steps": [
+        {"action": "提交 text 为空的 POST /jobs", "expected": "请求被拒绝，响应不表示创建成功；具体错误码待澄清"}
+      ],
+      "cleanup": "确认未创建任务；若产生残留任务则仅清理本次请求相关数据"
+    },
+    {
+      "id": "TEST-005",
+      "module": "异步任务接口",
+      "title": "无 SLA 时只记录响应耗时观察值",
+      "priority": "P2",
+      "platforms": ["API"],
+      "requirement_ids": ["REQ-JOB-005"],
+      "steps": [
+        {"action": "调用一次合法 POST /jobs 并记录耗时", "expected": "得到可记录的实测耗时，不按虚构毫秒阈值判定通过或失败"}
+      ]
+    }
+  ],
+  "clarifications": [
+    {"id": "Q-001", "description": "text 为空时的错误码与错误文案未给出", "requirement_ids": ["REQ-JOB-004"]}
+  ],
+  "residual_risks": ["内部未重复创建因无数据库和日志权限，只能作为研发自查，不写入黑盒通过口径"]
+}
