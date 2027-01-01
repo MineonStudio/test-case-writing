@@ -1,5 +1,5 @@
 name: "test-case-writing"
 title: "Test case writing"
-description: "Design, query, execute-record, and report software test cases as JSON assets in an AI conversation. Use when writing, updating, reviewing, querying, recording results, resuming a test run, or exporting Excel/CSV. Do not use for ordinary coding, or for operating real production systems. 在 AI 会话中设计、查询、记录和汇总测试用例时使用；普通编码或操作真实生产系统时不要使用。"
+description: "Design and maintain AI-executable test-case assets, then hand them off for automation and read independent run reports. Use when writing, updating, reviewing, querying, selecting regression scope, validating run reports, or exporting Excel/CSV. Do not use for ordinary coding, operating production systems, or running a manual test-management workflow. 用于设计并维护面向 AI 自动化执行的测试用例资产，交接执行并只读分析独立结果；普通编码、操作生产系统或人工测试管理时不要使用。"
 category: "Work and knowledge"
 include_in_prompt: true

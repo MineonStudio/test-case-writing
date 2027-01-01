@@ -16,6 +16,7 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 from tcw.export_view import prepare_export_asset  # noqa: E402
+from tcw.io import load_json_file  # noqa: E402
 from tcw.model import steps_to_columns  # noqa: E402
 from validate_cases import (  # noqa: E402
     DEFAULT_SHEETS,
@@ -178,9 +179,9 @@ def stats_rows(data):
     return rows
 
 
-def build_workbook_model(data):
+def build_workbook_model(data, report=None):
     """Return a pure-Python workbook model that tests can inspect without openpyxl."""
-    asset = prepare_export_asset(data) if isinstance(data, dict) else {"cases": data}
+    asset = prepare_export_asset(data, report) if isinstance(data, dict) else {"cases": data}
     cases = list(asset.get("cases") or [])
     data = dict(asset)
     data["cases"] = cases
@@ -318,6 +319,7 @@ def main(argv=None):
     parser.add_argument("--overwrite", action="store_true", help="Allow replacing an existing output file")
     parser.add_argument("--skip-validate", action="store_true", help="Skip validate_cases checks before export")
     parser.add_argument("--validate-only", action="store_true", help="Validate and print status without writing XLSX")
+    parser.add_argument("--run-report", help="Optional independent run report used only to fill exported results")
     args = parser.parse_args(argv)
 
     input_path = Path(args.path)
@@ -369,7 +371,8 @@ def main(argv=None):
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
 
-    model = build_workbook_model(data)
+    report = load_json_file(Path(args.run_report)) if args.run_report else None
+    model = build_workbook_model(data, report)
     write_xlsx(model, output_path)
     print(f"exported: {output_path}")
     return 0

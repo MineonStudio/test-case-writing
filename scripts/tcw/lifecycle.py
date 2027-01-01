@@ -16,9 +16,10 @@ def all_known_ids(asset):
 def next_case_id(asset, prefix="TEST"):
     nums = []
     for cid in all_known_ids(asset):
-        if cid.startswith(prefix + "-"):
+        if cid == prefix or cid.startswith(prefix + "-"):
+            tail = cid.split("-")[-1]
             try:
-                nums.append(int(cid.split("-")[-1]))
+                nums.append(int(tail))
             except ValueError:
                 pass
     return f"{prefix}-{(max(nums) + 1) if nums else 1:03d}"

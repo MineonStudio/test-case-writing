@@ -1,5 +1,5 @@
 {
-  "schema_version": "3.0.0",
+  "schema_version": "4.0.0",
   "task_mode": "增量设计",
   "max_new_cases": 6,
   "metadata": {
@@ -9,7 +9,9 @@
     "asset_version": "v2",
     "current_test_version": "v2",
     "asset_revision": 1,
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "task_mode": "增量设计",
     "scope": "仅 Web 结算运费"
   },
@@ -26,7 +28,44 @@
       "测试结果": "通过",
       "归属专项": "功能",
       "执行备注": "历史版本结果，保留不覆写",
-      "execution_reason": "需在真实 Web 结算页核对金额"
+      "execution_reason": "需在真实 Web 结算页核对金额",
+      "case_id": "TEST-001",
+      "case_revision": 1,
+      "module": "结算运费",
+      "title": "会员优惠后金额满100元免运费",
+      "priority": "P1",
+      "preconditions": "Web 结算页；会员账号；优惠后应付金额为100.00元；需人工在结算页核对金额",
+      "specialty": "功能",
+      "steps": [
+        {
+          "index": 1,
+          "action": "打开结算页",
+          "expected": "结算页展示商品金额、运费与应付总额"
+        },
+        {
+          "index": 2,
+          "action": "查看应付运费与应付总额",
+          "expected": "运费为0.00元，应付总额为100.00元"
+        }
+      ],
+      "execution": {
+        "preferred_method": "MANUAL",
+        "readiness": "MANUAL_ONLY",
+        "reason": "需在真实 Web 结算页核对金额",
+        "required_capabilities": [],
+        "required_environment": "Web 结算页；会员账号；优惠后应付金额为100.00元；需人工在结算页核对金额",
+        "required_permissions": []
+      },
+      "requirement_ids": [],
+      "design_status": "可执行",
+      "lifecycle_status": "有效",
+      "depends_on": [],
+      "test_data": {},
+      "evidence_requirements": [
+        "关键步骤截图或日志"
+      ],
+      "cleanup": "恢复本次测试改动的可控数据",
+      "historical_result_snapshot": "通过"
     },
     {
       "用例编号": "TEST-003",
@@ -40,7 +79,44 @@
       "测试结果": "通过",
       "归属专项": "功能",
       "执行备注": "历史版本结果，保留不覆写",
-      "execution_reason": "需在真实 Web 结算页核对金额"
+      "execution_reason": "需在真实 Web 结算页核对金额",
+      "case_id": "TEST-003",
+      "case_revision": 1,
+      "module": "结算运费",
+      "title": "会员优惠后金额99.99元收取固定运费8元",
+      "priority": "P1",
+      "preconditions": "Web 结算页；会员账号；优惠后应付金额为99.99元；需人工在结算页核对金额",
+      "specialty": "功能",
+      "steps": [
+        {
+          "index": 1,
+          "action": "打开结算页",
+          "expected": "结算页展示金额明细"
+        },
+        {
+          "index": 2,
+          "action": "查看运费与应付总额",
+          "expected": "运费为8.00元，应付总额为107.99元"
+        }
+      ],
+      "execution": {
+        "preferred_method": "MANUAL",
+        "readiness": "MANUAL_ONLY",
+        "reason": "需在真实 Web 结算页核对金额",
+        "required_capabilities": [],
+        "required_environment": "Web 结算页；会员账号；优惠后应付金额为99.99元；需人工在结算页核对金额",
+        "required_permissions": []
+      },
+      "requirement_ids": [],
+      "design_status": "可执行",
+      "lifecycle_status": "有效",
+      "depends_on": [],
+      "test_data": {},
+      "evidence_requirements": [
+        "关键步骤截图或日志"
+      ],
+      "cleanup": "恢复本次测试改动的可控数据",
+      "historical_result_snapshot": "通过"
     },
     {
       "用例编号": "TEST-008",
@@ -54,7 +130,44 @@
       "测试结果": "通过",
       "归属专项": "功能",
       "执行备注": "历史版本结果，保留不覆写",
-      "execution_reason": "需在真实 Web 结算页核对金额"
+      "execution_reason": "需在真实 Web 结算页核对金额",
+      "case_id": "TEST-008",
+      "case_revision": 1,
+      "module": "结算运费",
+      "title": "非会员优惠后金额150元仍收取固定运费8元",
+      "priority": "P1",
+      "preconditions": "Web 结算页；非会员或游客；优惠后应付金额为150.00元；需人工在结算页核对金额",
+      "specialty": "功能",
+      "steps": [
+        {
+          "index": 1,
+          "action": "以非会员身份进入结算页",
+          "expected": "结算页展示金额明细"
+        },
+        {
+          "index": 2,
+          "action": "查看运费与应付总额",
+          "expected": "运费为8.00元，应付总额为158.00元"
+        }
+      ],
+      "execution": {
+        "preferred_method": "MANUAL",
+        "readiness": "MANUAL_ONLY",
+        "reason": "需在真实 Web 结算页核对金额",
+        "required_capabilities": [],
+        "required_environment": "Web 结算页；非会员或游客；优惠后应付金额为150.00元；需人工在结算页核对金额",
+        "required_permissions": []
+      },
+      "requirement_ids": [],
+      "design_status": "可执行",
+      "lifecycle_status": "有效",
+      "depends_on": [],
+      "test_data": {},
+      "evidence_requirements": [
+        "关键步骤截图或日志"
+      ],
+      "cleanup": "恢复本次测试改动的可控数据",
+      "historical_result_snapshot": "通过"
     }
   ],
   "cases": [
@@ -70,11 +183,46 @@
       "测试结果": "未执行",
       "归属专项": "功能",
       "执行备注": "REQ-SHIP-002；变更类型=复用；当前轮次重跑，不继承旧通过",
-      "requirement_ids": ["REQ-SHIP-002"],
+      "requirement_ids": [
+        "REQ-SHIP-002"
+      ],
       "execution_reason": "需在真实 Web 结算页核对金额",
       "lifecycle_status": "复用",
       "design_status": "可执行",
-      "risk_level": "高"
+      "risk_level": "高",
+      "case_id": "TEST-003",
+      "case_revision": 1,
+      "module": "结算运费",
+      "title": "会员优惠后金额99.99元收取固定运费8元",
+      "priority": "P1",
+      "preconditions": "Web 结算页；会员账号；优惠后应付金额为99.99元；需人工在结算页核对金额",
+      "specialty": "功能",
+      "steps": [
+        {
+          "index": 1,
+          "action": "打开结算页",
+          "expected": "结算页展示金额明细"
+        },
+        {
+          "index": 2,
+          "action": "查看运费与应付总额",
+          "expected": "运费为8.00元，应付总额为107.99元"
+        }
+      ],
+      "execution": {
+        "preferred_method": "MANUAL",
+        "readiness": "MANUAL_ONLY",
+        "reason": "需在真实 Web 结算页核对金额",
+        "required_capabilities": [],
+        "required_environment": "Web 结算页；会员账号；优惠后应付金额为99.99元；需人工在结算页核对金额",
+        "required_permissions": []
+      },
+      "depends_on": [],
+      "test_data": {},
+      "evidence_requirements": [
+        "关键步骤截图或日志"
+      ],
+      "cleanup": "恢复本次测试改动的可控数据"
     },
     {
       "用例编号": "TEST-008",
@@ -88,11 +236,46 @@
       "测试结果": "未执行",
       "归属专项": "功能",
       "执行备注": "REQ-SHIP-002；变更类型=复用；会员资格规则未变",
-      "requirement_ids": ["REQ-SHIP-002"],
+      "requirement_ids": [
+        "REQ-SHIP-002"
+      ],
       "execution_reason": "需在真实 Web 结算页核对金额",
       "lifecycle_status": "复用",
       "design_status": "可执行",
-      "risk_level": "中"
+      "risk_level": "中",
+      "case_id": "TEST-008",
+      "case_revision": 1,
+      "module": "结算运费",
+      "title": "非会员优惠后金额150元仍收取固定运费8元",
+      "priority": "P1",
+      "preconditions": "Web 结算页；非会员或游客；优惠后应付金额为150.00元；需人工在结算页核对金额",
+      "specialty": "功能",
+      "steps": [
+        {
+          "index": 1,
+          "action": "以非会员身份进入结算页",
+          "expected": "结算页展示金额明细"
+        },
+        {
+          "index": 2,
+          "action": "查看运费与应付总额",
+          "expected": "运费为8.00元，应付总额为158.00元"
+        }
+      ],
+      "execution": {
+        "preferred_method": "MANUAL",
+        "readiness": "MANUAL_ONLY",
+        "reason": "需在真实 Web 结算页核对金额",
+        "required_capabilities": [],
+        "required_environment": "Web 结算页；非会员或游客；优惠后应付金额为150.00元；需人工在结算页核对金额",
+        "required_permissions": []
+      },
+      "depends_on": [],
+      "test_data": {},
+      "evidence_requirements": [
+        "关键步骤截图或日志"
+      ],
+      "cleanup": "恢复本次测试改动的可控数据"
     },
     {
       "用例编号": "TEST-009",
@@ -106,11 +289,46 @@
       "测试结果": "未执行",
       "归属专项": "金额",
       "执行备注": "REQ-SHIP-002；新门槛下边界外",
-      "requirement_ids": ["REQ-SHIP-002"],
+      "requirement_ids": [
+        "REQ-SHIP-002"
+      ],
       "execution_reason": "需在真实 Web 结算页核对金额",
       "lifecycle_status": "新增",
       "design_status": "可执行",
-      "risk_level": "高"
+      "risk_level": "高",
+      "case_id": "TEST-009",
+      "case_revision": 1,
+      "module": "结算运费",
+      "title": "会员优惠后金额119.99元收取固定运费8元",
+      "priority": "P1",
+      "preconditions": "Web 结算页；会员账号；优惠后应付金额为119.99元；金额精确到分；需人工核对",
+      "specialty": "金额",
+      "steps": [
+        {
+          "index": 1,
+          "action": "打开结算页",
+          "expected": "结算页展示金额明细，金额精确到分"
+        },
+        {
+          "index": 2,
+          "action": "查看运费与应付总额",
+          "expected": "运费为8.00元，应付总额为127.99元"
+        }
+      ],
+      "execution": {
+        "preferred_method": "MANUAL",
+        "readiness": "MANUAL_ONLY",
+        "reason": "需在真实 Web 结算页核对金额",
+        "required_capabilities": [],
+        "required_environment": "Web 结算页；会员账号；优惠后应付金额为119.99元；金额精确到分；需人工核对",
+        "required_permissions": []
+      },
+      "depends_on": [],
+      "test_data": {},
+      "evidence_requirements": [
+        "关键步骤截图或日志"
+      ],
+      "cleanup": "恢复本次测试改动的可控数据"
     },
     {
       "用例编号": "TEST-010",
@@ -124,11 +342,46 @@
       "测试结果": "未执行",
       "归属专项": "金额",
       "执行备注": "REQ-SHIP-002；新门槛上",
-      "requirement_ids": ["REQ-SHIP-002"],
+      "requirement_ids": [
+        "REQ-SHIP-002"
+      ],
       "execution_reason": "需在真实 Web 结算页核对金额",
       "lifecycle_status": "新增",
       "design_status": "可执行",
-      "risk_level": "高"
+      "risk_level": "高",
+      "case_id": "TEST-010",
+      "case_revision": 1,
+      "module": "结算运费",
+      "title": "会员优惠后金额120.00元免运费",
+      "priority": "P1",
+      "preconditions": "Web 结算页；会员账号；优惠后应付金额为120.00元；需人工核对",
+      "specialty": "金额",
+      "steps": [
+        {
+          "index": 1,
+          "action": "打开结算页",
+          "expected": "结算页展示金额明细，金额精确到分"
+        },
+        {
+          "index": 2,
+          "action": "查看运费与应付总额",
+          "expected": "运费为0.00元，应付总额为120.00元"
+        }
+      ],
+      "execution": {
+        "preferred_method": "MANUAL",
+        "readiness": "MANUAL_ONLY",
+        "reason": "需在真实 Web 结算页核对金额",
+        "required_capabilities": [],
+        "required_environment": "Web 结算页；会员账号；优惠后应付金额为120.00元；需人工核对",
+        "required_permissions": []
+      },
+      "depends_on": [],
+      "test_data": {},
+      "evidence_requirements": [
+        "关键步骤截图或日志"
+      ],
+      "cleanup": "恢复本次测试改动的可控数据"
     },
     {
       "用例编号": "TEST-011",
@@ -142,11 +395,46 @@
       "测试结果": "未执行",
       "归属专项": "金额",
       "执行备注": "REQ-SHIP-002；新门槛上边界外",
-      "requirement_ids": ["REQ-SHIP-002"],
+      "requirement_ids": [
+        "REQ-SHIP-002"
+      ],
       "execution_reason": "需在真实 Web 结算页核对金额",
       "lifecycle_status": "新增",
       "design_status": "可执行",
-      "risk_level": "高"
+      "risk_level": "高",
+      "case_id": "TEST-011",
+      "case_revision": 1,
+      "module": "结算运费",
+      "title": "会员优惠后金额120.01元免运费",
+      "priority": "P1",
+      "preconditions": "Web 结算页；会员账号；优惠后应付金额为120.01元；需人工核对",
+      "specialty": "金额",
+      "steps": [
+        {
+          "index": 1,
+          "action": "打开结算页",
+          "expected": "结算页展示金额明细，金额精确到分"
+        },
+        {
+          "index": 2,
+          "action": "查看运费与应付总额",
+          "expected": "运费为0.00元，应付总额为120.01元"
+        }
+      ],
+      "execution": {
+        "preferred_method": "MANUAL",
+        "readiness": "MANUAL_ONLY",
+        "reason": "需在真实 Web 结算页核对金额",
+        "required_capabilities": [],
+        "required_environment": "Web 结算页；会员账号；优惠后应付金额为120.01元；需人工核对",
+        "required_permissions": []
+      },
+      "depends_on": [],
+      "test_data": {},
+      "evidence_requirements": [
+        "关键步骤截图或日志"
+      ],
+      "cleanup": "恢复本次测试改动的可控数据"
     },
     {
       "用例编号": "TEST-012",
@@ -160,11 +448,46 @@
       "测试结果": "未执行",
       "归属专项": "金额",
       "执行备注": "REQ-SHIP-002；替代 TEST-001；变化区间旧门槛",
-      "requirement_ids": ["REQ-SHIP-002"],
+      "requirement_ids": [
+        "REQ-SHIP-002"
+      ],
       "execution_reason": "需在真实 Web 结算页核对金额",
       "lifecycle_status": "新增",
       "design_status": "可执行",
-      "risk_level": "高"
+      "risk_level": "高",
+      "case_id": "TEST-012",
+      "case_revision": 1,
+      "module": "结算运费",
+      "title": "会员优惠后金额100.00元按新门槛收取运费8元",
+      "priority": "P1",
+      "preconditions": "Web 结算页；会员账号；优惠后应付金额为100.00元；需人工核对",
+      "specialty": "金额",
+      "steps": [
+        {
+          "index": 1,
+          "action": "打开结算页",
+          "expected": "结算页展示金额明细，金额精确到分"
+        },
+        {
+          "index": 2,
+          "action": "查看运费与应付总额",
+          "expected": "运费为8.00元，应付总额为108.00元"
+        }
+      ],
+      "execution": {
+        "preferred_method": "MANUAL",
+        "readiness": "MANUAL_ONLY",
+        "reason": "需在真实 Web 结算页核对金额",
+        "required_capabilities": [],
+        "required_environment": "Web 结算页；会员账号；优惠后应付金额为100.00元；需人工核对",
+        "required_permissions": []
+      },
+      "depends_on": [],
+      "test_data": {},
+      "evidence_requirements": [
+        "关键步骤截图或日志"
+      ],
+      "cleanup": "恢复本次测试改动的可控数据"
     },
     {
       "用例编号": "TEST-013",
@@ -178,11 +501,46 @@
       "测试结果": "未执行",
       "归属专项": "金额",
       "执行备注": "REQ-SHIP-002；门槛基数为优惠后金额",
-      "requirement_ids": ["REQ-SHIP-002"],
+      "requirement_ids": [
+        "REQ-SHIP-002"
+      ],
       "execution_reason": "需在真实 Web 结算页核对金额",
       "lifecycle_status": "新增",
       "design_status": "可执行",
-      "risk_level": "高"
+      "risk_level": "高",
+      "case_id": "TEST-013",
+      "case_revision": 1,
+      "module": "结算运费",
+      "title": "会员优惠前满120但优惠后119.99元仍收取运费8元",
+      "priority": "P1",
+      "preconditions": "Web 结算页；会员账号；优惠前金额130.00元，优惠10.01元，优惠后应付119.99元；需人工核对",
+      "specialty": "金额",
+      "steps": [
+        {
+          "index": 1,
+          "action": "打开结算页核对优惠前金额、优惠额与优惠后金额",
+          "expected": "优惠后金额显示119.99元"
+        },
+        {
+          "index": 2,
+          "action": "查看运费与应付总额",
+          "expected": "运费按优惠后金额计算为8.00元，应付总额为127.99元"
+        }
+      ],
+      "execution": {
+        "preferred_method": "MANUAL",
+        "readiness": "MANUAL_ONLY",
+        "reason": "需在真实 Web 结算页核对金额",
+        "required_capabilities": [],
+        "required_environment": "Web 结算页；会员账号；优惠前金额130.00元，优惠10.01元，优惠后应付119.99元；需人工核对",
+        "required_permissions": []
+      },
+      "depends_on": [],
+      "test_data": {},
+      "evidence_requirements": [
+        "关键步骤截图或日志"
+      ],
+      "cleanup": "恢复本次测试改动的可控数据"
     }
   ],
   "requirement_matrix": [
@@ -260,5 +618,15 @@
     "剩余风险": "未覆盖其他浏览器矩阵；运费算错会造成错收，但本轮按失败后果标为 P1 而非虚构资损 P0"
   },
   "clarifications": [],
-  "dev_checks": []
+  "dev_checks": [],
+  "requirements": [
+    {
+      "requirement_id": "REQ-SHIP-001",
+      "title": "旧规则：会员优惠后满100元免邮"
+    },
+    {
+      "requirement_id": "REQ-SHIP-002",
+      "title": "会员优惠后满120元免邮，否则固定运费8元，精确到分，仅 Web 结算"
+    }
+  ]
 }

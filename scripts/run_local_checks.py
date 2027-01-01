@@ -12,13 +12,12 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def run(args, env=None):
     print("+", " ".join(args))
-    proc = subprocess.run(args, cwd=str(ROOT), env=env)
-    return proc.returncode
+    return subprocess.run(args, cwd=str(ROOT), env=env).returncode
 
 
 def main():
     env = os.environ.copy()
-    env["TCW_REPORT_OUT"] = "/tmp/tcw-stdlib-report.json"
+    env["TCW_ACCEPTANCE_OUT"] = env.get("TCW_ACCEPTANCE_OUT", "/tmp/core-test-report.json")
     cmds = [
         [sys.executable, "scripts/validate_framework.py"],
         [sys.executable, "scripts/validate_cases.py", "evals/samples/scenario-a-web-mall-incremental.json"],

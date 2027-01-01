@@ -8,7 +8,8 @@ from datetime import datetime, timezone
 from .constants import INACTIVE_LIFECYCLE, SCHEMA_VERSION
 
 STEP_RE = re.compile(r"(?m)^\s*(\d+)\s*[\.、\)]\s*")
-ID_TOKEN_RE = re.compile(r"(?<![A-Za-z0-9_])([A-Za-z][A-Za-z0-9_]*-\d+)(?![0-9])")
+ID_TOKEN_RE = re.compile(r"(?<![A-Za-z0-9_-])([A-Za-z][A-Za-z0-9]*(?:-[A-Za-z0-9]+)+)(?![A-Za-z0-9_-])")
+CASE_ID_RE = re.compile(r"^[A-Za-z][A-Za-z0-9]*(?:-[A-Za-z0-9]+)+$")
 
 
 def utc_now():
@@ -34,7 +35,7 @@ def split_ids(value):
     raw = text(value).strip()
     if not raw:
         return []
-    return [p.strip() for p in re.split(r"[,，;；\s]+", raw) if p.strip()]
+    return [p.strip() for p in re.split(r"[,，;；\n\r]+", raw) if p.strip()]
 
 
 def exact_ids_in_text(blob):
@@ -199,29 +200,28 @@ def normalize_case_for_export(case):
 
 
 def get_current_baseline(asset):
-    replaced = set()
-    paused = set()
-    restored = set()
+    state = {}
     for rel in asset.get("change_relations") or []:
         ctype = text(rel.get("变更类型") or rel.get("change_type"))
         old_id = text(rel.get("原用例编号") or rel.get("old_case_id"))
         new_id = text(rel.get("新用例编号") or rel.get("new_case_id"))
-        active = text(rel.get("当前是否参与执行") or rel.get("active"))
-        if ctype in {"替代", "废弃"} or active in {"否", "false", "False", "0"}:
-            if old_id:
-                replaced.add(old_id)
-        if ctype == "暂停" and old_id:
-            paused.add(old_id)
-        if ctype == "恢复":
-            restored.add(new_id or old_id)
+        if ctype in {"替代", "废弃"} and old_id:
+            state[old_id] = "inactive"
+        elif ctype == "暂停" and old_id:
+            state[old_id] = "inactive"
+        elif ctype == "恢复":
+            state[new_id or old_id] = "active"
+        elif ctype in {"拆分", "合并"} and old_id:
+            state[old_id] = "inactive"
     out = []
     for case in asset.get("cases") or []:
         cid = case_id_of(case)
         life = text(case.get("lifecycle_status") or "")
-        if cid in restored:
+        decided = state.get(cid)
+        if decided == "active":
             out.append(case)
             continue
-        if cid in replaced or cid in paused or life in INACTIVE_LIFECYCLE or case.get("in_current_baseline") is False:
+        if decided == "inactive" or life in INACTIVE_LIFECYCLE or case.get("in_current_baseline") is False:
             continue
         out.append(case)
     return out

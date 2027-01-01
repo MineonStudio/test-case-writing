@@ -1,12 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/MineonStudio/test-case-writing/schemas/test-cases.schema.json",
-  "title": "test-case-writing asset",
+  "title": "test-case-writing design asset",
   "type": "object",
   "required": ["schema_version", "metadata", "cases"],
   "additionalProperties": true,
   "properties": {
-    "schema_version": {"type": "string", "enum": ["3.0.0", "3.1.0"]},
+    "schema_version": {"type": "string", "enum": ["4.0.0"]},
     "metadata": {
       "type": "object",
       "required": ["project_id", "asset_revision"],
@@ -16,16 +16,10 @@
         "project_name": {"type": "string"},
         "requirement_version": {"type": "string"},
         "asset_version": {"type": "string"},
-        "current_test_version": {"type": "string"},
-        "current_plan_id": {"type": "string"},
-        "current_run_id": {"type": "string"},
-        "created_at": {"type": "string"},
-        "updated_at": {"type": "string"},
-        "source": {"type": "string"},
+        "asset_revision": {"type": "integer", "minimum": 1},
         "platforms": {"type": "array", "items": {"type": "string"}},
-        "scope": {"type": "string"},
         "task_mode": {"type": "string"},
-        "asset_revision": {"type": "integer", "minimum": 1}
+        "scope": {"type": "string"}
       }
     },
     "requirements": {
@@ -33,8 +27,9 @@
       "items": {
         "type": "object",
         "additionalProperties": true,
+        "required": ["requirement_id"],
         "properties": {
-          "requirement_id": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"},
+          "requirement_id": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9]*(?:-[A-Za-z0-9]+)+$"},
           "title": {"type": "string"}
         }
       }
@@ -44,22 +39,25 @@
       "items": {
         "type": "object",
         "additionalProperties": true,
-        "anyOf": [
-          {"required": ["case_id"]},
-          {"required": ["用例编号"]}
-        ],
+        "required": ["case_id", "case_revision", "steps", "execution"],
         "properties": {
-          "case_id": {"type": "string"},
-          "用例编号": {"type": "string"},
+          "case_id": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9]*(?:-[A-Za-z0-9]+)+$"},
           "case_revision": {"type": "integer", "minimum": 1},
           "requirement_ids": {"type": "array", "items": {"type": "string"}},
           "priority": {"type": "string", "enum": ["P0", "P1", "P2", "P3"]},
-          "execution_method": {"type": "string", "enum": ["AI 执行", "人工执行"]},
-          "execution_reason": {"type": "string"},
-          "required_tools": {"type": "array", "items": {"type": "string"}},
-          "required_environment": {"type": "string"},
-          "required_permissions": {"type": "array", "items": {"type": "string"}},
-          "execution_capability_status": {"type": "string"},
+          "depends_on": {"type": "array", "items": {"type": "string"}},
+          "execution": {
+            "type": "object",
+            "additionalProperties": true,
+            "required": ["preferred_method", "readiness"],
+            "properties": {
+              "preferred_method": {"type": "string"},
+              "readiness": {"type": "string", "enum": ["AI_READY", "AI_CONDITIONAL", "AI_ASSISTED", "MANUAL_ONLY", "DEV_CHECK", "NEEDS_CLARIFICATION"]},
+              "required_capabilities": {"type": "array", "items": {"type": "string"}},
+              "required_environment": {"type": "string"},
+              "required_permissions": {"type": "array", "items": {"type": "string"}}
+            }
+          },
           "steps": {
             "type": "array",
             "items": {
@@ -76,97 +74,17 @@
         }
       }
     },
-    "requirement_matrix": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "additionalProperties": true,
-        "properties": {
-          "需求编号": {"type": "string"},
-          "覆盖状态": {"type": "string", "enum": ["已覆盖", "部分覆盖", "未覆盖", "待澄清", "不适用"]}
-        }
-      }
-    },
-    "change_relations": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "additionalProperties": true,
-        "properties": {
-          "变更类型": {"type": "string", "enum": ["新增", "修改", "复用", "替代", "废弃", "暂停", "恢复", "缺陷回归", "拆分", "合并"]}
-        }
-      }
-    },
-    "execution_plans": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "additionalProperties": true,
-        "required": ["plan_id"],
-        "properties": {
-          "plan_id": {"type": "string"},
-          "selected_case_ids": {"type": "array", "items": {"type": "string"}},
-          "status": {"type": "string"}
-        }
-      }
-    },
-    "execution_instances": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "additionalProperties": true,
-        "required": ["instance_id", "case_id"],
-        "properties": {
-          "instance_id": {"type": "string"},
-          "case_id": {"type": "string"},
-          "platform": {"type": "string"},
-          "device": {"type": "string"},
-          "environment": {"type": "string"},
-          "test_version": {"type": "string"},
-          "run_id": {"type": "string"},
-          "plan_id": {"type": "string"}
-        }
-      }
-    },
-    "execution_runs": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "additionalProperties": true,
-        "properties": {
-          "execution_id": {"type": "string"},
-          "instance_id": {"type": "string"},
-          "operation_id": {"type": "string"},
-          "result": {"type": "string", "enum": ["未执行", "通过", "失败", "阻塞"]},
-          "record_status": {"type": "string", "enum": ["有效", "已更正", "撤销"]},
-          "executed_at": {"type": "string"}
-        }
-      }
-    },
-    "platform_matrix": {"type": "array", "items": {"type": "object", "additionalProperties": true}},
+    "requirement_matrix": {"type": "array", "items": {"type": "object", "additionalProperties": true}},
+    "change_relations": {"type": "array", "items": {"type": "object", "additionalProperties": true}},
     "clarifications": {"type": "array", "items": {"type": "object", "additionalProperties": true}},
     "dev_checks": {"type": "array", "items": {"type": "object", "additionalProperties": true}},
     "environment_dependencies": {"type": "array"},
-    "defects": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "additionalProperties": true,
-        "properties": {
-          "defect_id": {"type": "string"},
-          "kind": {"type": "string"},
-          "case_ids": {"type": "array", "items": {"type": "string"}}
-        }
-      }
-    },
     "residual_risks": {"type": "array"},
-    "session_context": {"type": "object", "additionalProperties": true},
-    "stats": {"type": "object", "additionalProperties": true},
     "historical_cases": {"type": "array", "items": {"type": "object", "additionalProperties": true}},
     "decision_tables": {"type": "array", "items": {"type": "object", "additionalProperties": true}},
     "permission_matrices": {"type": "array", "items": {"type": "object", "additionalProperties": true}},
     "promotion_matrices": {"type": "array", "items": {"type": "object", "additionalProperties": true}},
     "state_transitions": {"type": "array", "items": {"type": "object", "additionalProperties": true}},
-    "tenant_rules": {"type": "array", "items": {"type": "object", "additionalProperties": true}}
+    "test_data_profiles": {"type": "array", "items": {"type": "object", "additionalProperties": true}}
   }
 }

@@ -1,6 +1,6 @@
 # 回归评估集
 
-`scenarios.json` 含 22 个固定模拟需求。每条包含 11 项评估要素：
+`scenarios.json` 含 22 个固定模拟需求，并增加自动化执行评估维度。核心验收定义见 `evals/acceptance-requirements.json`。每条包含 11 项评估要素：
 
 1. `id`
 2. `name`

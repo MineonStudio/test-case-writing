@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/MineonStudio/test-case-writing/schemas/test-run.schema.json",
+  "title": "test-case-writing run report",
+  "type": "object",
+  "required": ["schema_version", "project_id", "run_id", "test_version", "asset_revision", "platform", "selected_cases", "results"],
+  "additionalProperties": true,
+  "properties": {
+    "schema_version": {"type": "string", "enum": ["1.0.0"]},
+    "project_id": {"type": "string"},
+    "run_id": {"type": "string"},
+    "test_version": {"type": "string"},
+    "asset_revision": {"type": "integer", "minimum": 1},
+    "platform": {"type": "string"},
+    "device": {"type": "string"},
+    "environment": {"type": "string"},
+    "started_at": {"type": "string"},
+    "finished_at": {"type": "string"},
+    "selected_cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["case_id", "case_revision"],
+        "additionalProperties": true,
+        "properties": {
+          "case_id": {"type": "string"},
+          "case_revision": {"type": "integer", "minimum": 1}
+        }
+      }
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["case_id", "case_revision", "result"],
+        "additionalProperties": true,
+        "properties": {
+          "case_id": {"type": "string"},
+          "case_revision": {"type": "integer", "minimum": 1},
+          "result": {"type": "string", "enum": ["未执行", "通过", "失败", "阻塞"]},
+          "actual_result": {"type": "string"},
+          "failure_category": {"type": "string"},
+          "evidence": {},
+          "attempts": {"type": "integer", "minimum": 1}
+        }
+      }
+    }
+  }
+}

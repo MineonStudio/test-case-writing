@@ -1,19 +1,23 @@
 from __future__ import annotations
 
-import fcntl
 import json
-import math
 import os
 import tempfile
+import time
 from pathlib import Path
+
+try:
+    import fcntl
+except ImportError:  # Windows native Python: read-only paths must still import.
+    fcntl = None
 
 
 class AssetError(Exception):
     pass
 
 
-# Test hook: raise before os.replace so callers can assert the original file is intact.
 INTERRUPT_BEFORE_REPLACE = False
+LOCK_TIMEOUT_SEC = 5.0
 
 
 class DuplicateKeyError(ValueError):
@@ -61,26 +65,39 @@ def atomic_write_json(path: Path, data):
 
 
 class AssetLock:
-    def __init__(self, path: Path):
+    def __init__(self, path: Path, timeout=LOCK_TIMEOUT_SEC):
         self.path = Path(path)
         self.lock_path = self.path.with_suffix(self.path.suffix + ".lock")
+        self.timeout = timeout
         self.fh = None
 
     def __enter__(self):
         self.lock_path.parent.mkdir(parents=True, exist_ok=True)
         self.fh = open(self.lock_path, "a+", encoding="utf-8")
-        fcntl.flock(self.fh.fileno(), fcntl.LOCK_EX)
-        return self
+        if fcntl is None:
+            return self
+        deadline = time.time() + self.timeout
+        while True:
+            try:
+                fcntl.flock(self.fh.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+                return self
+            except BlockingIOError:
+                if time.time() >= deadline:
+                    self.fh.close()
+                    self.fh = None
+                    raise AssetError("lock timeout")
+                time.sleep(0.05)
 
     def __exit__(self, exc_type, exc, tb):
         if self.fh:
-            fcntl.flock(self.fh.fileno(), fcntl.LOCK_UN)
+            if fcntl is not None:
+                fcntl.flock(self.fh.fileno(), fcntl.LOCK_UN)
             self.fh.close()
             self.fh = None
         return False
 
 
-def locked_update(path, expected_revision, mutator, project_id=None, validate=None):
+def locked_update(path, expected_revision, mutator, project_id=None, schema_version=None, validate=None):
     path = Path(path)
     with AssetLock(path):
         current = load_json_file(path)
@@ -92,6 +109,8 @@ def locked_update(path, expected_revision, mutator, project_id=None, validate=No
             raise AssetError(f"asset_revision conflict: expected {expected_revision}, actual {actual_rev}")
         if project_id and meta.get("project_id") != project_id:
             raise AssetError(f"project_id mismatch: expected {project_id}, actual {meta.get('project_id')}")
+        if schema_version and current.get("schema_version") != schema_version:
+            raise AssetError(f"schema_version mismatch: expected {schema_version}, actual {current.get('schema_version')}")
         updated = mutator(current)
         if validate:
             findings = []

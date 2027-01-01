@@ -1,5 +1,5 @@
 {
-  "schema_version": "3.0.0",
+  "schema_version": "4.0.0",
   "task_mode": "冒烟测试",
   "max_new_cases": 5,
   "metadata": {
@@ -7,7 +7,9 @@
     "project_name": "Async jobs API smoke sample",
     "current_test_version": "v1",
     "asset_revision": 1,
-    "platforms": ["API"],
+    "platforms": [
+      "API"
+    ],
     "task_mode": "冒烟测试"
   },
   "cases": [
@@ -23,10 +25,46 @@
       "测试结果": "未执行",
       "归属专项": "接口/性能",
       "执行备注": "REQ-JOB-001；设计状态=可执行",
-      "requirement_ids": ["REQ-JOB-001"],
+      "requirement_ids": [
+        "REQ-JOB-001"
+      ],
       "execution_reason": "设计阶段不实际发请求，且尚未确认自动化调用工具已授权可用",
       "design_status": "可执行",
-      "risk_level": "高"
+      "risk_level": "高",
+      "case_id": "TEST-001",
+      "case_revision": 1,
+      "module": "异步任务接口",
+      "title": "提交合法任务返回202与jobId",
+      "priority": "P1",
+      "preconditions": "已提供测试环境与服务账号；设计阶段不实际发请求；执行前需确认调用工具已授权",
+      "specialty": "接口/性能",
+      "steps": [
+        {
+          "index": 1,
+          "action": "使用非空 text 与新的 requestId 调用 POST /jobs",
+          "expected": "请求被测试环境受理"
+        },
+        {
+          "index": 2,
+          "action": "记录响应状态码与响应体",
+          "expected": "状态码为202，响应体包含非空 jobId"
+        }
+      ],
+      "execution": {
+        "preferred_method": "MANUAL",
+        "readiness": "MANUAL_ONLY",
+        "reason": "设计阶段不实际发请求，且尚未确认自动化调用工具已授权可用",
+        "required_capabilities": [],
+        "required_environment": "已提供测试环境与服务账号；设计阶段不实际发请求；执行前需确认调用工具已授权",
+        "required_permissions": []
+      },
+      "lifecycle_status": "有效",
+      "depends_on": [],
+      "test_data": {},
+      "evidence_requirements": [
+        "关键步骤截图或日志"
+      ],
+      "cleanup": "恢复本次测试改动的可控数据"
     },
     {
       "用例编号": "TEST-002",
@@ -40,10 +78,46 @@
       "测试结果": "未执行",
       "归属专项": "接口/性能",
       "执行备注": "REQ-JOB-002；仅验证外部返回相同 jobId，内部未重复创建见 DEV-001",
-      "requirement_ids": ["REQ-JOB-002"],
+      "requirement_ids": [
+        "REQ-JOB-002"
+      ],
       "execution_reason": "设计阶段不实际发请求，且尚未确认自动化调用工具已授权可用",
       "design_status": "可执行",
-      "risk_level": "高"
+      "risk_level": "高",
+      "case_id": "TEST-002",
+      "case_revision": 1,
+      "module": "异步任务接口",
+      "title": "同一调用方相同requestId与相同内容重试返回原jobId",
+      "priority": "P1",
+      "preconditions": "已成功创建任务并记录 requestId、text 与 jobId；执行前需确认调用工具已授权",
+      "specialty": "接口/性能",
+      "steps": [
+        {
+          "index": 1,
+          "action": "使用相同调用方、相同 requestId、相同 text 再次调用 POST /jobs",
+          "expected": "重试请求被受理"
+        },
+        {
+          "index": 2,
+          "action": "比较两次返回的 jobId",
+          "expected": "返回的 jobId 与首次相同"
+        }
+      ],
+      "execution": {
+        "preferred_method": "MANUAL",
+        "readiness": "MANUAL_ONLY",
+        "reason": "设计阶段不实际发请求，且尚未确认自动化调用工具已授权可用",
+        "required_capabilities": [],
+        "required_environment": "已成功创建任务并记录 requestId、text 与 jobId；执行前需确认调用工具已授权",
+        "required_permissions": []
+      },
+      "lifecycle_status": "有效",
+      "depends_on": [],
+      "test_data": {},
+      "evidence_requirements": [
+        "关键步骤截图或日志"
+      ],
+      "cleanup": "恢复本次测试改动的可控数据"
     },
     {
       "用例编号": "TEST-003",
@@ -57,10 +131,46 @@
       "测试结果": "未执行",
       "归属专项": "接口/性能",
       "执行备注": "REQ-JOB-003",
-      "requirement_ids": ["REQ-JOB-003"],
+      "requirement_ids": [
+        "REQ-JOB-003"
+      ],
       "execution_reason": "设计阶段不实际发请求，且尚未确认自动化调用工具已授权可用",
       "design_status": "可执行",
-      "risk_level": "中"
+      "risk_level": "中",
+      "case_id": "TEST-003",
+      "case_revision": 1,
+      "module": "异步任务接口",
+      "title": "使用已返回的jobId查询任务状态",
+      "priority": "P1",
+      "preconditions": "已获得有效 jobId；执行前需确认调用工具已授权",
+      "specialty": "接口/性能",
+      "steps": [
+        {
+          "index": 1,
+          "action": "调用 GET /jobs/{jobId}",
+          "expected": "查询请求被受理"
+        },
+        {
+          "index": 2,
+          "action": "记录响应状态码与返回的状态字段",
+          "expected": "返回该 jobId 对应的状态字段，不预设材料未声明的状态枚举"
+        }
+      ],
+      "execution": {
+        "preferred_method": "MANUAL",
+        "readiness": "MANUAL_ONLY",
+        "reason": "设计阶段不实际发请求，且尚未确认自动化调用工具已授权可用",
+        "required_capabilities": [],
+        "required_environment": "已获得有效 jobId；执行前需确认调用工具已授权",
+        "required_permissions": []
+      },
+      "lifecycle_status": "有效",
+      "depends_on": [],
+      "test_data": {},
+      "evidence_requirements": [
+        "关键步骤截图或日志"
+      ],
+      "cleanup": "恢复本次测试改动的可控数据"
     },
     {
       "用例编号": "TEST-004",
@@ -74,10 +184,46 @@
       "测试结果": "未执行",
       "归属专项": "接口/性能",
       "执行备注": "REQ-JOB-004；Q-001；设计状态=部分可执行",
-      "requirement_ids": ["REQ-JOB-004"],
+      "requirement_ids": [
+        "REQ-JOB-004"
+      ],
       "execution_reason": "设计阶段不实际发请求，且尚未确认自动化调用工具已授权可用",
       "design_status": "部分可执行",
-      "risk_level": "中"
+      "risk_level": "中",
+      "case_id": "TEST-004",
+      "case_revision": 1,
+      "module": "异步任务接口",
+      "title": "text为空时拒绝创建任务",
+      "priority": "P2",
+      "preconditions": "测试环境可用；错误码与文案尚未确认；执行前需确认调用工具已授权",
+      "specialty": "接口/性能",
+      "steps": [
+        {
+          "index": 1,
+          "action": "提交 text 为空的 POST /jobs",
+          "expected": "请求被拒绝，响应不表示创建成功"
+        },
+        {
+          "index": 2,
+          "action": "记录响应是否表示拒绝创建",
+          "expected": "不使用不存在的 jobId 做后续查询；具体错误码与文案待澄清，不作为本次通过口径"
+        }
+      ],
+      "execution": {
+        "preferred_method": "MANUAL",
+        "readiness": "MANUAL_ONLY",
+        "reason": "设计阶段不实际发请求，且尚未确认自动化调用工具已授权可用",
+        "required_capabilities": [],
+        "required_environment": "测试环境可用；错误码与文案尚未确认；执行前需确认调用工具已授权",
+        "required_permissions": []
+      },
+      "lifecycle_status": "有效",
+      "depends_on": [],
+      "test_data": {},
+      "evidence_requirements": [
+        "关键步骤截图或日志"
+      ],
+      "cleanup": "恢复本次测试改动的可控数据"
     },
     {
       "用例编号": "TEST-005",
@@ -91,10 +237,46 @@
       "测试结果": "未执行",
       "归属专项": "接口/性能",
       "执行备注": "REQ-JOB-005；设计状态=观察项",
-      "requirement_ids": ["REQ-JOB-005"],
+      "requirement_ids": [
+        "REQ-JOB-005"
+      ],
       "execution_reason": "设计阶段不实际发请求，且尚未确认自动化调用工具已授权可用",
       "design_status": "观察项",
-      "risk_level": "低"
+      "risk_level": "低",
+      "case_id": "TEST-005",
+      "case_revision": 1,
+      "module": "异步任务接口",
+      "title": "创建接口在无SLA条件下记录响应耗时观察值",
+      "priority": "P2",
+      "preconditions": "测试环境可用；需求仅要求响应快，未给出时限；执行前需确认调用工具已授权",
+      "specialty": "接口/性能",
+      "steps": [
+        {
+          "index": 1,
+          "action": "调用一次合法 POST /jobs",
+          "expected": "请求完成并返回可记录的响应"
+        },
+        {
+          "index": 2,
+          "action": "记录实测响应耗时",
+          "expected": "将实测耗时写入执行备注，不按虚构毫秒阈值判定通过或失败"
+        }
+      ],
+      "execution": {
+        "preferred_method": "MANUAL",
+        "readiness": "MANUAL_ONLY",
+        "reason": "设计阶段不实际发请求，且尚未确认自动化调用工具已授权可用",
+        "required_capabilities": [],
+        "required_environment": "测试环境可用；需求仅要求响应快，未给出时限；执行前需确认调用工具已授权",
+        "required_permissions": []
+      },
+      "lifecycle_status": "有效",
+      "depends_on": [],
+      "test_data": {},
+      "evidence_requirements": [
+        "关键步骤截图或日志"
+      ],
+      "cleanup": "恢复本次测试改动的可控数据"
     }
   ],
   "requirement_matrix": [
@@ -208,5 +390,28 @@
     "N/A": "无 UI，不生成界面用例；无文件能力，不生成上传用例",
     "剩余风险": "冒烟未覆盖乱序、超时终态、取消、查询不存在 jobId、鉴权失败；内部去重待研发自查；错误码未确认"
   },
-  "dev_checks_note": "研发自查不计入黑盒可执行数"
+  "dev_checks_note": "研发自查不计入黑盒可执行数",
+  "requirements": [
+    {
+      "requirement_id": "REQ-JOB-001",
+      "title": "POST /jobs 接收 requestId 与非空 text，返回 202 与 jobId"
+    },
+    {
+      "requirement_id": "REQ-JOB-002",
+      "title": "同调用方同 requestId 同内容重试返回原 jobId"
+    },
+    {
+      "requirement_id": "REQ-JOB-003",
+      "title": "GET /jobs/{jobId} 查询状态"
+    },
+    {
+      "requirement_id": "REQ-JOB-004",
+      "title": "text 为空时拒绝，错误码文案待定"
+    },
+    {
+      "requirement_id": "REQ-JOB-005",
+      "title": "响应要求快，但无 SLA"
+    }
+  ],
+  "historical_cases": []
 }

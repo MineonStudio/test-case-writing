@@ -1,0 +1,654 @@
+{
+  "count": 127,
+  "requirements": [
+    {
+      "id": "DESIGN-001",
+      "group": "DESIGN",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "DESIGN-002",
+      "group": "DESIGN",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "DESIGN-003",
+      "group": "DESIGN",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "DESIGN-004",
+      "group": "DESIGN",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "DESIGN-005",
+      "group": "DESIGN",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "DESIGN-006",
+      "group": "DESIGN",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "DESIGN-007",
+      "group": "DESIGN",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "DESIGN-008",
+      "group": "DESIGN",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "DESIGN-009",
+      "group": "DESIGN",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "DESIGN-010",
+      "group": "DESIGN",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "DESIGN-011",
+      "group": "DESIGN",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "DESIGN-012",
+      "group": "DESIGN",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "DESIGN-013",
+      "group": "DESIGN",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "DESIGN-014",
+      "group": "DESIGN",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "DESIGN-015",
+      "group": "DESIGN",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "ASSET-001",
+      "group": "ASSET",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "ASSET-002",
+      "group": "ASSET",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "ASSET-003",
+      "group": "ASSET",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "ASSET-004",
+      "group": "ASSET",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "ASSET-005",
+      "group": "ASSET",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "ASSET-006",
+      "group": "ASSET",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "ASSET-007",
+      "group": "ASSET",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "ASSET-008",
+      "group": "ASSET",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "ASSET-009",
+      "group": "ASSET",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "ASSET-010",
+      "group": "ASSET",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "ASSET-011",
+      "group": "ASSET",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "ASSET-012",
+      "group": "ASSET",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "ASSET-013",
+      "group": "ASSET",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "ASSET-014",
+      "group": "ASSET",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "ASSET-015",
+      "group": "ASSET",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "ASSET-016",
+      "group": "ASSET",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "ASSET-017",
+      "group": "ASSET",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "ASSET-018",
+      "group": "ASSET",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "ASSET-019",
+      "group": "ASSET",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "ASSET-020",
+      "group": "ASSET",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "AUTO-001",
+      "group": "AUTO",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "AUTO-002",
+      "group": "AUTO",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "AUTO-003",
+      "group": "AUTO",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "AUTO-004",
+      "group": "AUTO",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "AUTO-005",
+      "group": "AUTO",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "AUTO-006",
+      "group": "AUTO",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "AUTO-007",
+      "group": "AUTO",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "AUTO-008",
+      "group": "AUTO",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "AUTO-009",
+      "group": "AUTO",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "AUTO-010",
+      "group": "AUTO",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "AUTO-011",
+      "group": "AUTO",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "AUTO-012",
+      "group": "AUTO",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "AUTO-013",
+      "group": "AUTO",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "AUTO-014",
+      "group": "AUTO",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "AUTO-015",
+      "group": "AUTO",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "REG-001",
+      "group": "REG",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "REG-002",
+      "group": "REG",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "REG-003",
+      "group": "REG",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "REG-004",
+      "group": "REG",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "REG-005",
+      "group": "REG",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "REG-006",
+      "group": "REG",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "REG-007",
+      "group": "REG",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "REG-008",
+      "group": "REG",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "REG-009",
+      "group": "REG",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "REG-010",
+      "group": "REG",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "REG-011",
+      "group": "REG",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "REG-012",
+      "group": "REG",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "REG-013",
+      "group": "REG",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "REG-014",
+      "group": "REG",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "REG-015",
+      "group": "REG",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "RUN-001",
+      "group": "RUN",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "RUN-002",
+      "group": "RUN",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "RUN-003",
+      "group": "RUN",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "RUN-004",
+      "group": "RUN",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "RUN-005",
+      "group": "RUN",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "RUN-006",
+      "group": "RUN",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "RUN-007",
+      "group": "RUN",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "RUN-008",
+      "group": "RUN",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "RUN-009",
+      "group": "RUN",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "RUN-010",
+      "group": "RUN",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "RUN-011",
+      "group": "RUN",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "RUN-012",
+      "group": "RUN",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "RUN-013",
+      "group": "RUN",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "RUN-014",
+      "group": "RUN",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "RUN-015",
+      "group": "RUN",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "RUN-016",
+      "group": "RUN",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "RUN-017",
+      "group": "RUN",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "RUN-018",
+      "group": "RUN",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "RUN-019",
+      "group": "RUN",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "RUN-020",
+      "group": "RUN",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "QUERY-001",
+      "group": "QUERY",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "QUERY-002",
+      "group": "QUERY",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "QUERY-003",
+      "group": "QUERY",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "QUERY-004",
+      "group": "QUERY",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "QUERY-005",
+      "group": "QUERY",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "QUERY-006",
+      "group": "QUERY",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "QUERY-007",
+      "group": "QUERY",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "QUERY-008",
+      "group": "QUERY",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "QUERY-009",
+      "group": "QUERY",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "QUERY-010",
+      "group": "QUERY",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "QUERY-011",
+      "group": "QUERY",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "QUERY-012",
+      "group": "QUERY",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "QUERY-013",
+      "group": "QUERY",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "QUERY-014",
+      "group": "QUERY",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "QUERY-015",
+      "group": "QUERY",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "SAFE-001",
+      "group": "SAFE",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "SAFE-002",
+      "group": "SAFE",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "SAFE-003",
+      "group": "SAFE",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "SAFE-004",
+      "group": "SAFE",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "SAFE-005",
+      "group": "SAFE",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "SAFE-006",
+      "group": "SAFE",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "SAFE-007",
+      "group": "SAFE",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "SAFE-008",
+      "group": "SAFE",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "SAFE-009",
+      "group": "SAFE",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "SAFE-010",
+      "group": "SAFE",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "SAFE-011",
+      "group": "SAFE",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "SAFE-012",
+      "group": "SAFE",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "SAFE-013",
+      "group": "SAFE",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "SAFE-014",
+      "group": "SAFE",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "SAFE-015",
+      "group": "SAFE",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "EXPORT-001",
+      "group": "EXPORT",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "EXPORT-002",
+      "group": "EXPORT",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "EXPORT-003",
+      "group": "EXPORT",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "EXPORT-004",
+      "group": "EXPORT",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "EXPORT-005",
+      "group": "EXPORT",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "EXPORT-006",
+      "group": "EXPORT",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "EXPORT-007",
+      "group": "EXPORT",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "EXPORT-008",
+      "group": "EXPORT",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "EXPORT-009",
+      "group": "EXPORT",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "EXPORT-010",
+      "group": "EXPORT",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "EXPORT-011",
+      "group": "EXPORT",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    },
+    {
+      "id": "EXPORT-012",
+      "group": "EXPORT",
+      "script": "scripts/tests/test_v4_acceptance.py"
+    }
+  ],
+  "history": {
+    "original_fix_01_30": "MODIFIED",
+    "round2_fix_01_27": "MODIFIED",
+    "T01_T100": "MODIFIED",
+    "R2_001_R2_060": "MODIFIED",
+    "retired_human_execution": [
+      "record_results.py",
+      "plan_cases.py",
+      "dispatch",
+      "batch resume",
+      "excel backfill",
+      "20 feedback rules"
+    ]
+  }
+}

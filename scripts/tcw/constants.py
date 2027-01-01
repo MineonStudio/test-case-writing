@@ -24,15 +24,21 @@ PLATFORM_COLUMNS = [
 ]
 DEFAULT_SHEETS = ["测试用例", "统计", "待澄清清单", "研发单测与代码自查项"]
 PRIORITIES = {"P0", "P1", "P2", "P3"}
-EXEC_MODES = {"AI 执行", "人工执行"}
+READINESS = {"AI_READY", "AI_CONDITIONAL", "AI_ASSISTED", "MANUAL_ONLY", "DEV_CHECK", "NEEDS_CLARIFICATION"}
+LEGACY_EXEC_MODES = {"AI 执行", "人工执行"}
 RESULTS = {"未执行", "通过", "失败", "阻塞"}
+FAILURE_CATEGORIES = {
+    "PRODUCT_DEFECT", "AUTOMATION_ERROR", "LOCATOR_ERROR", "ENVIRONMENT_ERROR",
+    "TEST_DATA_ERROR", "PRECONDITION_FAILED", "REQUIREMENT_UNCLEAR", "CASE_OUTDATED",
+    "NETWORK_ERROR", "THIRD_PARTY_ERROR", "NEEDS_REVIEW",
+}
 COVER_STATES = {"已覆盖", "部分覆盖", "未覆盖", "待澄清", "不适用"}
 CHANGE_TYPES = {"新增", "修改", "复用", "替代", "废弃", "暂停", "恢复", "缺陷回归", "拆分", "合并"}
-FLOW_STATUSES = {"当前待测", "已下发", "暂时跳过", "等待反馈", "待复测", "暂停", "已完成"}
-RECORD_STATUSES = {"有效", "已更正", "撤销"}
-SUPPORTED_SCHEMA = {"3.0.0", "3.1.0"}
-SCHEMA_VERSION = "3.1.0"
+DESIGN_STATUSES = {"可执行", "部分可执行", "待澄清", "观察项", "环境依赖", "研发自查", "不适用"}
+SUPPORTED_DESIGN_SCHEMA = {"4.0.0"}
+LEGACY_SCHEMA = {"3.0.0", "3.1.0"}
+SCHEMA_VERSION = "4.0.0"
+RUN_SCHEMA_VERSION = "1.0.0"
 INACTIVE_LIFECYCLE = {"替代", "废弃", "暂停", "失效"}
-PLATFORM_UNSPECIFIED = ""
-PLATFORM_NA = "不适用"
-PLATFORM_UNKNOWN = "未确认"
+VAGUE_EXPECTED = ["正常显示", "运行正常", "符合预期", "无异常", "成功即可", "页面正确", "显示正常"]
+SECRET_MARKERS = ["password=", "passwd=", "token=", "cookie=", "authorization:", "bearer "]

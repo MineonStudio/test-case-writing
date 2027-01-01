@@ -1,56 +1,19 @@
-# 会话式测试协作
+# 只读查询与展示
 
-默认在会话中展示，而不是先导出 Excel。查询只读，展示不等于已执行。
+本技能不再维护人工分批状态机。查询使用：
 
-## 1. 概览模式
-
-用于开场或切换计划后。示例：
-
-```text
-项目 PROJ-DEMO / 计划 PLAN-001 / 版本 v1.1 / 轮次 RUN-002
-计划用例 2，应执行实例 2
-未执行 0，通过 1，失败 0，阻塞 1
-待澄清 1，剩余风险 1
+```bash
+python3 scripts/query_cases.py test-cases.json --mode overview
+python3 scripts/query_cases.py test-cases.json --mode list --priority P0
+python3 scripts/query_cases.py test-cases.json --mode card --case-id TEST-001
+python3 scripts/query_cases.py test-cases.json --mode json --readiness AI_READY
 ```
 
-## 2. 简洁列表模式
+四种模式：
 
-每行只给编号、优先级、平台、标题、当前结果：
+- `overview`：项目、修订号、命中条数
+- `list`：编号 / 优先级 / 标题
+- `card`：前置条件与成对步骤预期
+- `json`：完整执行上下文，包括 steps、execution、test_data、depends_on
 
-```text
-TEST-001  P0  Android  新安装后省流量开关默认关闭  通过
-TEST-002  P1  Android  打开开关后重启仍保持开启    阻塞
-```
-
-## 3. 详细执行卡片模式
-
-```text
-TEST-001  P0  人工执行
-前置：iOS 与 Android 真机各一台
-1. 全新安装应用
-   预期：应用可打开并进入设置页
-2. 查看省流量开关
-   预期：开关为关闭且文案为省流量
-当前结果：通过
-```
-
-## 4. 分批执行模式
-
-每批 1/3/5 条或自定义。批次内同时给出临时序号、`instance_id` 和正式 `case_id`：
-
-```text
-批次 BATCH-002
-1  INST-...-TEST-006  TEST-006  Android  标题A
-2  INST-...-TEST-007  TEST-007  Android  标题B
-3  INST-...-TEST-008  TEST-008  Android  标题C
-```
-
-临时序号只在当前 `batch_id` 有效。说“继续/下一批”只领取下一批，不把未反馈项判通过。
-
-## 查询范围
-
-默认当前项目、当前计划、当前测试版本、当前轮次、当前有效基线。查历史版本或历史轮次必须显式给出 `--history --version --run-id`。多当前计划或轮次有歧义时先让用户选择。
-
-## 反馈入口
-
-用户用自然语言反馈。AI 转成结构化参数后调用 `scripts/record_results.py`。规则见 `references/execution-results.md`。
+查询只读。只有传入 `--run-report` 时才能按执行结果过滤。

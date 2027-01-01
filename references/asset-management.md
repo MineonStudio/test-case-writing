@@ -10,7 +10,7 @@ JSON 是唯一权威结构化数据源，Schema 见 `schemas/test-cases.schema.j
 
 ## 关键对象
 
-`metadata`、`requirements`、`cases`、`requirement_matrix`、`change_relations`、`execution_plans`、`execution_runs`、`platform_matrix`、`clarifications`、`dev_checks`、`environment_dependencies`、`defects`、`residual_risks`、`session_context`、`stats`
+设计资产使用 `schema_version: 4.0.0`，核心对象为 `metadata`、`requirements`、`cases`、`requirement_matrix`、`change_relations`、`clarifications`、`dev_checks`、`environment_dependencies`、`residual_risks`。执行结果放在独立 `runs/*.json`，不写回设计资产。
 
 `stats` 可随时重算，不能当权威事实。未知扩展字段必须保留。
 

@@ -1,5 +1,11 @@
 {
   "skill": "test-case-writing",
+  "automation_dimensions": [
+    "readiness",
+    "observable_expected",
+    "independent_run_report",
+    "regression_selection"
+  ],
   "evaluation_elements": [
     "id",
     "name",

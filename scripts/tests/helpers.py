@@ -7,7 +7,6 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SCRIPTS = ROOT / "scripts"
 
 
 def run(args, cwd=None):
@@ -21,17 +20,10 @@ def write_json(payload, directory=None):
     return Path(tmp.name)
 
 
-def formal_asset(**overrides):
+def design_asset(**overrides):
     data = {
-        "schema_version": "3.1.0",
-        "metadata": {
-            "project_id": "PROJ-T",
-            "asset_revision": 1,
-            "platforms": ["Web"],
-            "current_test_version": "v1",
-            "current_plan_id": "PLAN-001",
-            "current_run_id": "RUN-001",
-        },
+        "schema_version": "4.0.0",
+        "metadata": {"project_id": "PROJ-T", "asset_revision": 1, "platforms": ["Web"], "task_mode": "全量设计"},
         "requirements": [{"requirement_id": "REQ-LOGIN-001", "title": "正确账号可登录"}],
         "cases": [
             {
@@ -41,17 +33,21 @@ def formal_asset(**overrides):
                 "title": "正确账号登录成功",
                 "priority": "P1",
                 "preconditions": "已注册账号",
-                "execution_method": "人工执行",
-                "execution_reason": "需人工核对页面跳转",
-                "required_tools": [],
-                "required_environment": "Web 测试环境",
-                "required_permissions": [],
-                "execution_capability_status": "需人工",
                 "specialty": "功能",
                 "requirement_ids": ["REQ-LOGIN-001"],
                 "design_status": "可执行",
                 "lifecycle_status": "有效",
                 "applicable_platforms": ["Web"],
+                "depends_on": [],
+                "test_data": {"account_role": "registered"},
+                "execution": {
+                    "preferred_method": "AI",
+                    "readiness": "AI_READY",
+                    "reason": "Web 登录页可观察",
+                    "required_capabilities": ["browser"],
+                    "required_environment": "Web 测试环境",
+                    "required_permissions": [],
+                },
                 "steps": [
                     {"index": 1, "action": "打开登录页", "expected": "登录页展示账号和密码输入框"},
                     {"index": 2, "action": "提交正确账号密码", "expected": "进入登录后首页并显示该账号标识"},
@@ -73,36 +69,6 @@ def formal_asset(**overrides):
                 "待澄清项编号": "",
             }
         ],
-        "execution_plans": [
-            {
-                "plan_id": "PLAN-001",
-                "project_id": "PROJ-T",
-                "plan_name": "default",
-                "test_version": "v1",
-                "run_id": "RUN-001",
-                "selected_case_ids": ["TEST-001"],
-                "is_current": True,
-                "status": "进行中",
-            }
-        ],
-        "execution_instances": [
-            {
-                "instance_id": "INST-PLAN-001-RUN-001-TEST-001-Web-DEV-ENV",
-                "project_id": "PROJ-T",
-                "plan_id": "PLAN-001",
-                "run_id": "RUN-001",
-                "test_version": "v1",
-                "case_id": "TEST-001",
-                "case_revision": 1,
-                "platform": "Web",
-                "device": "",
-                "environment": "",
-            }
-        ],
-        "execution_runs": [],
-        "clarifications": [],
-        "dev_checks": [],
-        "defects": [],
         "stats": {
             "需求总数": 1,
             "已确认适用需求数": 1,
@@ -115,6 +81,25 @@ def formal_asset(**overrides):
             "可执行需求覆盖率": "100%",
             "高风险需求完整覆盖率": "N/A",
         },
+    }
+    data.update(overrides)
+    return data
+
+
+def run_report(**overrides):
+    data = {
+        "schema_version": "1.0.0",
+        "project_id": "PROJ-T",
+        "run_id": "RUN-001",
+        "test_version": "v1",
+        "asset_revision": 1,
+        "platform": "Web",
+        "device": "",
+        "environment": "lab",
+        "started_at": "2027-01-01T00:00:00+00:00",
+        "finished_at": "2027-01-01T00:10:00+00:00",
+        "selected_cases": [{"case_id": "TEST-001", "case_revision": 1}],
+        "results": [{"case_id": "TEST-001", "case_revision": 1, "result": "通过", "actual_result": "进入首页", "attempts": 1}],
     }
     data.update(overrides)
     return data

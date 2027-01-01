@@ -1,5 +1,5 @@
 {
-  "schema_version": "3.0.0",
+  "schema_version": "4.0.0",
   "task_mode": "全量设计",
   "max_new_cases": 6,
   "metadata": {
@@ -7,10 +7,16 @@
     "project_name": "Dual-end switch acceptance sample",
     "current_test_version": "v1",
     "asset_revision": 1,
-    "platforms": ["iOS", "Android"],
+    "platforms": [
+      "iOS",
+      "Android"
+    ],
     "task_mode": "全量设计"
   },
-  "required_platforms": ["iOS", "Android"],
+  "required_platforms": [
+    "iOS",
+    "Android"
+  ],
   "cases": [
     {
       "用例编号": "TEST-001",
@@ -24,11 +30,50 @@
       "测试结果": "未执行",
       "归属专项": "功能",
       "执行备注": "REQ-SAVE-001；跨端合并设计",
-      "requirement_ids": ["REQ-SAVE-001"],
+      "requirement_ids": [
+        "REQ-SAVE-001"
+      ],
       "execution_reason": "需真机人工执行，当前无自动化设备",
-      "applicable_platforms": ["iOS", "Android"],
+      "applicable_platforms": [
+        "iOS",
+        "Android"
+      ],
       "design_status": "可执行",
-      "risk_level": "中"
+      "risk_level": "中",
+      "case_id": "TEST-001",
+      "case_revision": 1,
+      "module": "省流量开关",
+      "title": "新安装后省流量开关默认关闭并展示约定文案",
+      "priority": "P1",
+      "preconditions": "iOS 与 Android 各一台真机；安装当前新包；无自动化设备，需人工执行",
+      "specialty": "功能",
+      "steps": [
+        {
+          "index": 1,
+          "action": "卸载旧包后全新安装应用",
+          "expected": "应用可打开并进入设置页"
+        },
+        {
+          "index": 2,
+          "action": "打开设置页查看省流量开关",
+          "expected": "开关文案为「省流量」，开关为关闭，且不展示「已开启」"
+        }
+      ],
+      "execution": {
+        "preferred_method": "AI",
+        "readiness": "AI_CONDITIONAL",
+        "reason": "真机条件满足后可由 AI 执行，不因平台默认标人工",
+        "required_capabilities": [],
+        "required_environment": "iOS 与 Android 各一台真机；安装当前新包；无自动化设备，需人工执行",
+        "required_permissions": []
+      },
+      "lifecycle_status": "有效",
+      "depends_on": [],
+      "test_data": {},
+      "evidence_requirements": [
+        "关键步骤截图或日志"
+      ],
+      "cleanup": "恢复本次测试改动的可控数据"
     },
     {
       "用例编号": "TEST-002",
@@ -42,11 +87,55 @@
       "测试结果": "未执行",
       "归属专项": "功能",
       "执行备注": "REQ-SAVE-002；跨端合并设计",
-      "requirement_ids": ["REQ-SAVE-002"],
+      "requirement_ids": [
+        "REQ-SAVE-002"
+      ],
       "execution_reason": "需真机人工执行，当前无自动化设备",
-      "applicable_platforms": ["iOS", "Android"],
+      "applicable_platforms": [
+        "iOS",
+        "Android"
+      ],
       "design_status": "可执行",
-      "risk_level": "中"
+      "risk_level": "中",
+      "case_id": "TEST-002",
+      "case_revision": 1,
+      "module": "省流量开关",
+      "title": "开启省流量后重启应用仍保持开启",
+      "priority": "P1",
+      "preconditions": "真机已安装应用；开关当前为关闭；无自动化设备，需人工执行",
+      "specialty": "功能",
+      "steps": [
+        {
+          "index": 1,
+          "action": "打开省流量开关",
+          "expected": "开关变为开启，并展示「已开启」"
+        },
+        {
+          "index": 2,
+          "action": "完全退出并重新启动应用",
+          "expected": "应用重新启动成功"
+        },
+        {
+          "index": 3,
+          "action": "再次进入设置页查看开关",
+          "expected": "开关仍为开启，并展示「已开启」"
+        }
+      ],
+      "execution": {
+        "preferred_method": "AI",
+        "readiness": "AI_CONDITIONAL",
+        "reason": "真机条件满足后可由 AI 执行，不因平台默认标人工",
+        "required_capabilities": [],
+        "required_environment": "真机已安装应用；开关当前为关闭；无自动化设备，需人工执行",
+        "required_permissions": []
+      },
+      "lifecycle_status": "有效",
+      "depends_on": [],
+      "test_data": {},
+      "evidence_requirements": [
+        "关键步骤截图或日志"
+      ],
+      "cleanup": "恢复本次测试改动的可控数据"
     },
     {
       "用例编号": "TEST-003",
@@ -60,11 +149,55 @@
       "测试结果": "未执行",
       "归属专项": "功能",
       "执行备注": "REQ-SAVE-003；跨端合并设计",
-      "requirement_ids": ["REQ-SAVE-003"],
+      "requirement_ids": [
+        "REQ-SAVE-003"
+      ],
       "execution_reason": "需真机人工执行，当前无自动化设备",
-      "applicable_platforms": ["iOS", "Android"],
+      "applicable_platforms": [
+        "iOS",
+        "Android"
+      ],
       "design_status": "可执行",
-      "risk_level": "中"
+      "risk_level": "中",
+      "case_id": "TEST-003",
+      "case_revision": 1,
+      "module": "省流量开关",
+      "title": "关闭省流量后重启应用仍保持关闭",
+      "priority": "P1",
+      "preconditions": "真机已安装应用；开关当前为开启；无自动化设备，需人工执行",
+      "specialty": "功能",
+      "steps": [
+        {
+          "index": 1,
+          "action": "关闭省流量开关",
+          "expected": "开关变为关闭，且「已开启」隐藏"
+        },
+        {
+          "index": 2,
+          "action": "完全退出并重新启动应用",
+          "expected": "应用重新启动成功"
+        },
+        {
+          "index": 3,
+          "action": "再次进入设置页查看开关",
+          "expected": "开关仍为关闭，且「已开启」保持隐藏"
+        }
+      ],
+      "execution": {
+        "preferred_method": "AI",
+        "readiness": "AI_CONDITIONAL",
+        "reason": "真机条件满足后可由 AI 执行，不因平台默认标人工",
+        "required_capabilities": [],
+        "required_environment": "真机已安装应用；开关当前为开启；无自动化设备，需人工执行",
+        "required_permissions": []
+      },
+      "lifecycle_status": "有效",
+      "depends_on": [],
+      "test_data": {},
+      "evidence_requirements": [
+        "关键步骤截图或日志"
+      ],
+      "cleanup": "恢复本次测试改动的可控数据"
     },
     {
       "用例编号": "TEST-004",
@@ -78,11 +211,55 @@
       "测试结果": "未执行",
       "归属专项": "UI/兼容",
       "执行备注": "REQ-SAVE-004；跨端合并设计",
-      "requirement_ids": ["REQ-SAVE-004"],
+      "requirement_ids": [
+        "REQ-SAVE-004"
+      ],
       "execution_reason": "需真机人工执行覆盖升级，当前无自动化设备",
-      "applicable_platforms": ["iOS", "Android"],
+      "applicable_platforms": [
+        "iOS",
+        "Android"
+      ],
       "design_status": "可执行",
-      "risk_level": "中"
+      "risk_level": "中",
+      "case_id": "TEST-004",
+      "case_revision": 1,
+      "module": "省流量开关",
+      "title": "覆盖升级后保留开启状态",
+      "priority": "P1",
+      "preconditions": "真机已安装旧包且开关为开启；准备新包覆盖安装；无自动化设备，需人工执行",
+      "specialty": "UI/兼容",
+      "steps": [
+        {
+          "index": 1,
+          "action": "确认旧包中开关为开启",
+          "expected": "旧包设置页开关为开启并展示「已开启」"
+        },
+        {
+          "index": 2,
+          "action": "用新包覆盖安装",
+          "expected": "覆盖安装完成且应用可启动"
+        },
+        {
+          "index": 3,
+          "action": "打开设置页查看开关",
+          "expected": "开关仍为开启并展示「已开启」"
+        }
+      ],
+      "execution": {
+        "preferred_method": "AI",
+        "readiness": "AI_CONDITIONAL",
+        "reason": "真机条件满足后可由 AI 执行，不因平台默认标人工",
+        "required_capabilities": [],
+        "required_environment": "真机已安装旧包且开关为开启；准备新包覆盖安装；无自动化设备，需人工执行",
+        "required_permissions": []
+      },
+      "lifecycle_status": "有效",
+      "depends_on": [],
+      "test_data": {},
+      "evidence_requirements": [
+        "关键步骤截图或日志"
+      ],
+      "cleanup": "恢复本次测试改动的可控数据"
     },
     {
       "用例编号": "TEST-005",
@@ -96,11 +273,55 @@
       "测试结果": "未执行",
       "归属专项": "UI/兼容",
       "执行备注": "REQ-SAVE-004；跨端合并设计",
-      "requirement_ids": ["REQ-SAVE-004"],
+      "requirement_ids": [
+        "REQ-SAVE-004"
+      ],
       "execution_reason": "需真机人工执行覆盖升级，当前无自动化设备",
-      "applicable_platforms": ["iOS", "Android"],
+      "applicable_platforms": [
+        "iOS",
+        "Android"
+      ],
       "design_status": "可执行",
-      "risk_level": "中"
+      "risk_level": "中",
+      "case_id": "TEST-005",
+      "case_revision": 1,
+      "module": "省流量开关",
+      "title": "覆盖升级后保留关闭状态",
+      "priority": "P1",
+      "preconditions": "真机已安装旧包且开关为关闭；准备新包覆盖安装；无自动化设备，需人工执行",
+      "specialty": "UI/兼容",
+      "steps": [
+        {
+          "index": 1,
+          "action": "确认旧包中开关为关闭",
+          "expected": "旧包设置页开关为关闭且不展示「已开启」"
+        },
+        {
+          "index": 2,
+          "action": "用新包覆盖安装",
+          "expected": "覆盖安装完成且应用可启动"
+        },
+        {
+          "index": 3,
+          "action": "打开设置页查看开关",
+          "expected": "开关仍为关闭且不展示「已开启」"
+        }
+      ],
+      "execution": {
+        "preferred_method": "AI",
+        "readiness": "AI_CONDITIONAL",
+        "reason": "真机条件满足后可由 AI 执行，不因平台默认标人工",
+        "required_capabilities": [],
+        "required_environment": "真机已安装旧包且开关为关闭；准备新包覆盖安装；无自动化设备，需人工执行",
+        "required_permissions": []
+      },
+      "lifecycle_status": "有效",
+      "depends_on": [],
+      "test_data": {},
+      "evidence_requirements": [
+        "关键步骤截图或日志"
+      ],
+      "cleanup": "恢复本次测试改动的可控数据"
     },
     {
       "用例编号": "TEST-006",
@@ -114,34 +335,131 @@
       "测试结果": "未执行",
       "归属专项": "功能",
       "执行备注": "REQ-SAVE-006；Q-001；不得用本机卸载重装证明无跨设备同步",
-      "requirement_ids": ["REQ-SAVE-006"],
+      "requirement_ids": [
+        "REQ-SAVE-006"
+      ],
       "execution_reason": "需两台真机人工对照，当前无自动化设备",
-      "applicable_platforms": ["iOS", "Android"],
+      "applicable_platforms": [
+        "iOS",
+        "Android"
+      ],
       "design_status": "部分可执行",
-      "risk_level": "中"
+      "risk_level": "中",
+      "case_id": "TEST-006",
+      "case_revision": 1,
+      "module": "省流量开关",
+      "title": "两台设备上的开关状态相互独立",
+      "priority": "P1",
+      "preconditions": "同一平台准备两台真机；若账号是否关联未说明则先记录待澄清；无自动化设备，需人工执行",
+      "specialty": "功能",
+      "steps": [
+        {
+          "index": 1,
+          "action": "在设备甲开启省流量开关",
+          "expected": "设备甲开关为开启并展示「已开启」"
+        },
+        {
+          "index": 2,
+          "action": "在设备乙查看同一应用的省流量开关",
+          "expected": "设备乙开关保持其自身状态，不因设备甲的操作被同步改写"
+        }
+      ],
+      "execution": {
+        "preferred_method": "AI",
+        "readiness": "AI_CONDITIONAL",
+        "reason": "真机条件满足后可由 AI 执行，不因平台默认标人工",
+        "required_capabilities": [],
+        "required_environment": "同一平台准备两台真机；若账号是否关联未说明则先记录待澄清；无自动化设备，需人工执行",
+        "required_permissions": []
+      },
+      "lifecycle_status": "有效",
+      "depends_on": [],
+      "test_data": {},
+      "evidence_requirements": [
+        "关键步骤截图或日志"
+      ],
+      "cleanup": "恢复本次测试改动的可控数据"
     }
   ],
-  "platform_matrix": [
-    {"用例编号": "TEST-001", "平台": "iOS", "系统版本": "待执行时填写", "设备型号": "待执行时填写", "应用版本": "新包", "执行结果": "未执行", "实测信息": "", "缺陷编号": "", "证据位置": ""},
-    {"用例编号": "TEST-001", "平台": "Android", "系统版本": "待执行时填写", "设备型号": "待执行时填写", "应用版本": "新包", "执行结果": "未执行", "实测信息": "", "缺陷编号": "", "证据位置": ""},
-    {"用例编号": "TEST-002", "平台": "iOS", "系统版本": "待执行时填写", "设备型号": "待执行时填写", "应用版本": "新包", "执行结果": "未执行", "实测信息": "", "缺陷编号": "", "证据位置": ""},
-    {"用例编号": "TEST-002", "平台": "Android", "系统版本": "待执行时填写", "设备型号": "待执行时填写", "应用版本": "新包", "执行结果": "未执行", "实测信息": "", "缺陷编号": "", "证据位置": ""},
-    {"用例编号": "TEST-003", "平台": "iOS", "系统版本": "待执行时填写", "设备型号": "待执行时填写", "应用版本": "新包", "执行结果": "未执行", "实测信息": "", "缺陷编号": "", "证据位置": ""},
-    {"用例编号": "TEST-003", "平台": "Android", "系统版本": "待执行时填写", "设备型号": "待执行时填写", "应用版本": "新包", "执行结果": "未执行", "实测信息": "", "缺陷编号": "", "证据位置": ""},
-    {"用例编号": "TEST-004", "平台": "iOS", "系统版本": "待执行时填写", "设备型号": "待执行时填写", "应用版本": "旧包+新包", "执行结果": "未执行", "实测信息": "", "缺陷编号": "", "证据位置": ""},
-    {"用例编号": "TEST-004", "平台": "Android", "系统版本": "待执行时填写", "设备型号": "待执行时填写", "应用版本": "旧包+新包", "执行结果": "未执行", "实测信息": "", "缺陷编号": "", "证据位置": ""},
-    {"用例编号": "TEST-005", "平台": "iOS", "系统版本": "待执行时填写", "设备型号": "待执行时填写", "应用版本": "旧包+新包", "执行结果": "未执行", "实测信息": "", "缺陷编号": "", "证据位置": ""},
-    {"用例编号": "TEST-005", "平台": "Android", "系统版本": "待执行时填写", "设备型号": "待执行时填写", "应用版本": "旧包+新包", "执行结果": "未执行", "实测信息": "", "缺陷编号": "", "证据位置": ""},
-    {"用例编号": "TEST-006", "平台": "iOS", "系统版本": "待执行时填写", "设备型号": "两台真机", "应用版本": "新包", "执行结果": "未执行", "实测信息": "", "缺陷编号": "", "证据位置": ""},
-    {"用例编号": "TEST-006", "平台": "Android", "系统版本": "待执行时填写", "设备型号": "两台真机", "应用版本": "新包", "执行结果": "未执行", "实测信息": "", "缺陷编号": "", "证据位置": ""}
-  ],
   "requirement_matrix": [
-    {"需求编号": "REQ-SAVE-001", "需求来源": "PRD", "所属模块": "省流量开关", "独立需求点": "新装默认关", "测试对象": "省流量开关", "风险等级": "中", "适用测试专项": "功能,客户端安装卸载", "关联用例编号": "TEST-001", "覆盖状态": "已覆盖", "未覆盖原因": "", "待澄清项编号": ""},
-    {"需求编号": "REQ-SAVE-002", "需求来源": "PRD", "所属模块": "省流量开关", "独立需求点": "开后重启仍开", "测试对象": "省流量开关", "风险等级": "中", "适用测试专项": "功能,客户端生命周期", "关联用例编号": "TEST-002", "覆盖状态": "已覆盖", "未覆盖原因": "", "待澄清项编号": ""},
-    {"需求编号": "REQ-SAVE-003", "需求来源": "PRD", "所属模块": "省流量开关", "独立需求点": "关后重启仍关", "测试对象": "省流量开关", "风险等级": "中", "适用测试专项": "功能,客户端生命周期", "关联用例编号": "TEST-003", "覆盖状态": "已覆盖", "未覆盖原因": "", "待澄清项编号": ""},
-    {"需求编号": "REQ-SAVE-004", "需求来源": "PRD", "所属模块": "省流量开关", "独立需求点": "覆盖升级保留旧值", "测试对象": "省流量开关", "风险等级": "中", "适用测试专项": "发布升级迁移与回滚", "关联用例编号": "TEST-004,TEST-005", "覆盖状态": "已覆盖", "未覆盖原因": "", "待澄清项编号": ""},
-    {"需求编号": "REQ-SAVE-005", "需求来源": "PRD", "所属模块": "省流量开关", "独立需求点": "文案省流量、开后已开启、关后隐藏", "测试对象": "设置页开关", "风险等级": "低", "适用测试专项": "UI测试", "关联用例编号": "TEST-001,TEST-002,TEST-003", "覆盖状态": "已覆盖", "未覆盖原因": "", "待澄清项编号": ""},
-    {"需求编号": "REQ-SAVE-006", "需求来源": "PRD", "所属模块": "省流量开关", "独立需求点": "仅本机不跨设备", "测试对象": "省流量开关", "风险等级": "中", "适用测试专项": "功能", "关联用例编号": "TEST-006", "覆盖状态": "待澄清", "未覆盖原因": "账号是否跨设备关联未说明", "待澄清项编号": "Q-001"}
+    {
+      "需求编号": "REQ-SAVE-001",
+      "需求来源": "PRD",
+      "所属模块": "省流量开关",
+      "独立需求点": "新装默认关",
+      "测试对象": "省流量开关",
+      "风险等级": "中",
+      "适用测试专项": "功能,客户端安装卸载",
+      "关联用例编号": "TEST-001",
+      "覆盖状态": "已覆盖",
+      "未覆盖原因": "",
+      "待澄清项编号": ""
+    },
+    {
+      "需求编号": "REQ-SAVE-002",
+      "需求来源": "PRD",
+      "所属模块": "省流量开关",
+      "独立需求点": "开后重启仍开",
+      "测试对象": "省流量开关",
+      "风险等级": "中",
+      "适用测试专项": "功能,客户端生命周期",
+      "关联用例编号": "TEST-002",
+      "覆盖状态": "已覆盖",
+      "未覆盖原因": "",
+      "待澄清项编号": ""
+    },
+    {
+      "需求编号": "REQ-SAVE-003",
+      "需求来源": "PRD",
+      "所属模块": "省流量开关",
+      "独立需求点": "关后重启仍关",
+      "测试对象": "省流量开关",
+      "风险等级": "中",
+      "适用测试专项": "功能,客户端生命周期",
+      "关联用例编号": "TEST-003",
+      "覆盖状态": "已覆盖",
+      "未覆盖原因": "",
+      "待澄清项编号": ""
+    },
+    {
+      "需求编号": "REQ-SAVE-004",
+      "需求来源": "PRD",
+      "所属模块": "省流量开关",
+      "独立需求点": "覆盖升级保留旧值",
+      "测试对象": "省流量开关",
+      "风险等级": "中",
+      "适用测试专项": "发布升级迁移与回滚",
+      "关联用例编号": "TEST-004,TEST-005",
+      "覆盖状态": "已覆盖",
+      "未覆盖原因": "",
+      "待澄清项编号": ""
+    },
+    {
+      "需求编号": "REQ-SAVE-005",
+      "需求来源": "PRD",
+      "所属模块": "省流量开关",
+      "独立需求点": "文案省流量、开后已开启、关后隐藏",
+      "测试对象": "设置页开关",
+      "风险等级": "低",
+      "适用测试专项": "UI测试",
+      "关联用例编号": "TEST-001,TEST-002,TEST-003",
+      "覆盖状态": "已覆盖",
+      "未覆盖原因": "",
+      "待澄清项编号": ""
+    },
+    {
+      "需求编号": "REQ-SAVE-006",
+      "需求来源": "PRD",
+      "所属模块": "省流量开关",
+      "独立需求点": "仅本机不跨设备",
+      "测试对象": "省流量开关",
+      "风险等级": "中",
+      "适用测试专项": "功能",
+      "关联用例编号": "TEST-006",
+      "覆盖状态": "待澄清",
+      "未覆盖原因": "账号是否跨设备关联未说明",
+      "待澄清项编号": "Q-001"
+    }
   ],
   "clarifications": [
     {
@@ -176,5 +494,32 @@
     "高风险需求完整覆盖率": "N/A",
     "剩余风险": "不得以单端通过替代双端验收；跨设备账号条件待澄清；无设计稿故不验收未给出的视觉规范"
   },
-  "dev_checks": []
+  "dev_checks": [],
+  "requirements": [
+    {
+      "requirement_id": "REQ-SAVE-001",
+      "title": "新装默认关"
+    },
+    {
+      "requirement_id": "REQ-SAVE-002",
+      "title": "开后重启仍开"
+    },
+    {
+      "requirement_id": "REQ-SAVE-003",
+      "title": "关后重启仍关"
+    },
+    {
+      "requirement_id": "REQ-SAVE-004",
+      "title": "覆盖升级保留旧值"
+    },
+    {
+      "requirement_id": "REQ-SAVE-005",
+      "title": "文案省流量、开后已开启、关后隐藏"
+    },
+    {
+      "requirement_id": "REQ-SAVE-006",
+      "title": "仅本机不跨设备"
+    }
+  ],
+  "historical_cases": []
 }

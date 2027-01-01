@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only query. Never writes the asset."""
+"""Read-only design-asset query. Optional run report filters by result."""
 from __future__ import annotations
 
 import argparse
@@ -11,17 +11,16 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
-from tcw.execution import get_instance_status, get_planned_instances, resolve_execution_scope  # noqa: E402
 from tcw.io import load_json_file  # noqa: E402
 from tcw.model import case_id_of, get_current_baseline, split_ids, text  # noqa: E402
 
 
 def natural_key(case_id):
-    prefix, _, num = case_id.rpartition("-")
-    try:
-        return (prefix, int(num))
-    except ValueError:
-        return (case_id, 0)
+    parts = case_id.split("-")
+    key = []
+    for part in parts:
+        key.append(int(part) if part.isdigit() else part)
+    return key
 
 
 def in_range(case_id, spec):
@@ -33,13 +32,32 @@ def in_range(case_id, spec):
     return case_id == spec
 
 
+def case_view(case, result=None):
+    return {
+        "case_id": case_id_of(case),
+        "case_revision": case.get("case_revision") or 1,
+        "module": case.get("module") or case.get("所属模块"),
+        "title": case.get("title") or case.get("用例标题"),
+        "priority": case.get("priority") or case.get("优先级"),
+        "preconditions": case.get("preconditions") or case.get("前置条件"),
+        "requirement_ids": case.get("requirement_ids") or [],
+        "design_status": case.get("design_status"),
+        "lifecycle_status": case.get("lifecycle_status"),
+        "applicable_platforms": case.get("applicable_platforms") or [],
+        "execution": case.get("execution") or {},
+        "steps": case.get("steps") or [],
+        "test_data": case.get("test_data") or {},
+        "depends_on": case.get("depends_on") or [],
+        "evidence_requirements": case.get("evidence_requirements") or [],
+        "cleanup": case.get("cleanup"),
+        "result": result,
+    }
+
+
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Read-only case/instance query.")
+    parser = argparse.ArgumentParser(description="Read-only case query.")
     parser.add_argument("path")
     parser.add_argument("--project")
-    parser.add_argument("--version")
-    parser.add_argument("--plan-id")
-    parser.add_argument("--run-id")
     parser.add_argument("--module")
     parser.add_argument("--case-id")
     parser.add_argument("--requirement-id")
@@ -47,110 +65,93 @@ def main(argv=None):
     parser.add_argument("--specialty")
     parser.add_argument("--risk")
     parser.add_argument("--platform")
-    parser.add_argument("--device")
-    parser.add_argument("--environment")
-    parser.add_argument("--execution-method")
-    parser.add_argument("--result")
+    parser.add_argument("--readiness")
     parser.add_argument("--design-status")
-    parser.add_argument("--flow-status")
     parser.add_argument("--lifecycle")
     parser.add_argument("--change-type")
-    parser.add_argument("--defect-id")
-    parser.add_argument("--in-plan", action="store_true")
     parser.add_argument("--keyword")
-    parser.add_argument("--baseline-only", action="store_true", default=True)
     parser.add_argument("--include-inactive", action="store_true")
-    parser.add_argument("--pending-only", action="store_true")
+    parser.add_argument("--result")
+    parser.add_argument("--run-report")
+    parser.add_argument("--limit", type=int, default=0)
+    parser.add_argument("--offset", type=int, default=0)
     parser.add_argument("--batch-size", type=int, default=0)
     parser.add_argument("--batch-index", type=int, default=0)
-    parser.add_argument("--mode", choices=["overview", "list", "card"], default="overview")
-    parser.add_argument("--json", action="store_true")
-    parser.add_argument("--history", action="store_true")
+    parser.add_argument("--mode", choices=["overview", "list", "card", "json"], default="overview")
     args = parser.parse_args(argv)
     path = Path(args.path)
     before = path.read_bytes()
     try:
         asset = load_json_file(path)
-        scope = resolve_execution_scope(
-            asset,
-            project_id=args.project,
-            plan_id=args.plan_id,
-            run_id=args.run_id,
-            test_version=args.version,
-            allow_history=args.history,
-        )
-        cases = {case_id_of(c): c for c in (asset.get("cases") or [])}
-        baseline = {case_id_of(c) for c in get_current_baseline(asset)}
-        instances = get_planned_instances(asset, scope)
+        if args.project and text((asset.get("metadata") or {}).get("project_id")) != args.project:
+            raise RuntimeError("project_id does not match")
+        cases = list(asset.get("cases") or []) if args.include_inactive else get_current_baseline(asset)
+        results = {}
+        if args.run_report:
+            report = load_json_file(Path(args.run_report))
+            results = {text(r.get("case_id")): text(r.get("result")) for r in report.get("results") or []}
         rows = []
-        for inst in instances:
-            case = cases.get(text(inst.get("case_id"))) or {}
-            cid = text(inst.get("case_id"))
-            if not args.include_inactive and cid not in baseline:
-                continue
-            if args.module and args.module not in text(case.get("所属模块") or case.get("module")):
+        for case in cases:
+            cid = case_id_of(case)
+            if args.module and args.module not in text(case.get("module") or case.get("所属模块")):
                 continue
             if args.case_id and not in_range(cid, args.case_id):
                 continue
             if args.requirement_id and args.requirement_id not in split_ids(case.get("requirement_ids")):
                 continue
-            if args.priority and text(case.get("优先级") or case.get("priority")) != args.priority:
+            if args.priority and text(case.get("priority") or case.get("优先级")) != args.priority:
                 continue
-            if args.specialty and args.specialty not in text(case.get("归属专项") or case.get("specialty")):
+            if args.specialty and args.specialty not in text(case.get("specialty") or case.get("归属专项")):
                 continue
             if args.risk and text(case.get("risk_level")) != args.risk:
                 continue
-            if args.platform and text(inst.get("platform")) != args.platform:
+            plats = case.get("applicable_platforms") or (asset.get("metadata") or {}).get("platforms") or []
+            if args.platform and args.platform not in plats:
                 continue
-            if args.device and text(inst.get("device")) != args.device:
-                continue
-            if args.environment and text(inst.get("environment")) != args.environment:
-                continue
-            if args.execution_method and text(case.get("执行方式") or case.get("execution_method")) != args.execution_method:
-                continue
-            status = get_instance_status(asset, inst, scope)
-            if args.result and status != args.result:
+            if args.readiness and text((case.get("execution") or {}).get("readiness")) != args.readiness:
                 continue
             if args.design_status and text(case.get("design_status")) != args.design_status:
                 continue
             if args.lifecycle and text(case.get("lifecycle_status")) != args.lifecycle:
                 continue
-            if args.pending_only and status != "未执行":
-                continue
             if args.keyword and args.keyword not in json.dumps(case, ensure_ascii=False):
                 continue
             if args.change_type:
-                hit = any(
-                    text(r.get("变更类型")) == args.change_type and cid in {text(r.get("原用例编号")), text(r.get("新用例编号"))}
-                    for r in asset.get("change_relations") or []
-                )
+                hit = any(text(r.get("变更类型")) == args.change_type and cid in {text(r.get("原用例编号")), text(r.get("新用例编号"))} for r in asset.get("change_relations") or [])
                 if not hit:
                     continue
-            if args.defect_id:
-                hit = any(args.defect_id == text(d.get("defect_id")) and cid in split_ids(d.get("case_ids")) for d in asset.get("defects") or [])
-                if not hit:
+            result = results.get(cid)
+            if args.result:
+                if not args.run_report:
+                    raise RuntimeError("--result requires --run-report")
+                if result != args.result:
                     continue
-            if args.in_plan:
-                plan = next((p for p in asset.get("execution_plans") or [] if text(p.get("plan_id")) == text(scope.get("plan_id"))), None)
-                if not plan or cid not in (plan.get("selected_case_ids") or []):
-                    continue
-            flow = ((asset.get("session_context") or {}).get("flow_status") or {}).get(text(inst.get("instance_id")))
-            if args.flow_status and flow != args.flow_status:
-                continue
-            rows.append({"instance_id": inst.get("instance_id"), "case_id": cid, "platform": inst.get("platform"), "result": status, "title": case.get("用例标题") or case.get("title")})
-        batch = rows
+            rows.append(case_view(case, result))
+        rows.sort(key=lambda r: natural_key(r["case_id"]))
+        start = args.offset
+        size = args.limit or args.batch_size
         if args.batch_size:
             start = args.batch_index * args.batch_size
-            batch = rows[start:start + args.batch_size]
-        after = path.read_bytes()
-        if before != after:
+        page = rows[start:start + size] if size else rows[start:]
+        if path.read_bytes() != before:
             raise RuntimeError("query mutated asset")
-        payload = {"count": len(rows), "batch_count": len(batch), "cases": batch, "marked_executed": False, "scope": scope}
-        if args.json:
-            print(json.dumps(payload, ensure_ascii=False, indent=2))
+        if args.mode == "json":
+            print(json.dumps({"count": len(rows), "page_count": len(page), "cases": page, "readonly": True}, ensure_ascii=False, indent=2))
+        elif args.mode == "overview":
+            meta = asset.get("metadata") or {}
+            print(f"project={meta.get('project_id')} revision={meta.get('asset_revision')} cases={len(rows)}")
+        elif args.mode == "list":
+            for row in page:
+                print(f"{row['case_id']}\t{row['priority']}\t{row['title']}")
         else:
-            for row in batch:
-                print(f"{row['case_id']}\t{row['platform']}\t{row['result']}\t{row['title']}")
+            for row in page:
+                print(f"# {row['case_id']} {row['title']}")
+                print(f"priority: {row['priority']}")
+                print(f"readiness: {(row.get('execution') or {}).get('readiness')}")
+                print(f"preconditions: {row.get('preconditions')}")
+                for step in row.get("steps") or []:
+                    print(f"{step.get('index')}. {step.get('action')}")
+                    print(f"   expected: {step.get('expected')}")
         return 0
     except Exception as exc:
         print(json.dumps({"ok": False, "error": str(exc)}, ensure_ascii=False))

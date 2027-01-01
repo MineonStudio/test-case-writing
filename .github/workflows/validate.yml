@@ -13,16 +13,36 @@ jobs:
         with:
           python-version: "3.12"
       - name: Run stdlib checks
+        env:
+          TCW_ACCEPTANCE_OUT: /tmp/core-test-report.json
         run: python3 scripts/run_local_checks.py
+      - name: Write acceptance summary
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("/tmp/core-test-report.json").read_text())
+          results = report["results"]
+          summary = {"commit": report["commit"], "count": len(results), "by_status": {}}
+          for item in results.values():
+              summary["by_status"][item["status"]] = summary["by_status"].get(item["status"], 0) + 1
+          Path("/tmp/acceptance-summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n")
+          Path("/tmp/workflow-results.json").write_text(json.dumps({"commit": report["commit"], "note": "workflow statuses are asserted in unittest output"}, ensure_ascii=False, indent=2) + "\n")
+          assert len(results) == 127, len(results)
+          assert len(set(results)) == 127
+          PY
       - name: Confirm worktree clean
         run: git status --porcelain && test -z "$(git status --porcelain)"
-      - name: Upload stdlib report
+      - name: Upload core reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: stdlib-test-report
-          path: /tmp/tcw-stdlib-report.json
-          if-no-files-found: ignore
+          name: core-reports
+          path: |
+            /tmp/core-test-report.json
+            /tmp/acceptance-summary.json
+            /tmp/workflow-results.json
   excel-openpyxl:
     runs-on: ubuntu-latest
     steps:
@@ -32,7 +52,27 @@ jobs:
           python-version: "3.12"
       - name: Install openpyxl in isolated CI env
         run: python3 -m pip install openpyxl
-      - name: Run excel checks
-        run: python3 -m unittest scripts.tests.test_acceptance scripts.tests.test_r2 scripts.tests.test_export_xlsx scripts.tests.test_excel_backfill scripts.tests.test_closeout -v
+      - name: Run excel acceptance
+        env:
+          TCW_ACCEPTANCE_OUT: /tmp/excel-test-report.json
+        run: python3 -m unittest scripts.tests.test_v4_acceptance scripts.tests.test_workflows_v4 -v
+      - name: Confirm excel report
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("/tmp/excel-test-report.json").read_text())
+          results = report["results"]
+          missing = [f"EXPORT-{i:03d}" for i in range(1, 13) if results.get(f"EXPORT-{i:03d}", {}).get("status") != "PASS"]
+          assert not missing, missing
+          assert len(results) == 127
+          PY
       - name: Confirm worktree clean
         run: git status --porcelain && test -z "$(git status --porcelain)"
+      - name: Upload excel reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: excel-reports
+          path: /tmp/excel-test-report.json

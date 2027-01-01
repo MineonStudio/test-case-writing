@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only coverage-framework lookup by role, category, specialty, or platform."""
+"""Read-only coverage-framework lookup with inherited applicability."""
 from __future__ import annotations
 
 import argparse
@@ -27,8 +27,13 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="Extract checkpoints without loading the full library into a prompt.")
     parser.add_argument("--role")
     parser.add_argument("--category")
+    parser.add_argument("--topic")
+    parser.add_argument("--topic-id")
+    parser.add_argument("--checkpoint-id")
     parser.add_argument("--specialty")
     parser.add_argument("--platform")
+    parser.add_argument("--applicability")
+    parser.add_argument("--keyword")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args(argv)
     data = load()
@@ -40,7 +45,6 @@ def main(argv=None):
             continue
         if args.specialty and args.specialty not in {cat.get("id"), cat.get("name"), cat.get("plugin")}:
             continue
-        applicability = (cat.get("defaults") or {}).get("applicability", "")
         if args.platform:
             plat = args.platform.lower()
             name = cat.get("name", "")
@@ -51,15 +55,28 @@ def main(argv=None):
             if plat in {"web"} and name in client_only:
                 continue
         for topic in cat.get("topics") or []:
+            if args.topic and args.topic not in {topic.get("id"), topic.get("name")}:
+                continue
+            if args.topic_id and topic.get("id") != args.topic_id:
+                continue
             for cp in topic.get("checkpoints") or []:
+                if args.checkpoint_id and cp.get("id") != args.checkpoint_id:
+                    continue
+                attrs = inherit(cat, topic, cp)
+                blob = json.dumps({"category": cat.get("name"), "topic": topic.get("name"), "checkpoint": cp, "attrs": attrs}, ensure_ascii=False)
+                if args.keyword and args.keyword not in blob:
+                    continue
+                if args.applicability and args.applicability not in json.dumps(attrs, ensure_ascii=False):
+                    continue
                 hits.append(
                     {
                         "category_id": cat.get("id"),
                         "category": cat.get("name"),
+                        "topic_id": topic.get("id"),
                         "topic": topic.get("name"),
                         "id": cp.get("id"),
                         "name": cp.get("name"),
-                        "attrs": inherit(cat, topic, cp),
+                        "attrs": attrs,
                     }
                 )
     payload = {"count": len(hits), "checkpoints": hits}
