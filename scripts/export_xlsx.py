@@ -138,7 +138,12 @@ def table_rows(records, columns):
 
 def stats_rows(data):
     rows = [["统计项", "值"]]
-    stats = data.get("stats") or {}
+    stats = dict(data.get("stats") or {})
+    meta = data.get("metadata") or {}
+    stats.setdefault("schema_version", data.get("schema_version") or "3.1.0")
+    stats.setdefault("project_id", meta.get("project_id") or "PROJ-EXPORT")
+    stats.setdefault("asset_revision", meta.get("asset_revision") or 1)
+    stats.setdefault("current_test_version", meta.get("current_test_version") or "")
     if stats:
         for key, value in stats.items():
             rows.append([sanitize_cell(key), sanitize_cell(value)])

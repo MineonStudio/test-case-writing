@@ -25,13 +25,16 @@ def sample_delivery():
                 "优先级": "P1",
                 "前置条件": "已注册账号",
                 "测试步骤": "1. 打开登录页\n2. 提交正确账号密码",
-                "执行方式": "AI 执行",
+                "执行方式": "人工执行",
+                "execution_reason": "需人工核对",
                 "期待结果": "1. 登录页展示账号和密码输入框\n2. 进入登录后首页，并显示该账号标识",
                 "测试结果": "未执行",
                 "归属专项": "功能",
                 "执行备注": "=CMD|'/c calc'!A0",
             }
         ],
+        "schema_version": "3.1.0",
+        "metadata": {"project_id": "PROJ-T", "asset_revision": 1, "current_test_version": "v1"},
         "stats": {"用例总数": 1, "P0条数": 0, "剩余风险": "+1 day"},
         "requirement_matrix": [
             {

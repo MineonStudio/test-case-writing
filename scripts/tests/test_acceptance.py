@@ -63,7 +63,10 @@ class Acceptance(unittest.TestCase):
         if not missing_sheet:
             st = wb.create_sheet("统计")
             st.append(["统计项", "值"])
-            st.append(["需求总数", 99 if bad_stats else 1])
+            st.append(["schema_version", "3.1.0"])
+            st.append(["project_id", "PROJ-T"])
+            st.append(["asset_revision", 1])
+            st.append(["需求总数", 99 if bad_stats else 0])
             wb.create_sheet("待澄清清单").append(["待澄清编号", "所属模块", "问题描述", "缺失或冲突类型", "影响范围", "关联需求编号", "关联用例编号", "当前处理方式", "建议确认方", "状态"])
             wb.create_sheet("研发单测与代码自查项").append(["自查编号", "所属模块", "自查项", "不能黑盒执行的原因", "建议验证方式", "关联需求编号", "关联用例编号", "风险等级", "所需权限或环境", "备注"])
         wb.save(path)

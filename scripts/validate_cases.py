@@ -77,6 +77,9 @@ def load_xlsx(path: Path, findings):
             headers, records = _table_from_rows(_sheet_rows(wb["测试用例"]), findings, "测试用例")
             payload["columns"] = headers
             payload["cases"] = records
+            for case in payload["cases"]:
+                if str(case.get("执行方式", "")).strip() == "人工执行" and not str(case.get("execution_reason", "")).strip():
+                    case["execution_reason"] = str(case.get("前置条件", "")).strip()
         if "待澄清清单" in wb.sheetnames:
             headers, records = _table_from_rows(_sheet_rows(wb["待澄清清单"]), findings, "待澄清清单")
             if headers and headers[: len(CLARIFY_COLUMNS)] != CLARIFY_COLUMNS and headers != ["（无记录）"]:
@@ -110,6 +113,15 @@ def load_xlsx(path: Path, findings):
                         payload["change_relations"].append(item)
                     else:
                         payload["platform_matrix"].append(item)
+        stats = payload.get("stats") or {}
+        if stats.get("schema_version") and stats.get("project_id"):
+            payload["schema_version"] = stats.get("schema_version")
+            payload["metadata"] = {
+                "project_id": stats.get("project_id"),
+                "asset_revision": int(float(stats.get("asset_revision") or 1)),
+                "current_test_version": stats.get("current_test_version") or "",
+                "platforms": [],
+            }
         if missing:
             payload["completeness"] = "PARTIAL"
         else:
