@@ -1,5 +1,5 @@
 name: "test-case-writing"
 title: "Test case writing"
-description: "Design, extend, review, or supplement executable software test cases from requirement docs, UI designs, API contracts, prototypes, existing cases, or verbal briefs. Context-adaptive and risk-driven: identify real platforms and scope, trace requirements to cases, keep the fixed 11-column case table, and deliver open questions plus residual risk. Use when asked to write, update, review, or fill gaps in test cases. Do not use for ordinary coding, or for actually executing tests against real systems. 根据需求、设计稿、接口文档或已有用例编写、增量更新、评审或补充测试用例时使用；普通编码或对真实系统执行测试时不要使用。"
+description: "Design, query, execute-record, and report software test cases as JSON assets in an AI conversation. Use when writing, updating, reviewing, querying, recording results, resuming a test run, or exporting Excel/CSV. Do not use for ordinary coding, or for operating real production systems. 在 AI 会话中设计、查询、记录和汇总测试用例时使用；普通编码或操作真实生产系统时不要使用。"
 category: "Work and knowledge"
 include_in_prompt: true

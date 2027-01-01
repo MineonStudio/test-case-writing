@@ -1,6 +1,6 @@
 interface:
   display_name: "测试用例编写"
-  short_description: "根据真实需求材料设计可执行且可追踪可维护的测试用例"
-  default_prompt: "Use $test-case-writing to design executable test cases from the given requirements, and list coverage, open questions, and residual risk."
+  short_description: "在 AI 会话中设计查询并记录 JSON 测试资产"
+  default_prompt: "Use $test-case-writing to design JSON test assets from the given requirements, then summarize coverage and residual risk in conversation."
 policy:
   allow_implicit_invocation: true

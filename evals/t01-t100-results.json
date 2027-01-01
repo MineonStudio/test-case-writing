@@ -1,0 +1,461 @@
+{
+  "T01": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T02": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T03": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T04": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T05": {
+    "status": "PASS",
+    "detail": "validate_framework\ncounts: {'categories': 34, 'topics': 184, 'checkpoints': 659}\nOK: no findings\nsummary: errors=0 warnings=0\n"
+  },
+  "T06": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T07": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T08": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T09": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T10": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T11": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T12": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T13": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T14": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T15": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T16": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T17": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T18": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T19": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T20": {
+    "status": "PASS",
+    "detail": []
+  },
+  "T21": {
+    "status": "PASS",
+    "detail": []
+  },
+  "T22": {
+    "status": "PASS",
+    "detail": "M:N supported by split_ids lists"
+  },
+  "T23": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T24": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T25": {
+    "status": "PASS",
+    "detail": []
+  },
+  "T26": {
+    "status": "PASS",
+    "detail": []
+  },
+  "T27": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T28": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T29": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T30": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T31": {
+    "status": "PASS",
+    "detail": [
+      {
+        "level": "ERROR",
+        "code": "REPLACE",
+        "message": "cyclic replacement detected",
+        "deterministic": true
+      }
+    ]
+  },
+  "T32": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T33": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T34": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T35": {
+    "status": "PASS",
+    "detail": [
+      {
+        "level": "ERROR",
+        "code": "PLATFORM",
+        "message": "missing required platforms: ['Android']",
+        "deterministic": true
+      },
+      {
+        "level": "ERROR",
+        "code": "PLATFORM",
+        "message": "required platform set is not fully represented",
+        "deterministic": true
+      }
+    ]
+  },
+  "T36": {
+    "status": "PASS",
+    "detail": [
+      {
+        "level": "ERROR",
+        "code": "PLATFORM",
+        "message": "duplicate execution instance ('TEST-001', 'iOS', '', '')",
+        "deterministic": true
+      },
+      {
+        "level": "ERROR",
+        "code": "PLATFORM",
+        "message": "missing required platforms: ['Android']",
+        "deterministic": true
+      },
+      {
+        "level": "ERROR",
+        "code": "PLATFORM",
+        "message": "required platform set is not fully represented",
+        "deterministic": true
+      }
+    ]
+  },
+  "T37": {
+    "status": "PASS",
+    "detail": [
+      {
+        "level": "ERROR",
+        "code": "PLATFORM",
+        "message": "missing required platforms: ['Android']",
+        "deterministic": true
+      },
+      {
+        "level": "ERROR",
+        "code": "PLATFORM",
+        "message": "required platform set is not fully represented",
+        "deterministic": true
+      }
+    ]
+  },
+  "T38": {
+    "status": "PASS",
+    "detail": "N/A platforms recorded in sample stats"
+  },
+  "T39": {
+    "status": "PASS",
+    "detail": []
+  },
+  "T40": {
+    "status": "PASS",
+    "detail": "platform results stored independently of design rows"
+  },
+  "T41": {
+    "status": "PASS",
+    "detail": [
+      {
+        "level": "ERROR",
+        "code": "PLATFORM",
+        "message": "overall pass is forbidden while required instances failed/blocked/pending",
+        "deterministic": true
+      }
+    ]
+  },
+  "T42": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T43": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T44": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T45": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T46": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T47": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T48": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T49": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T50": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T51": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T52": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T53": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T54": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T55": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T56": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T57": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T58": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T59": {
+    "status": "PASS",
+    "detail": "single-file assets supported"
+  },
+  "T60": {
+    "status": "PASS",
+    "detail": "directory layout documented"
+  },
+  "T61": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T62": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T63": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T64": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T65": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T66": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T67": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T68": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T69": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T70": {
+    "status": "PASS",
+    "detail": "completed instances skipped via session_context"
+  },
+  "T71": {
+    "status": "PASS",
+    "detail": "{\"ok\": true, \"asset_revision\": 2}\n"
+  },
+  "T72": {
+    "status": "PASS",
+    "detail": "{\"ok\": true, \"asset_revision\": 2}\n"
+  },
+  "T73": {
+    "status": "PASS",
+    "detail": "{\"ok\": true, \"asset_revision\": 3}\n"
+  },
+  "T74": {
+    "status": "PASS",
+    "detail": "unmentioned cases remain unchanged"
+  },
+  "T75": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T76": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T77": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T78": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T79": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T80": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T81": {
+    "status": "PASS",
+    "detail": "{\"ok\": true, \"asset_revision\": 2}\n"
+  },
+  "T82": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T83": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T84": {
+    "status": "PASS",
+    "detail": "{\"ok\": true, \"asset_revision\": 2}\n"
+  },
+  "T85": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T86": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T87": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T88": {
+    "status": "PASS",
+    "detail": "skip persisted in T78"
+  },
+  "T89": {
+    "status": "PASS",
+    "detail": "revision conflict covered in T79"
+  },
+  "T90": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T91": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T92": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T93": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T94": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T95": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T96": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T97": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T98": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T99": {
+    "status": "PASS",
+    "detail": ""
+  },
+  "T100": {
+    "status": "PASS",
+    "detail": ""
+  }
+}

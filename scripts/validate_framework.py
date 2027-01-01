@@ -48,7 +48,7 @@ def iter_repo_files():
 
 
 def check_relative_refs(findings):
-    pattern = re.compile(r"(?:(?:references|scripts|evals|agents)/[A-Za-z0-9_./-]+)")
+    pattern = re.compile(r"(?:(?:references|scripts|evals|agents|schemas)/[A-Za-z0-9_./-]+)")
     for path, rel in iter_repo_files():
         if path.suffix.lower() not in {".md", ".json", ".yaml", ".yml", ".py", ".txt"}:
             continue
@@ -213,14 +213,15 @@ def validate_framework(findings):
         text = doc.read_text(encoding="utf-8")
         cats, topics, cps, combo = declared_counts(text)
         rel = doc.relative_to(ROOT).as_posix()
+        historical = any(token in text for token in ("上一版", "历史", "previous", "原 25", "相对上一版"))
         for n in cats:
-            if int(n) != actual["categories"] and int(n) != 25:
+            if int(n) != actual["categories"] and not (historical and int(n) == 25):
                 add(findings, "ERROR", "DOC_COUNT", f"{rel} declares {n} 个一级分类, actual {actual['categories']}")
         for n in topics:
-            if int(n) != actual["topics"] and int(n) != 142:
+            if int(n) != actual["topics"] and not (historical and int(n) == 142):
                 add(findings, "ERROR", "DOC_COUNT", f"{rel} declares {n} 个二级主题, actual {actual['topics']}")
         for n in cps:
-            if int(n) != actual["checkpoints"] and int(n) != 426:
+            if int(n) != actual["checkpoints"] and not (historical and int(n) == 426):
                 add(findings, "ERROR", "DOC_COUNT", f"{rel} declares {n} 个三级检查点, actual {actual['checkpoints']}")
         # current docs that mention the library size should include actual numbers
         if rel in {"SKILL.md", "README.md", "references/architecture-guide.md"}:

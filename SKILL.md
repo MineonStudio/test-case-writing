@@ -1,98 +1,54 @@
 ---
 name: "test-case-writing"
-description: "Design, extend, review, or supplement executable software test cases from requirement docs, UI designs, API contracts, prototypes, existing cases, or verbal briefs. Context-adaptive and risk-driven: identify real platforms and scope, trace requirements to cases, keep the fixed 11-column case table, and deliver open questions plus residual risk. Use when asked to write, update, review, or fill gaps in test cases. Do not use for ordinary coding, or for actually executing tests against real systems. 根据需求、设计稿、接口文档或已有用例编写、增量更新、评审或补充测试用例时使用；普通编码或对真实系统执行测试时不要使用。"
+description: "Design, query, execute-record, and report software test cases as JSON assets in an AI conversation. Use when writing, updating, reviewing, querying, recording results, resuming a test run, or exporting Excel/CSV. Do not use for ordinary coding, or for operating real production systems. 在 AI 会话中设计、查询、记录和汇总测试用例时使用；普通编码或操作真实生产系统时不要使用。"
 ---
 
 # 测试用例编写
 
-跨项目通用的测试用例设计技能。根据当次真实材料识别范围、拆解测试对象、按风险选择专项，交付可执行、可追踪、可维护的用例资产。不预设默认平台，不把未来规划当作已实现功能，不虚构业务规则、验收标准或技术参数。
+本技能把测试用例当作 **JSON 测试资产** 来设计、查询、执行记录和汇总。日常协作发生在 AI 会话中；Excel/CSV 只在对外交付、离线归档或第三方导入时按需导出。
 
-存放位置按当次指令执行；未指定时交付到当前工作目录并告知路径。
+资产保存在用户项目目录，不写入本 Skill 目录。不预设默认平台，不虚构规则，不把设计阶段的计划执行当成已经执行或已经授权。
 
-## 何时读取 references
+## 按任务读取
 
-先读本文件即可开工。仅在对应条件成立时再读下列文档，避免一次性加载全部知识库：
-
-| 条件 | 读取 |
+| 任务 | 读取 |
 | --- | --- |
-| 任何正式设计任务 | `references/architecture-guide.md`、`references/delivery-standard.md` |
-| 需要判断专项是否适用、覆盖深度、14 个范围维度 | `references/coverage-rules.md` |
-| 需要定风险、优先级或复核 P0 占比 | `references/risk-and-priority.md` |
-| 增量、回归、缺陷回归、历史用例 | `references/regression-management.md` |
-| 需要选用设计方法或控制颗粒度/去重 | `references/design-methods.md` |
-| 任务模式不是默认全量设计 | `references/task-modes.md` |
-| 规则互相打架，或材料互相冲突 | `references/conflict-resolution.md` |
-| 命中对应专项 | `references/specializations/` 下对应文档 |
-| 需要按分类/主题挑选检查点 | `references/coverage-framework.json`（按适用分类读取，禁止把全部检查点当作必测清单） |
+| 正式设计 / 增量 / 评审 / 补漏 | `references/architecture-guide.md`、`references/delivery-standard.md`、`references/asset-management.md` |
+| 会话查询、分批、反馈、续测 | `references/conversation-execution.md`、`references/execution-results.md` |
+| 进度、缺陷、报告 | `references/reporting.md` |
+| 专项是否适用 | `references/coverage-rules.md` 与对应 `references/specializations/` |
+| 检查点抽取 | `python3 scripts/query_framework.py --role R3 --category 金额与数值计算` |
+| 轻量查询或记录结果 | 不必重跑完整 S0–S4 |
 
-知识库规模以 JSON 内 `counts` 为准：当前为 **34 个一级分类、184 个二级主题、659 个三级检查点**。候选库不是项目覆盖率分母。
+知识库当前为 **34 个一级分类、184 个二级主题、659 个三级检查点**。
 
-## 任务模式识别
+## 默认工作方式
 
-先识别当次模式，再决定范围。用户指定的范围、数量、格式和交付目标优先。
+1. 根据需求生成或更新 JSON 资产，并在会话中给出概览，不默认甩出 11 列宽表。
+2. 用 `scripts/query_cases.py` 按条件查询，按批下发待执行用例。查询不会把用例标成已执行。
+3. 自然语言由 AI 理解；`scripts/record_results.py` 只接收结构化参数做确定性写入。
+4. 用 `scripts/test_progress.py` 重算进度、缺陷和报告。统计字段不是权威事实。
+5. 仅当用户要 Excel/对外交付/离线归档时，再 `validate_cases.py` 后用 `export_xlsx.py` 或 `json_to_xlsx.py` 导出。CSV 用 `import_execution_results.py --mode export-csv`。
 
-1. **全量设计**：新需求或大版本，完整走 S0–S4。
-2. **增量设计**：只处理变更点与受影响回归面，保护历史编号与记录。
-3. **冒烟测试**：只保留证明主路径可测的最少用例，并写明剩余风险。
-4. **回归测试**：基于影响面选择复用、替代与补测，不重写整库。
-5. **专项测试**：只展开指定专项，其余专项说明未纳入原因。
-6. **缺陷回归**：围绕缺陷与修复点设计，不借机扩成全量。
-7. **用例评审**：只审不擅自改原用例；问题写入评审结论。
-8. **覆盖补充**：原用例保持不变，语义去重后只补遗漏。
+## 任务模式
 
-## 核心流程（S0–S4）
+全量设计、增量设计、冒烟测试、回归测试、专项测试、缺陷回归、用例评审、覆盖补充。用户指定的范围、数量和格式优先。评审只审不改；覆盖补充不改旧例。
 
-1. **S0 上下文定界与模式识别**
-   识别真实平台、测试重心、任务模式、材料缺口。阻断级缺失（不知测哪些平台、核心规则空白、需求严重自相矛盾）先确认再动笔。非阻断级缺失不停工，写入待澄清清单。有设计稿必须实际核对；有接口文档必须核对契约。
+各模式最小交付不同：冒烟/缺陷回归可以只交相关用例与剩余风险；正式全量设计才需要完整矩阵与清单。详见 `references/task-modes.md`。
 
-2. **S1 独立功能单元与端到端链路拆解**
-   保留已有 PRD 功能编号；无编号则生成稳定内部需求编号。产出独立测试对象清单与跨模块端到端链路清单。端到端用例不能替代独立功能的细粒度用例。
+## 设计流程
 
-3. **S2 风险分级与检查点选择**
-   每个专项按固定顺序处理：适用性 → 业务风险 → 覆盖深度 → 实际可执行性 → 生成用例或记录排除原因。专项状态仅为 `必须覆盖` / `条件覆盖` / `不适用`。高风险要逐项审查相关风险，但只对真实适用的检查点生例。纯本地计算不硬生网络异常，纯后端不生 UI，无文件不生上传，无交易不生支付，无多端不生跨端同步。
+正式设计仍走 S0–S4：定界 → 拆解 → 适用性/风险/深度/可执行性 → 实例化 → 覆盖审查。查询、记录、续测、出报告不重跑全套设计。
 
-4. **S3 测试用例实例化与颗粒度控制**
-   一用例一主判定点。禁止把不同优先级、不同专项、不同独立页面/接口、需逐项核销的埋点或安全攻击面塞进一条。同时禁止无关维度笛卡尔积。同类无效输入用等价类代表值；多参数用两两组合，高风险再补点。每个模块用错误推测法复查；没有真实独立场景时记录审查结果与原因，不硬凑空壳用例。
+## 红线
 
-5. **S4 覆盖审查、质量校验与交付**
-   用需求覆盖矩阵证明覆盖，而不是用用例条数证明覆盖。统计页数字必须由主表和矩阵实算。能运行时可用 `scripts/validate_cases.py` 做只读校验；无 Python 时按交付标准人工/AI 自检。
-
-## 不可违反的规则
-
-- 主表固定 11 列且顺序不变：`用例编号`、`所属模块`、`用例标题`、`优先级`、`前置条件`、`测试步骤`、`执行方式`、`期待结果`、`测试结果`、`归属专项`、`执行备注`。
-- 默认 4 个工作表：`测试用例`、`统计`、`待澄清清单`、`研发单测与代码自查项`。需求覆盖矩阵、变更关系、多平台执行矩阵、环境依赖优先放在 `统计`。复杂项目确需时可加辅助表，但不改主表结构。
-- 步骤与期待结果逐条编号、一一对应。期待结果必须可观察、可判定，禁止「正常显示 / 运行正常 / 符合预期」。
-- 新编写用例的 `测试结果` 一律填 `未执行`。设计状态与执行结果分开管理，不把待澄清、观察项、环境依赖写进 `测试结果` 冒充已执行结论。
-- `执行方式` 仅 `AI 执行` 或 `人工执行`。不默认全部 AI 执行。设计阶段的 `AI 执行` 只表示计划执行方式，不代表已经执行或已获操作授权。严禁因设计用例而主动操作真实业务系统、生产环境或外部服务。
-- 优先级仅 `P0`–`P3`，按失败后果判定。测试对象风险等级、用例执行优先级、缺陷严重程度三者解耦。全套 P0 > 30% 或单模块 P0 > 50% 只作为异常复核信号，不得为凑比例降级真实高危用例或灌水低优用例。
-- 历史用例编号与历史执行结果不覆写、不删除、不重用空缺编号。新增编号从已有有效编号最大值之后递增，并保留用户原有编号格式。
-- 黑盒主表只保留测试环境可执行场景。清库、直改数据库、强制故障注入等放入研发自查项，不计入黑盒可执行用例总数。
-- 安全测试保持六大攻击面，但是防御性验收视角；未经授权不对真实系统做攻击或破坏性操作。
-- 不硬编码任何具体项目、公司、团队、人员或真实账号/凭据。
-
-## 交付要求
-
-一次交付至少包括：
-
-1. 固定 11 列测试用例主表。
-2. 统计页：用例与优先级分布、需求覆盖指标、平台与 N/A、前置数据与环境依赖、已覆盖/未覆盖/剩余风险。
-3. 待澄清清单（10 字段，见交付标准）。
-4. 研发单测与代码自查项（10 字段；没有则留空表并说明）。
-5. 需求覆盖矩阵，以及增量任务中的变更关系；多平台任务中的执行矩阵。
-
-需求覆盖不得只报用例数。必须给出需求总数、已确认适用、完整覆盖、部分覆盖、未覆盖、待澄清、不适用，以及需求设计覆盖率、可执行需求覆盖率、高风险需求完整覆盖率。公式、分母、分子和去重规则见 `references/delivery-standard.md`。未解决问题不得从分母中剔除来制造高覆盖率。
-
-推荐双轨交付：先写符合本标准的 JSON 真源，再运行 `python3 scripts/validate_cases.py <delivery.json>`，通过后用 `python3 scripts/export_xlsx.py <delivery.json> --output <delivery.xlsx>` 导出带样式的 4-Sheet Excel。用户只要纯 JSON、纯 Excel 或轻量 Markdown 时，按当次指定格式交付，但仍须满足 11 列与四表口径。
+- 完整表和默认 Excel 主表固定 11 列：`用例编号`、`所属模块`、`用例标题`、`优先级`、`前置条件`、`测试步骤`、`执行方式`、`期待结果`、`测试结果`、`归属专项`、`执行备注`。
+- JSON 内步骤优先用成对 `steps: [{index, action, expected}]`。
+- 新一轮执行不继承上一轮通过结果。历史快照保留。
+- 查询与统计只读。写入必须校验 `asset_revision`、原子落盘、保留未知字段。
+- 不自动安装依赖，不提交外部缺陷系统，不操作真实生产环境。
+- 不硬编码真实项目、账号或凭据。
 
 ## 最终审查
 
-交付前确认：
-
-1. 平台与范围来自当次材料，未涉及平台已标 N/A。
-2. 需求点可追踪到用例，用例可反向追踪到需求或专项依据。
-3. 适用专项已按五步法处理，排除项有原因。
-4. 无粗颗粒违规合并，无机械膨胀，无不可执行黑盒用例。
-5. 步骤与预期可判定且行数一致；人工执行已写原因。
-6. 历史记录受保护；新版本不继承上版通过结果。
-7. 统计由实表计算；待澄清未计入可执行覆盖率。
-8. 已说明已覆盖范围、未覆盖范围和剩余风险。
+覆盖用需求矩阵证明；统计从资产重算；多平台失败/阻塞不能被单端通过掩盖；剩余风险必须写明。

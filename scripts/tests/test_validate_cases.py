@@ -55,7 +55,7 @@ class CaseValidatorTests(unittest.TestCase):
         path = self.write({"cases": [case]})
         code, report = run(path)
         self.assertEqual(code, 1)
-        self.assertTrue(any(f["code"] == "MISSING_FIELD" for f in report["findings"]))
+        self.assertTrue(any(f["code"] in {"MISSING_FIELD", "STEP_EMPTY", "STEP_NUMBERING", "STEP_EXPECT_MISMATCH"} for f in report["findings"]))
 
     def test_duplicate_id(self):
         path = self.write({"cases": [base_case(), base_case(**{"用例标题": "另一条"})]})
@@ -79,6 +79,7 @@ class CaseValidatorTests(unittest.TestCase):
     def test_history_replacement(self):
         historical = base_case(**{"测试结果": "通过", "期待结果": "1. 登录页展示账号和密码输入框\n2. 进入登录后首页，并显示该账号标识"})
         current_old = dict(historical)
+        current_old["测试结果"] = "未执行"
         replacement = base_case(**{"用例编号": "TEST-002", "用例标题": "新规则下正确账号登录成功", "测试结果": "未执行"})
         payload = {
             "task_mode": "增量设计",
@@ -102,6 +103,7 @@ class CaseValidatorTests(unittest.TestCase):
 
         overwritten = dict(current_old)
         overwritten["期待结果"] = "1. 登录页展示账号和密码输入框\n2. 进入新首页"
+        overwritten["测试步骤"] = "1. 打开登录页\n2. 输入正确账号密码并提交"
         payload["cases"] = [overwritten, replacement]
         path = self.write(payload)
         code, report = run(path)

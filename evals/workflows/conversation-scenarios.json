@@ -1,0 +1,15 @@
+{
+  "note": "D-M evaluate deterministic asset flow. AI natural-language understanding is NOT_VERIFIED unless a live model run is recorded.",
+  "scenarios": [
+    {"id": "D", "name": "分批人工测试", "script_checks": ["query batch size", "temp_index vs case_id", "query does not mark executed"]},
+    {"id": "E", "name": "批量反馈", "script_checks": ["batch record", "partial feedback"]},
+    {"id": "F", "name": "结果更正", "script_checks": ["correction chain", "undo"]},
+    {"id": "G", "name": "多平台执行", "script_checks": ["reject unspecified platform batch", "independent platform results"]},
+    {"id": "H", "name": "断点续测", "script_checks": ["persist session_context", "reload"]},
+    {"id": "I", "name": "缺陷整理", "script_checks": ["1:N and N:1 defects", "similar hint no auto merge"]},
+    {"id": "J", "name": "执行进度", "script_checks": ["recompute rates", "zero denom N/A"]},
+    {"id": "K", "name": "增量版本回归", "script_checks": ["historical snapshot", "current round 未执行"]},
+    {"id": "L", "name": "默认交付格式", "script_checks": ["JSON is source of truth", "session overview default"]},
+    {"id": "M", "name": "可选 Excel 交付", "script_checks": ["export only when requested", "openpyxl optional"]}
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/MineonStudio/test-case-writing/schemas/test-cases.schema.json",
+  "title": "test-case-writing asset",
+  "type": "object",
+  "required": ["schema_version", "metadata", "cases"],
+  "additionalProperties": true,
+  "properties": {
+    "schema_version": {"type": "string"},
+    "metadata": {
+      "type": "object",
+      "required": ["project_id", "asset_revision"],
+      "additionalProperties": true,
+      "properties": {
+        "project_id": {"type": "string"},
+        "project_name": {"type": "string"},
+        "requirement_version": {"type": "string"},
+        "asset_version": {"type": "string"},
+        "current_test_version": {"type": "string"},
+        "created_at": {"type": "string"},
+        "updated_at": {"type": "string"},
+        "source": {"type": "string"},
+        "platforms": {"type": "array", "items": {"type": "string"}},
+        "scope": {"type": "string"},
+        "task_mode": {"type": "string"},
+        "asset_revision": {"type": "integer", "minimum": 1}
+      }
+    },
+    "requirements": {"type": "array"},
+    "cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "case_id": {"type": "string"},
+          "case_revision": {"type": "integer"},
+          "requirement_ids": {"type": "array", "items": {"type": "string"}},
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["index", "action", "expected"],
+              "additionalProperties": true,
+              "properties": {
+                "index": {"type": "integer", "minimum": 1},
+                "action": {"type": "string"},
+                "expected": {"type": "string"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "requirement_matrix": {"type": "array"},
+    "change_relations": {"type": "array"},
+    "execution_plans": {"type": "array"},
+    "execution_runs": {"type": "array"},
+    "platform_matrix": {"type": "array"},
+    "clarifications": {"type": "array"},
+    "dev_checks": {"type": "array"},
+    "environment_dependencies": {"type": "array"},
+    "defects": {"type": "array"},
+    "residual_risks": {"type": "array"},
+    "stats": {"type": "object"},
+    "session_context": {"type": "object"},
+    "historical_cases": {"type": "array"}
+  }
+}
