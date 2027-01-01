@@ -1,0 +1,67 @@
+{
+  "points": [
+    {
+      "id": "TP-001",
+      "module": "结算运费",
+      "requirement_id": "REQ-SHIP-001",
+      "target": "会员优惠后应付 99.99 元时收取运费 8.00 元",
+      "dimension": "boundary",
+      "priority": "P1",
+      "platforms": ["Web"]
+    },
+    {
+      "id": "TP-002",
+      "module": "结算运费",
+      "requirement_id": "REQ-SHIP-001",
+      "target": "会员优惠后应付 119.99 元时收取运费 8.00 元",
+      "dimension": "boundary",
+      "priority": "P1",
+      "platforms": ["Web"]
+    },
+    {
+      "id": "TP-003",
+      "module": "结算运费",
+      "requirement_id": "REQ-SHIP-001",
+      "target": "会员优惠后应付 120.00 元时免运费",
+      "dimension": "boundary",
+      "priority": "P0",
+      "platforms": ["Web"]
+    },
+    {
+      "id": "TP-004",
+      "module": "结算运费",
+      "requirement_id": "REQ-SHIP-001",
+      "target": "会员优惠后应付 120.01 元时免运费",
+      "dimension": "boundary",
+      "priority": "P1",
+      "platforms": ["Web"]
+    },
+    {
+      "id": "TP-005",
+      "module": "结算运费",
+      "requirement_id": "REQ-SHIP-001",
+      "target": "会员优惠后应付 100.00 元时按新门槛收取运费 8.00 元",
+      "dimension": "happy_path",
+      "priority": "P1",
+      "platforms": ["Web"]
+    },
+    {
+      "id": "TP-006",
+      "module": "结算运费",
+      "requirement_id": "REQ-SHIP-001",
+      "target": "会员优惠前满 120 但优惠后 119.99 元时仍收取运费",
+      "dimension": "negative",
+      "priority": "P0",
+      "platforms": ["Web"]
+    },
+    {
+      "id": "TP-007",
+      "module": "结算运费",
+      "requirement_id": "REQ-SHIP-002",
+      "target": "非会员应付 150.00 元时仍收取运费 8.00 元",
+      "dimension": "happy_path",
+      "priority": "P1",
+      "platforms": ["Web"]
+    }
+  ]
+}

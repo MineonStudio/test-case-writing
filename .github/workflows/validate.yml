@@ -50,6 +50,10 @@ jobs:
           python3 scripts/validate_cases.py examples/api.json
           python3 scripts/validate_cases.py examples/mobile.json
           python3 scripts/validate_cases.py examples/incremental.json
+          python3 scripts/validate_cases.py examples/web.json --points examples/web.points.json
+          python3 scripts/validate_cases.py examples/api.json --points examples/api.points.json
+          python3 scripts/validate_cases.py examples/mobile.json --points examples/mobile.points.json
+          python3 scripts/validate_cases.py examples/incremental.json --points examples/incremental.points.json
           python3 scripts/validate_cases.py evals/host-eval/01-static-page.json
           python3 scripts/validate_cases.py evals/host-eval/05-incremental-history-input.json
           python3 - <<'PY'

@@ -200,6 +200,107 @@ def validate_cases(data, findings):
         add(findings, "ERROR", "DEPENDS", "cyclic depends_on")
 
 
+def confirm_unmodified(path, before, findings, label):
+    if before is None or not path.exists() or not path.is_file():
+        return
+    try:
+        if path.read_bytes() != before:
+            add(findings, "ERROR", "MUTATED", f"validation modified the {label}")
+    except OSError:
+        pass
+
+
+def validate_optional_string_array(findings, owner, field, value):
+    if not isinstance(value, list) or not value or any(not nonempty_str(item) for item in value):
+        add(findings, "ERROR", "TYPE", f"{owner} {field} must be a non-empty string array")
+        return False
+    return True
+
+
+def validate_points(data, findings):
+    """Validate test-points.json. Return unique point ids, or None if the file is unusable."""
+    if data is None:
+        add(findings, "ERROR", "SCHEMA", "test-points top-level value must be an object, got null")
+        return None
+    if not isinstance(data, dict):
+        add(findings, "ERROR", "SCHEMA", f"test-points top-level value must be an object, got {type(data).__name__}")
+        return None
+    if not data:
+        add(findings, "ERROR", "SCHEMA", "empty object is not a valid test-points file")
+        return None
+    points = data.get("points")
+    if points is None:
+        add(findings, "ERROR", "TYPE", "points must be a non-empty array, got null")
+        return None
+    if not isinstance(points, list) or not points:
+        add(findings, "ERROR", "EMPTY_POINTS", "points must be a non-empty array")
+        return None
+    ids = []
+    for idx, point in enumerate(points, start=1):
+        if point is None or not isinstance(point, dict):
+            add(findings, "ERROR", "TYPE", f"point #{idx} must be an object")
+            continue
+        pid = point.get("id")
+        label = pid.strip() if nonempty_str(pid) else f"#{idx}"
+        if not nonempty_str(pid):
+            add(findings, "ERROR", "MISSING_FIELD", f"point #{idx} empty id")
+            pid = ""
+        else:
+            pid = pid.strip()
+        ids.append(pid)
+        for field in ("module", "requirement_id", "target", "dimension"):
+            if not nonempty_str(point.get(field)):
+                add(findings, "ERROR", "MISSING_FIELD", f"{label} empty {field}")
+        priority = point.get("priority")
+        if not nonempty_str(priority) or priority.strip() not in PRIORITIES:
+            add(findings, "ERROR", "ENUM", f"{label} invalid priority")
+        if "platforms" in point:
+            validate_optional_string_array(findings, label, "platforms", point.get("platforms"))
+        if "checkpoint_refs" in point:
+            validate_optional_string_array(findings, label, "checkpoint_refs", point.get("checkpoint_refs"))
+        if "notes" in point and point.get("notes") is not None and not isinstance(point.get("notes"), str):
+            add(findings, "ERROR", "TYPE", f"{label} notes must be a string")
+    id_counts = Counter(i for i in ids if i)
+    if any(count > 1 for count in id_counts.values()):
+        add(findings, "ERROR", "DUP_ID", "duplicate test point ids")
+    return {i for i in ids if i}
+
+
+def validate_point_coverage(cases_data, point_ids, findings):
+    """Enforce 1:1 mapping between test points and cases."""
+    if not isinstance(point_ids, set):
+        return
+    cases = cases_data.get("cases") if isinstance(cases_data, dict) else None
+    if not isinstance(cases, list):
+        cases = []
+    mapped = Counter()
+    for idx, case in enumerate(cases, start=1):
+        if not isinstance(case, dict):
+            continue
+        cid = case.get("id").strip() if nonempty_str(case.get("id")) else f"#{idx}"
+        if "test_point_id" not in case:
+            add(findings, "ERROR", "POINT_REF_INVALID", f"{cid} missing test_point_id")
+            continue
+        ref = case.get("test_point_id")
+        if isinstance(ref, list):
+            add(findings, "ERROR", "POINT_PACKED", f"{cid} test_point_id must be a single string, not an array")
+            continue
+        if not nonempty_str(ref):
+            add(findings, "ERROR", "POINT_REF_INVALID", f"{cid} test_point_id must be a non-empty string")
+            continue
+        ref = ref.strip()
+        if ref not in point_ids:
+            add(findings, "ERROR", "POINT_REF_MISSING", f"{cid} references missing test point {ref}")
+            continue
+        mapped[ref] += 1
+    for pid, count in sorted(mapped.items()):
+        if count > 1:
+            add(findings, "ERROR", "POINT_DUPLICATE", f"test point {pid} is mapped by {count} cases")
+    for pid in sorted(point_ids):
+        if mapped[pid] == 0:
+            add(findings, "ERROR", "POINT_UNCOVERED", f"test point {pid} is not covered by any case")
+
+
 def read_input(path: Path, findings):
     if not path.exists():
         add(findings, "ERROR", "NOT_FOUND", f"file not found: {path}")
@@ -228,18 +329,21 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="Validate simplified test-case JSON.")
     parser.add_argument("path")
     parser.add_argument("--json", action="store_true")
+    parser.add_argument("--points", help="Optional test-points.json for 1:1 coverage validation")
     args = parser.parse_args(argv)
     path = Path(args.path)
     findings = []
     parsed, data, before = read_input(path, findings)
     if parsed:
         validate_cases(data, findings)
-    if before is not None and path.exists() and path.is_file():
-        try:
-            if path.read_bytes() != before:
-                add(findings, "ERROR", "MUTATED", "validation modified the input file")
-        except OSError:
-            pass
+    confirm_unmodified(path, before, findings, "input file")
+    if args.points:
+        points_path = Path(args.points)
+        points_parsed, points_data, points_before = read_input(points_path, findings)
+        point_ids = validate_points(points_data, findings) if points_parsed else None
+        if parsed and point_ids is not None:
+            validate_point_coverage(data, point_ids, findings)
+        confirm_unmodified(points_path, points_before, findings, "test-points file")
     errors = [f for f in findings if f["level"] == "ERROR"]
     report = {
         "ok": not errors,
@@ -248,6 +352,8 @@ def main(argv=None):
         "findings": findings,
         "path": str(path),
     }
+    if args.points:
+        report["points_path"] = str(Path(args.points))
     if args.json:
         print(json.dumps(report, ensure_ascii=False, indent=2))
     else:

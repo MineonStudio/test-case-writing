@@ -8,6 +8,7 @@
   "cases": [
     {
       "id": "TEST-003",
+      "test_point_id": "TP-001",
       "module": "结算运费",
       "title": "会员优惠后金额99.99元收取固定运费8元",
       "priority": "P1",
@@ -22,6 +23,7 @@
     },
     {
       "id": "TEST-008",
+      "test_point_id": "TP-002",
       "module": "结算运费",
       "title": "非会员优惠后金额150元仍收取固定运费8元",
       "priority": "P1",
@@ -36,6 +38,7 @@
     },
     {
       "id": "TEST-009",
+      "test_point_id": "TP-003",
       "module": "结算运费",
       "title": "会员优惠后 119.99 元收取运费 8.00 元",
       "priority": "P1",
@@ -50,6 +53,7 @@
     },
     {
       "id": "TEST-010",
+      "test_point_id": "TP-004",
       "module": "结算运费",
       "title": "会员优惠后 120.00 元免运费",
       "priority": "P0",
@@ -64,6 +68,7 @@
     },
     {
       "id": "TEST-011",
+      "test_point_id": "TP-005",
       "module": "结算运费",
       "title": "会员优惠后 120.01 元免运费",
       "priority": "P1",
@@ -78,6 +83,7 @@
     },
     {
       "id": "TEST-012",
+      "test_point_id": "TP-006",
       "module": "结算运费",
       "title": "会员优惠后 100.00 元按新门槛收取运费 8.00 元",
       "priority": "P1",
@@ -93,6 +99,7 @@
     },
     {
       "id": "TEST-013",
+      "test_point_id": "TP-007",
       "module": "结算运费",
       "title": "会员优惠前满 120 但优惠后 119.99 元仍收取运费",
       "priority": "P0",

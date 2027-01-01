@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
+import copy
+import importlib.util
 import json
 import os
 import subprocess
@@ -10,11 +12,30 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+EXAMPLE_PAIRS = (
+    ("examples/web.json", "examples/web.points.json"),
+    ("examples/api.json", "examples/api.points.json"),
+    ("examples/mobile.json", "examples/mobile.points.json"),
+    ("examples/incremental.json", "examples/incremental.points.json"),
+)
 
 
-def run(path):
+def load_validate_module():
+    spec = importlib.util.spec_from_file_location("validate_cases", ROOT / "scripts" / "validate_cases.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+VALIDATE = load_validate_module()
+
+
+def run(path, points=None):
+    cmd = [sys.executable, "scripts/validate_cases.py", str(path), "--json"]
+    if points is not None:
+        cmd.extend(["--points", str(points)])
     return subprocess.run(
-        [sys.executable, "scripts/validate_cases.py", str(path), "--json"],
+        cmd,
         cwd=str(ROOT),
         capture_output=True,
         text=True,
@@ -48,24 +69,55 @@ def valid():
     }
 
 
-def assert_fail(test, path, code=None):
+def assert_fail(test, path, code=None, points=None):
     before = path.read_bytes() if path.exists() and path.is_file() else None
-    proc = run(path)
+    points_before = None
+    if points is not None:
+        points_path = Path(points)
+        if points_path.exists() and points_path.is_file():
+            points_before = points_path.read_bytes()
+    proc = run(path, points=points)
     test.assertNotEqual(proc.returncode, 0, proc.stdout + proc.stderr)
     test.assertNotIn("Traceback", proc.stderr)
     payload = json.loads(proc.stdout)
     test.assertFalse(payload["ok"])
     test.assertGreaterEqual(payload["errors"], 1)
     if code:
-        test.assertTrue(any(item["code"] == code for item in payload["findings"]), payload)
+        codes = code if isinstance(code, (list, tuple, set)) else [code]
+        test.assertTrue(any(item["code"] in codes for item in payload["findings"]), payload)
     if before is not None:
         test.assertEqual(path.read_bytes(), before)
+    if points_before is not None:
+        test.assertEqual(Path(points).read_bytes(), points_before)
     return payload
+
+
+def load_json(path):
+    return json.loads((ROOT / path).read_text(encoding="utf-8"))
+
+
+def check_points_closed_loop(cases, points):
+    findings = []
+    VALIDATE.validate_cases(cases, findings)
+    point_ids = VALIDATE.validate_points(points, findings)
+    if point_ids is not None:
+        VALIDATE.validate_point_coverage(cases, point_ids, findings)
+    errors = [item for item in findings if item["level"] == "ERROR"]
+    warnings = [item for item in findings if item["level"] == "WARNING"]
+    if errors or warnings:
+        raise AssertionError(f"closed loop failed: errors={errors} warnings={warnings}")
+    return findings
+
+
+def finding_codes(findings, level="ERROR"):
+    return {item["code"] for item in findings if item["level"] == level}
 
 
 class ValidateCasesTests(unittest.TestCase):
     def test_examples_pass(self):
         for path in sorted((ROOT / "examples").glob("*.json")):
+            if path.name.endswith(".points.json"):
+                continue
             proc = run(path)
             self.assertEqual(proc.returncode, 0, path.name + proc.stdout)
             payload = json.loads(proc.stdout)
@@ -203,6 +255,137 @@ class ValidateCasesTests(unittest.TestCase):
         payload = valid()
         payload["cases"][0]["id"] = {"value": "TEST-001"}
         assert_fail(self, write(payload), "MISSING_FIELD")
+
+
+class ValidatePointsClosedLoopTests(unittest.TestCase):
+    def test_example_pairs_pass_with_zero_findings(self):
+        for cases_path, points_path in EXAMPLE_PAIRS:
+            cases = load_json(cases_path)
+            points = load_json(points_path)
+            check_points_closed_loop(copy.deepcopy(cases), copy.deepcopy(points))
+            proc = run(ROOT / cases_path, points=ROOT / points_path)
+            self.assertEqual(proc.returncode, 0, cases_path + proc.stdout + proc.stderr)
+            payload = json.loads(proc.stdout)
+            self.assertTrue(payload["ok"], payload)
+            self.assertEqual(payload["errors"], 0, payload)
+            self.assertEqual(payload["warnings"], 0, payload)
+
+    def test_uncovered_point_is_rejected(self):
+        original_cases = load_json("examples/web.json")
+        original_points = load_json("examples/web.points.json")
+        check_points_closed_loop(copy.deepcopy(original_cases), copy.deepcopy(original_points))
+        mutated_cases = copy.deepcopy(original_cases)
+        mutated_cases["cases"] = [case for case in mutated_cases["cases"] if case.get("test_point_id") != "TP-007"]
+        findings = []
+        VALIDATE.validate_cases(copy.deepcopy(mutated_cases), findings)
+        point_ids = VALIDATE.validate_points(copy.deepcopy(original_points), findings)
+        VALIDATE.validate_point_coverage(mutated_cases, point_ids, findings)
+        self.assertIn("POINT_UNCOVERED", finding_codes(findings))
+        payload = assert_fail(self, write(mutated_cases), "POINT_UNCOVERED", points=write(original_points))
+        self.assertTrue(any("TP-007" in item["message"] for item in payload["findings"] if item["code"] == "POINT_UNCOVERED"), payload)
+
+    def test_missing_point_ref_is_rejected(self):
+        original_cases = load_json("examples/api.json")
+        original_points = load_json("examples/api.points.json")
+        check_points_closed_loop(copy.deepcopy(original_cases), copy.deepcopy(original_points))
+        mutated_cases = copy.deepcopy(original_cases)
+        mutated_cases["cases"][0]["test_point_id"] = "TP-404"
+        findings = []
+        point_ids = VALIDATE.validate_points(copy.deepcopy(original_points), findings)
+        VALIDATE.validate_point_coverage(mutated_cases, point_ids, findings)
+        self.assertIn("POINT_REF_MISSING", finding_codes(findings))
+        payload = assert_fail(self, write(mutated_cases), "POINT_REF_MISSING", points=write(original_points))
+        self.assertTrue(any("TP-404" in item["message"] for item in payload["findings"] if item["code"] == "POINT_REF_MISSING"), payload)
+
+    def test_packed_point_ids_are_rejected(self):
+        original_cases = load_json("examples/mobile.json")
+        original_points = load_json("examples/mobile.points.json")
+        check_points_closed_loop(copy.deepcopy(original_cases), copy.deepcopy(original_points))
+        mutated_cases = copy.deepcopy(original_cases)
+        mutated_cases["cases"][0]["test_point_id"] = ["TP-001", "TP-002"]
+        findings = []
+        point_ids = VALIDATE.validate_points(copy.deepcopy(original_points), findings)
+        VALIDATE.validate_point_coverage(mutated_cases, point_ids, findings)
+        self.assertTrue({"POINT_PACKED", "POINT_REF_INVALID"} & finding_codes(findings), findings)
+        payload = assert_fail(
+            self,
+            write(mutated_cases),
+            ["POINT_PACKED", "POINT_REF_INVALID"],
+            points=write(original_points),
+        )
+        self.assertTrue(
+            any(item["code"] in {"POINT_PACKED", "POINT_REF_INVALID"} for item in payload["findings"]),
+            payload,
+        )
+
+    def test_duplicate_point_mapping_is_rejected(self):
+        original_cases = load_json("examples/incremental.json")
+        original_points = load_json("examples/incremental.points.json")
+        check_points_closed_loop(copy.deepcopy(original_cases), copy.deepcopy(original_points))
+        mutated_cases = copy.deepcopy(original_cases)
+        mutated_cases["cases"][1]["test_point_id"] = mutated_cases["cases"][0]["test_point_id"]
+        findings = []
+        point_ids = VALIDATE.validate_points(copy.deepcopy(original_points), findings)
+        VALIDATE.validate_point_coverage(mutated_cases, point_ids, findings)
+        codes = finding_codes(findings)
+        self.assertIn("POINT_DUPLICATE", codes)
+        self.assertIn("POINT_UNCOVERED", codes)
+        payload = assert_fail(self, write(mutated_cases), "POINT_DUPLICATE", points=write(original_points))
+        self.assertTrue(any(item["code"] == "POINT_DUPLICATE" for item in payload["findings"]), payload)
+
+    def test_invalid_points_structure_is_rejected(self):
+        original_cases = load_json("examples/web.json")
+        original_points = load_json("examples/web.points.json")
+        check_points_closed_loop(copy.deepcopy(original_cases), copy.deepcopy(original_points))
+        samples = {
+            "null": "null",
+            "array": "[]",
+            "empty_object": "{}",
+            "points_null": '{"points": null}',
+            "points_empty": '{"points": []}',
+        }
+        for name, text in samples.items():
+            findings = []
+            try:
+                data = VALIDATE.load_json_text(text)
+            except (ValueError, json.JSONDecodeError):
+                data = None
+                findings.append({"level": "ERROR", "code": "INVALID_JSON", "message": name})
+            else:
+                VALIDATE.validate_points(data, findings)
+            self.assertTrue(finding_codes(findings), name)
+            assert_fail(self, write(original_cases), points=write_text(text))
+        mutated_points = copy.deepcopy(original_points)
+        mutated_points["points"][0]["target"] = None
+        findings = []
+        VALIDATE.validate_points(mutated_points, findings)
+        self.assertIn("MISSING_FIELD", finding_codes(findings))
+        assert_fail(self, write(original_cases), "MISSING_FIELD", points=write(mutated_points))
+        mutated_points = copy.deepcopy(original_points)
+        mutated_points["points"][0]["id"] = None
+        findings = []
+        VALIDATE.validate_points(mutated_points, findings)
+        self.assertIn("MISSING_FIELD", finding_codes(findings))
+        assert_fail(self, write(original_cases), "MISSING_FIELD", points=write(mutated_points))
+
+    def test_without_points_keeps_backward_compatibility(self):
+        original_cases = load_json("examples/web.json")
+        proc = run(ROOT / "examples/web.json")
+        self.assertEqual(proc.returncode, 0, proc.stdout)
+        payload = json.loads(proc.stdout)
+        self.assertTrue(payload["ok"])
+        self.assertEqual(payload["errors"], 0)
+        stripped = copy.deepcopy(original_cases)
+        for case in stripped["cases"]:
+            case.pop("test_point_id", None)
+        proc = run(write(stripped))
+        self.assertEqual(proc.returncode, 0, proc.stdout)
+        payload = json.loads(proc.stdout)
+        self.assertTrue(payload["ok"])
+        self.assertEqual(payload["errors"], 0)
+        findings = []
+        VALIDATE.validate_cases(copy.deepcopy(stripped), findings)
+        self.assertFalse([item for item in findings if item["level"] == "ERROR"], findings)
 
 
 if __name__ == "__main__":
