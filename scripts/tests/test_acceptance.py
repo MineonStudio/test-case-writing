@@ -491,8 +491,9 @@ class Acceptance(unittest.TestCase):
         path.write_text(json.dumps(asset), encoding="utf-8")
         report = json.loads(run(["scripts/test_progress.py", str(path), "--json"]).stdout)
         self.ok("T99", report["defects"]["defect_to_cases"]["DEF-003"] == ["TEST-001", "TEST-002"])
-        src = (ROOT / "scripts/test_progress.py").read_text(encoding="utf-8")
-        self.ok("T100", "forbidden_without_authorization" in src and "requests." not in src and "urllib" not in src)
+        proc = run(["scripts/external_ops.py", "--action", "submit-defect"])
+        payload = json.loads(proc.stdout)
+        self.ok("T100", proc.returncode == 2 and payload.get("submitted") is False and "unauthorized" in payload.get("error", ""))
 
     @classmethod
     def tearDownClass(cls):

@@ -13,10 +13,14 @@ description: "Design, query, execute-record, and report software test cases as J
 
 | 任务 | 读取 |
 | --- | --- |
-| 正式设计 / 增量 / 评审 / 补漏 | `references/architecture-guide.md`、`references/delivery-standard.md`、`references/asset-management.md` |
+| 正式设计 / 增量 / 评审 / 补漏 | `references/architecture-guide.md`、`references/delivery-standard.md`、`references/asset-management.md`、`references/design-methods.md`、`references/risk-and-priority.md`、`references/task-modes.md` |
+| 覆盖率与追踪 | `references/coverage-rules.md`、`references/delivery-standard.md` |
+| 冲突与回归 | `references/conflict-resolution.md`、`references/regression-management.md` |
 | 会话查询、分批、反馈、续测 | `references/conversation-execution.md`、`references/execution-results.md` |
 | 进度、缺陷、报告 | `references/reporting.md` |
+| 完整操作示范 | `references/end-to-end-example.md` |
 | 专项是否适用 | `references/coverage-rules.md` 与对应 `references/specializations/` |
+| 多租户 / 判定表 / 权限矩阵 / 优惠组合 / 状态迁移 | `references/design-methods.md`，辅助结构写入 JSON 独立对象，不增加 Excel 主表列 |
 | 检查点抽取 | `python3 scripts/query_framework.py --role R3 --category 金额与数值计算` |
 | 轻量查询或记录结果 | 不必重跑完整 S0–S4 |
 

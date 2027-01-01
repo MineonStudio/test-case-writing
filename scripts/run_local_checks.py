@@ -24,6 +24,7 @@ def main():
         [sys.executable, "scripts/validate_cases.py", "evals/samples/scenario-a-web-mall-incremental.json"],
         [sys.executable, "scripts/validate_cases.py", "evals/samples/scenario-b-async-jobs-smoke.json"],
         [sys.executable, "scripts/validate_cases.py", "evals/samples/scenario-c-dual-end-acceptance.json"],
+        [sys.executable, "scripts/validate_cases.py", "evals/samples/normalized_asset_demo.json"],
         [sys.executable, "-m", "unittest", "discover", "-s", "scripts/tests", "-v"],
     ]
     code = 0

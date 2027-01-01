@@ -15,7 +15,8 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
-from asset_lib import normalize_asset, steps_to_columns  # noqa: E402
+from tcw.export_view import prepare_export_asset  # noqa: E402
+from tcw.model import steps_to_columns  # noqa: E402
 from validate_cases import (  # noqa: E402
     DEFAULT_SHEETS,
     MAIN_COLUMNS,
@@ -177,28 +178,10 @@ def stats_rows(data):
     return rows
 
 
-def _legacy_case(case):
-    item = dict(case or {})
-    if item.get("steps") and (not item.get("测试步骤") or not item.get("期待结果")):
-        steps_text, expect_text = steps_to_columns(item.get("steps"))
-        item.setdefault("测试步骤", steps_text)
-        item.setdefault("期待结果", expect_text)
-    item.setdefault("用例编号", item.get("case_id", ""))
-    item.setdefault("所属模块", item.get("module", ""))
-    item.setdefault("用例标题", item.get("title", ""))
-    item.setdefault("优先级", item.get("priority", ""))
-    item.setdefault("前置条件", item.get("preconditions", ""))
-    item.setdefault("执行方式", item.get("execution_method", ""))
-    item.setdefault("测试结果", item.get("legacy_result") or "未执行")
-    item.setdefault("归属专项", item.get("specialty", ""))
-    item.setdefault("执行备注", item.get("notes", ""))
-    return item
-
-
 def build_workbook_model(data):
     """Return a pure-Python workbook model that tests can inspect without openpyxl."""
-    asset = normalize_asset(data) if isinstance(data, dict) else {"cases": data}
-    cases = [_legacy_case(c) for c in (asset.get("cases") or [])]
+    asset = prepare_export_asset(data) if isinstance(data, dict) else {"cases": data}
+    cases = list(asset.get("cases") or [])
     data = dict(asset)
     data["cases"] = cases
     case_rows = [list(MAIN_COLUMNS)]

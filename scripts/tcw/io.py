@@ -12,6 +12,10 @@ class AssetError(Exception):
     pass
 
 
+# Test hook: raise before os.replace so callers can assert the original file is intact.
+INTERRUPT_BEFORE_REPLACE = False
+
+
 class DuplicateKeyError(ValueError):
     pass
 
@@ -46,6 +50,8 @@ def atomic_write_json(path: Path, data):
             fh.write("\n")
             fh.flush()
             os.fsync(fh.fileno())
+        if INTERRUPT_BEFORE_REPLACE:
+            raise AssetError("simulated interrupt before replace")
         os.replace(tmp_name, path)
     except Exception:
         if os.path.exists(tmp_name):

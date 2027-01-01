@@ -33,6 +33,6 @@ jobs:
       - name: Install openpyxl in isolated CI env
         run: python3 -m pip install openpyxl
       - name: Run excel checks
-        run: python3 -m unittest scripts.tests.test_acceptance scripts.tests.test_r2 scripts.tests.test_export_xlsx -v
+        run: python3 -m unittest scripts.tests.test_acceptance scripts.tests.test_r2 scripts.tests.test_export_xlsx scripts.tests.test_excel_backfill scripts.tests.test_closeout -v
       - name: Confirm worktree clean
         run: git status --porcelain && test -z "$(git status --porcelain)"

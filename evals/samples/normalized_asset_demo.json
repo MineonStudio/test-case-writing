@@ -1,0 +1,144 @@
+{
+  "schema_version": "3.1.0",
+  "metadata": {
+    "project_id": "PROJ-DEMO",
+    "project_name": "Normalized asset demo",
+    "requirement_version": "v1",
+    "asset_version": "v1",
+    "current_test_version": "v1.1",
+    "current_plan_id": "PLAN-001",
+    "current_run_id": "RUN-002",
+    "asset_revision": 3,
+    "platforms": ["iOS", "Android"],
+    "task_mode": "回归测试"
+  },
+  "requirements": [
+    {"requirement_id": "REQ-SAVE-001", "title": "新安装后省流量开关默认关闭"},
+    {"requirement_id": "REQ-SAVE-002", "title": "打开后重启仍保持开启"}
+  ],
+  "cases": [
+    {
+      "case_id": "TEST-001",
+      "case_revision": 1,
+      "module": "省流量开关",
+      "title": "新安装后省流量开关默认关闭",
+      "priority": "P0",
+      "preconditions": "iOS 与 Android 真机各一台",
+      "execution_method": "人工执行",
+      "execution_reason": "需真机人工核对开关文案",
+      "required_tools": [],
+      "required_environment": "iOS/Android 真机",
+      "required_permissions": ["安装应用"],
+      "execution_capability_status": "需人工",
+      "specialty": "功能",
+      "requirement_ids": ["REQ-SAVE-001"],
+      "design_status": "可执行",
+      "lifecycle_status": "有效",
+      "applicable_platforms": ["iOS", "Android"],
+      "steps": [
+        {"index": 1, "action": "全新安装应用", "expected": "应用可打开并进入设置页"},
+        {"index": 2, "action": "查看省流量开关", "expected": "开关为关闭且文案为省流量"}
+      ]
+    },
+    {
+      "case_id": "TEST-002",
+      "case_revision": 1,
+      "module": "省流量开关",
+      "title": "打开开关后重启仍保持开启",
+      "priority": "P1",
+      "preconditions": "已安装当前包",
+      "execution_method": "人工执行",
+      "execution_reason": "需真机重启核对",
+      "required_tools": [],
+      "required_environment": "iOS/Android 真机",
+      "required_permissions": [],
+      "execution_capability_status": "需人工",
+      "specialty": "功能",
+      "requirement_ids": ["REQ-SAVE-002"],
+      "design_status": "可执行",
+      "lifecycle_status": "有效",
+      "applicable_platforms": ["Android"],
+      "steps": [
+        {"index": 1, "action": "打开省流量开关", "expected": "开关显示已开启"},
+        {"index": 2, "action": "重启应用", "expected": "开关仍为开启"}
+      ]
+    }
+  ],
+  "requirement_matrix": [
+    {"需求编号": "REQ-SAVE-001", "需求来源": "PRD", "所属模块": "省流量开关", "独立需求点": "新装默认关", "测试对象": "省流量开关", "风险等级": "高", "适用测试专项": "功能", "关联用例编号": "TEST-001", "覆盖状态": "已覆盖", "未覆盖原因": "", "待澄清项编号": ""},
+    {"需求编号": "REQ-SAVE-002", "需求来源": "PRD", "所属模块": "省流量开关", "独立需求点": "开后重启仍开", "测试对象": "省流量开关", "风险等级": "中", "适用测试专项": "功能", "关联用例编号": "TEST-002", "覆盖状态": "已覆盖", "未覆盖原因": "", "待澄清项编号": ""}
+  ],
+  "historical_cases": [
+    {
+      "case_id": "TEST-001",
+      "title": "新安装后省流量开关默认关闭",
+      "result_snapshot": "通过",
+      "test_version": "v1.0"
+    }
+  ],
+  "change_relations": [
+    {"原用例编号": "TEST-001", "新用例编号": "TEST-001", "变更类型": "复用", "变更原因": "v1.1 回归", "生效版本": "v1.1", "失效版本": "", "当前是否参与执行": "是"}
+  ],
+  "execution_plans": [
+    {
+      "plan_id": "PLAN-001",
+      "project_id": "PROJ-DEMO",
+      "plan_name": "Android P0 冒烟",
+      "test_version": "v1.1",
+      "run_id": "RUN-002",
+      "selected_case_ids": ["TEST-001", "TEST-002"],
+      "platforms": ["Android"],
+      "status": "进行中",
+      "is_current": true,
+      "baseline_revision": 3
+    }
+  ],
+  "execution_instances": [
+    {"instance_id": "INST-PLAN-001-RUN-002-TEST-001-Android-DEV-ENV", "project_id": "PROJ-DEMO", "plan_id": "PLAN-001", "run_id": "RUN-002", "test_version": "v1.1", "case_id": "TEST-001", "case_revision": 1, "platform": "Android", "device": "", "environment": ""},
+    {"instance_id": "INST-PLAN-001-RUN-002-TEST-002-Android-DEV-ENV", "project_id": "PROJ-DEMO", "plan_id": "PLAN-001", "run_id": "RUN-002", "test_version": "v1.1", "case_id": "TEST-002", "case_revision": 1, "platform": "Android", "device": "", "environment": ""}
+  ],
+  "execution_runs": [
+    {"execution_id": "EXE-001", "instance_id": "INST-PLAN-001-RUN-001-TEST-001-Android-DEV-ENV", "operation_id": "OP-OLD-FAIL", "project_id": "PROJ-DEMO", "plan_id": "PLAN-001", "run_id": "RUN-001", "case_id": "TEST-001", "case_revision": 1, "test_version": "v1.1", "platform": "Android", "device": "", "environment": "", "result": "失败", "actual_result": "开关默认开启", "evidence": [], "defect_ids": ["DEF-001"], "executed_at": "2026-12-31T10:00:00+00:00", "source": "script", "record_status": "有效", "correct_of": ""},
+    {"execution_id": "EXE-002", "instance_id": "INST-PLAN-001-RUN-002-TEST-001-Android-DEV-ENV", "operation_id": "OP-RETEST-PASS", "project_id": "PROJ-DEMO", "plan_id": "PLAN-001", "run_id": "RUN-002", "case_id": "TEST-001", "case_revision": 1, "test_version": "v1.1", "platform": "Android", "device": "", "environment": "", "result": "通过", "actual_result": "开关默认关闭", "evidence": [], "defect_ids": [], "executed_at": "2027-01-01T10:00:00+00:00", "source": "script", "record_status": "有效", "correct_of": ""},
+    {"execution_id": "EXE-003", "instance_id": "INST-PLAN-001-RUN-002-TEST-002-Android-DEV-ENV", "operation_id": "OP-BLOCK", "project_id": "PROJ-DEMO", "plan_id": "PLAN-001", "run_id": "RUN-002", "case_id": "TEST-002", "case_revision": 1, "test_version": "v1.1", "platform": "Android", "device": "", "environment": "", "result": "阻塞", "actual_result": "真机未到位", "evidence": [], "defect_ids": [], "executed_at": "2027-01-01T10:05:00+00:00", "source": "script", "record_status": "有效", "correct_of": ""}
+  ],
+  "session_context": {
+    "project_id": "PROJ-DEMO",
+    "plan_id": "PLAN-001",
+    "run_id": "RUN-002",
+    "test_version": "v1.1",
+    "status": "进行中",
+    "current_batch_id": "BATCH-001",
+    "skipped_instance_ids": [],
+    "batches": [
+      {"batch_id": "BATCH-001", "batch_number": 1, "dispatched_instance_ids": ["INST-PLAN-001-RUN-002-TEST-001-Android-DEV-ENV", "INST-PLAN-001-RUN-002-TEST-002-Android-DEV-ENV"], "status": "部分反馈"}
+    ]
+  },
+  "clarifications": [
+    {"待澄清编号": "Q-001", "所属模块": "省流量开关", "问题描述": "跨设备是否同步未说明", "缺失或冲突类型": "缺失", "影响范围": "多设备", "关联需求编号": "REQ-SAVE-002", "关联用例编号": "TEST-002", "当前处理方式": "先按本机验证", "建议确认方": "产品", "状态": "待确认"}
+  ],
+  "dev_checks": [
+    {"自查编号": "DEV-001", "所属模块": "省流量开关", "自查项": "默认值持久化键名", "不能黑盒执行的原因": "需读本地存储", "建议验证方式": "单测", "关联需求编号": "REQ-SAVE-001", "关联用例编号": "TEST-001", "风险等级": "中", "所需权限或环境": "代码仓", "备注": "不计入黑盒可执行数"}
+  ],
+  "defects": [
+    {"defect_id": "DEF-001", "title": "新装后开关默认开启", "kind": "产品缺陷", "case_ids": ["TEST-001"], "requirement_ids": ["REQ-SAVE-001"], "execution_ids": ["EXE-001"], "status": "已修复"}
+  ],
+  "residual_risks": ["跨设备同步规则未确认"],
+  "decision_tables": [{"id": "DT-001", "name": "开关默认值", "rows": [{"install": "新装", "expected": "关闭"}]}],
+  "permission_matrices": [{"id": "PM-001", "roles": ["普通用户"], "resource": "设置页"}],
+  "promotion_matrices": [],
+  "state_transitions": [{"id": "ST-001", "from": "关闭", "event": "打开", "to": "开启"}],
+  "tenant_rules": [{"id": "TN-001", "scope": "单租户本机"}],
+  "stats": {
+    "需求总数": 2,
+    "已确认适用需求数": 2,
+    "已完整覆盖需求数": 2,
+    "部分覆盖需求数": 0,
+    "未覆盖需求数": 0,
+    "待澄清需求数": 0,
+    "不适用需求数": 0,
+    "需求设计覆盖率": "100%",
+    "可执行需求覆盖率": "100%",
+    "高风险需求完整覆盖率": "100%"
+  }
+}

@@ -1,19 +1,73 @@
 from __future__ import annotations
 
 from .execution import get_planned_instances, make_instance_id, resolve_execution_scope
-from .model import case_id_of, case_platforms, get_current_baseline, next_id, text, utc_now
+from .model import case_id_of, case_platforms, get_current_baseline, next_id, split_ids, text, utc_now
 
 
-def create_plan(asset, name, selected_case_ids=None, priority=None, platforms=None, test_version=None):
+def list_plans(asset):
+    return list(asset.get("execution_plans") or [])
+
+
+def switch_plan(asset, plan_id):
+    plans = asset.get("execution_plans") or []
+    target = next((p for p in plans if text(p.get("plan_id")) == plan_id), None)
+    if not target:
+        raise ValueError("plan not found")
+    for plan in plans:
+        plan["is_current"] = text(plan.get("plan_id")) == plan_id
     meta = asset.setdefault("metadata", {})
-    plan_id = next_id("PLAN", [p.get("plan_id") for p in asset.get("execution_plans") or []])
+    meta["current_plan_id"] = plan_id
+    meta["current_run_id"] = target.get("run_id")
+    meta["current_test_version"] = target.get("test_version") or meta.get("current_test_version")
+    return target
+
+
+def select_cases(asset, priority=None, module=None, platform=None, specialty=None, from_failed=False, defect_id=None, change_type=None, selected_case_ids=None):
     cases = get_current_baseline(asset)
     if selected_case_ids:
-        selected = [c for c in cases if case_id_of(c) in set(selected_case_ids)]
-    elif priority:
-        selected = [c for c in cases if text(c.get("优先级") or c.get("priority")) == priority]
-    else:
-        selected = list(cases)
+        wanted = set(selected_case_ids)
+        cases = [c for c in cases if case_id_of(c) in wanted]
+    if priority:
+        cases = [c for c in cases if text(c.get("优先级") or c.get("priority")) == priority]
+    if module:
+        cases = [c for c in cases if module in text(c.get("所属模块") or c.get("module"))]
+    if platform:
+        cases = [c for c in cases if platform in (c.get("applicable_platforms") or (asset.get("metadata") or {}).get("platforms") or [])]
+    if specialty:
+        cases = [c for c in cases if specialty in text(c.get("归属专项") or c.get("specialty"))]
+    if from_failed:
+        failed = {text(r.get("case_id")) for r in asset.get("execution_runs") or [] if text(r.get("result")) == "失败" and text(r.get("record_status") or "有效") == "有效"}
+        cases = [c for c in cases if case_id_of(c) in failed]
+    if defect_id:
+        linked = set()
+        for defect in asset.get("defects") or []:
+            if text(defect.get("defect_id")) == defect_id:
+                linked.update(split_ids(defect.get("case_ids")))
+        cases = [c for c in cases if case_id_of(c) in linked]
+    if change_type:
+        linked = set()
+        for rel in asset.get("change_relations") or []:
+            if text(rel.get("变更类型")) == change_type:
+                linked.add(text(rel.get("原用例编号")))
+                linked.add(text(rel.get("新用例编号")))
+        cases = [c for c in cases if case_id_of(c) in linked]
+    return cases
+
+
+def create_plan(asset, name, selected_case_ids=None, priority=None, platforms=None, test_version=None, module=None, specialty=None, from_failed=False, defect_id=None, change_type=None):
+    meta = asset.setdefault("metadata", {})
+    plan_id = next_id("PLAN", [p.get("plan_id") for p in asset.get("execution_plans") or []])
+    selected = select_cases(
+        asset,
+        priority=priority,
+        module=module,
+        platform=(platforms[0] if platforms else None),
+        specialty=specialty,
+        from_failed=from_failed,
+        defect_id=defect_id,
+        change_type=change_type,
+        selected_case_ids=selected_case_ids,
+    )
     version = test_version or meta.get("current_test_version")
     run_id = "RUN-001"
     plan = {

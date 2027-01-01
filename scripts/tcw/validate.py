@@ -13,6 +13,7 @@ from .constants import (
     RESULTS,
     SUPPORTED_SCHEMA,
 )
+from .schema import validate_schema
 from .execution import get_planned_instances, recompute_execution_statistics, resolve_execution_scope
 from .model import (
     case_id_of,
@@ -114,6 +115,8 @@ def validate_formal_asset(data, findings, completeness="FULL"):
         if not isinstance(data.get("cases"), list):
             add(findings, "ERROR", "SCHEMA", "cases must be a list")
             return
+        for err in validate_schema(data):
+            add(findings, "ERROR", "SCHEMA", err)
     cases = data.get("cases") or []
     if data.get("columns") is not None:
         cols = data.get("columns")
@@ -159,6 +162,14 @@ def validate_formal_asset(data, findings, completeness="FULL"):
             cap = text(case.get("execution_capability_status"))
             if cap not in {"已确认可用", "confirmed"}:
                 add(findings, "ERROR", "AI_CAPABILITY", f"{cid} AI 执行 requires execution_capability_status=已确认可用")
+        if completeness == "FULL" and text(data.get("schema_version")) == "3.1.0" and case.get("case_id"):
+            for field in ("execution_reason", "required_environment", "execution_capability_status"):
+                if not text(case.get(field)).strip():
+                    add(findings, "ERROR", "AI_CAPABILITY", f"{cid} missing {field}")
+            if not isinstance(case.get("required_tools"), list):
+                add(findings, "ERROR", "AI_CAPABILITY", f"{cid} required_tools must be a list")
+            if not isinstance(case.get("required_permissions"), list):
+                add(findings, "ERROR", "AI_CAPABILITY", f"{cid} required_permissions must be a list")
         steps = case.get("steps")
         if steps:
             indexes = [s.get("index") for s in steps]
@@ -200,19 +211,27 @@ def validate_formal_asset(data, findings, completeness="FULL"):
         for col in CLARIFY_COLUMNS:
             if col in item and item.get(col) is None:
                 add(findings, "ERROR", "NULL_FIELD", f"{qid} {col} is null")
+            if completeness == "FULL" and not text(item.get(col)).strip():
+                add(findings, "ERROR", "MISSING_FIELD", f"{qid or 'clarification'} empty {col}")
         if not qid or not text(item.get("问题描述")).strip():
             add(findings, "ERROR", "MISSING_FIELD", "clarification incomplete")
+        if text(item.get("问题描述")) in {"（无记录）", "占位"}:
+            add(findings, "ERROR", "PLACEHOLDER", f"{qid} placeholder clarification")
     if [i for i, c in Counter(qids).items() if i and c > 1]:
         add(findings, "ERROR", "DUP_ID", "duplicate clarification ids")
     qset = {i for i in qids if i}
 
     matrix = data.get("requirement_matrix") or []
     reqs = data.get("requirements") or []
-    if reqs and matrix:
+    if reqs:
         req_set = {text(r.get("requirement_id") or r.get("需求编号")) for r in reqs}
+        matrix_ids = {req_id_of(r) for r in matrix}
         for rid in req_set:
-            if rid and rid not in {req_id_of(r) for r in matrix}:
+            if rid and rid not in matrix_ids:
                 add(findings, "ERROR", "TRACE", f"requirement {rid} missing from matrix")
+        for rid in matrix_ids:
+            if rid and rid not in req_set:
+                add(findings, "ERROR", "TRACE", f"matrix requirement {rid} missing from requirements")
     for row in matrix:
         rid = req_id_of(row)
         state = text(row.get("覆盖状态") or row.get("coverage_status"))
@@ -310,9 +329,29 @@ def validate_formal_asset(data, findings, completeness="FULL"):
                 elif abs(got - float(expected)) > 0.001:
                     add(findings, "ERROR", "STATS", f"{key} mismatch")
 
+    dids = []
     for item in data.get("dev_checks") or []:
-        if not text(item.get("自查编号") or item.get("dev_check_id")):
+        did = text(item.get("自查编号") or item.get("dev_check_id"))
+        dids.append(did)
+        if not did:
             add(findings, "ERROR", "MISSING_FIELD", "dev check missing id")
         for col in DEV_COLUMNS:
             if col in item and item.get(col) is None:
                 add(findings, "ERROR", "NULL_FIELD", f"dev check {col} is null")
+            if completeness == "FULL" and col in item and col not in {"备注", "关联用例编号"} and not text(item.get(col)).strip():
+                add(findings, "ERROR", "MISSING_FIELD", f"{did} empty {col}")
+        if text(item.get("自查项")) in {"（无记录）", "占位"}:
+            add(findings, "ERROR", "PLACEHOLDER", f"{did} placeholder dev check")
+    if [i for i, c in Counter(dids).items() if i and c > 1]:
+        add(findings, "ERROR", "DUP_ID", "duplicate dev check ids")
+
+    for key in ("decision_tables", "permission_matrices", "promotion_matrices", "state_transitions", "tenant_rules"):
+        rows = data.get(key)
+        if rows is None:
+            continue
+        if not isinstance(rows, list):
+            add(findings, "ERROR", "SCHEMA", f"{key} must be a list")
+            continue
+        for row in rows:
+            if not isinstance(row, dict) or not text(row.get("id")):
+                add(findings, "ERROR", "SCHEMA", f"{key} item missing id")

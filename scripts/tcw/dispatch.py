@@ -29,14 +29,27 @@ def dispatch_batch(asset, batch_size=5):
         start_run_session(asset)
         ctx = asset["session_context"]
     queue = list(ctx.get("undispatched_instance_ids") or [])
-    # skip completed
+    skipped = set(ctx.get("skipped_instance_ids") or [])
     pending = []
     for iid in queue:
         inst = next((i for i in get_planned_instances(asset, scope) if i["instance_id"] == iid), None)
         if not inst:
             continue
-        if get_instance_status(asset, inst, scope) == "未执行" and iid not in set(ctx.get("skipped_instance_ids") or []):
+        if get_instance_status(asset, inst, scope) == "未执行" and iid not in skipped:
             pending.append(iid)
+    if not pending:
+        # reclaim skipped instances that are still unexecuted; never loop forever
+        reclaim = []
+        for iid in list(ctx.get("reclaimable_instance_ids") or []) + list(skipped):
+            if iid in reclaim:
+                continue
+            inst = next((i for i in get_planned_instances(asset, scope) if i["instance_id"] == iid), None)
+            if inst and get_instance_status(asset, inst, scope) == "未执行":
+                reclaim.append(iid)
+        pending = reclaim
+        if pending:
+            ctx["skipped_instance_ids"] = [iid for iid in skipped if iid not in pending]
+            ctx["reclaimable_instance_ids"] = []
     chosen = pending[:batch_size]
     batch_id = next_id("BATCH", [b.get("batch_id") for b in ctx.get("batches") or []])
     mapping = {str(i): iid for i, iid in enumerate(chosen, start=1)}
