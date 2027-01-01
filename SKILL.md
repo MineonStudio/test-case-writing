@@ -82,6 +82,8 @@ description: "Design, extend, review, or supplement executable software test cas
 
 需求覆盖不得只报用例数。必须给出需求总数、已确认适用、完整覆盖、部分覆盖、未覆盖、待澄清、不适用，以及需求设计覆盖率、可执行需求覆盖率、高风险需求完整覆盖率。公式、分母、分子和去重规则见 `references/delivery-standard.md`。未解决问题不得从分母中剔除来制造高覆盖率。
 
+推荐双轨交付：先写符合本标准的 JSON 真源，再运行 `python3 scripts/validate_cases.py <delivery.json>`，通过后用 `python3 scripts/export_xlsx.py <delivery.json> --output <delivery.xlsx>` 导出带样式的 4-Sheet Excel。用户只要纯 JSON、纯 Excel 或轻量 Markdown 时，按当次指定格式交付，但仍须满足 11 列与四表口径。
+
 ## 最终审查
 
 交付前确认：

@@ -98,3 +98,15 @@
 ## 8. 统计页数字
 
 全部由主表、矩阵和清单实算，禁止估算。研发自查项不计入黑盒用例总数。待澄清用例不计入可执行覆盖率。同一用例不因多平台执行而被重复计为多条设计用例。
+
+## 9. 推荐双轨交付
+
+默认推荐：
+
+1. 以 JSON 作为唯一真源，便于 AI 生成、Git diff 和增量追踪。
+2. 运行 `python3 scripts/validate_cases.py <delivery.json>`。
+3. 校验通过后运行 `python3 scripts/export_xlsx.py <delivery.json> --output <delivery.xlsx>`，导出带基础样式的 4-Sheet `.xlsx` 作为对外最终交付件。
+
+导出脚本默认不覆盖已有文件，不修改源 JSON，不写宏或外部链接。未安装可选依赖 `openpyxl` 时会明确报错，不会自动安装。
+
+用户明确只要纯 Excel、纯 JSON 或轻量 Markdown 时，按当次指定格式交付；无论哪种格式，主表 11 列、四表口径和统计实算规则不变。

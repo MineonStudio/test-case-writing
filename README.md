@@ -34,15 +34,18 @@
 
 默认 4 个工作表：`测试用例`、`统计`、`待澄清清单`、`研发单测与代码自查项`。需求覆盖矩阵、变更关系、多平台执行矩阵和环境依赖优先写入 `统计`。
 
-## 校验脚本
+推荐双轨交付：JSON 作为唯一真源，先用 `validate_cases.py` 校验，再用 `export_xlsx.py` 导出 4-Sheet Excel 作为对外交付件。用户只要纯 JSON、纯 Excel 或轻量 Markdown 时，按当次指定格式交付。
+
+## 校验与导出脚本
 
 ```bash
 python3 scripts/validate_framework.py
 python3 scripts/validate_cases.py evals/samples/scenario-a-web-mall-incremental.json
+python3 scripts/export_xlsx.py evals/samples/scenario-b-async-jobs-smoke.json --output /tmp/scenario-b.xlsx
 python3 -m unittest discover -s scripts/tests -v
 ```
 
-脚本只读、离线。XLSX 校验需要环境中已安装 `openpyxl`；未安装时脚本会明确提示，不会自动安装依赖。无 Python 时，仍可按 `references/delivery-standard.md` 做人工或 AI 自检。
+脚本离线运行。XLSX 读写需要环境中已安装 `openpyxl`；未安装时脚本会明确提示，不会自动安装依赖。无 Python 时，仍可按 `references/delivery-standard.md` 做人工或 AI 自检。
 
 ## 目录结构
 
