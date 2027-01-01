@@ -52,10 +52,25 @@ jobs:
           python3 scripts/validate_cases.py examples/incremental.json
           python3 scripts/validate_cases.py evals/host-eval/01-static-page.json
           python3 scripts/validate_cases.py evals/host-eval/05-incremental-history-input.json
-          if python3 scripts/validate_cases.py evals/host-eval/06-review-input.json; then
-            echo "review fixture should fail structural validation"
-            exit 1
-          fi
+          python3 - <<'PY'
+          import json, subprocess, sys
+          proc = subprocess.run(
+              [sys.executable, "scripts/validate_cases.py", "evals/host-eval/06-review-input.json", "--json"],
+              capture_output=True,
+              text=True,
+          )
+          assert proc.returncode != 0, proc.stdout + proc.stderr
+          report = json.loads(proc.stdout)
+          assert report["ok"] is False, report
+          assert report["errors"] >= 4, report
+          findings = report["findings"]
+          error_codes = {item["code"] for item in findings if item["level"] == "ERROR"}
+          warning_codes = {item["code"] for item in findings if item["level"] == "WARNING"}
+          assert "STEP_EMPTY" in error_codes, findings
+          assert "DEPENDS" in error_codes, findings
+          assert "SECRET" in warning_codes, findings
+          assert "VAGUE_EXPECTED" in warning_codes, findings
+          PY
       - name: Unit tests
         run: python3 -m unittest discover -s tests -v
       - name: Confirm worktree clean

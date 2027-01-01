@@ -16,7 +16,7 @@
       "preconditions": "Web 结算页；会员账号；优惠后应付 99.99 元",
       "test_data": {"member": true, "payable_after_discount": "99.99"},
       "steps": [
-        {"action": "打开结算页并查看运费与应付总额", "expected": "运费为 8.00 元，应付总额为 107.99 元"}
+        {"action": "打开结算页并查看运费与应付总额", "expected": "优惠后商品金额为 99.99 元，运费为 8.00 元，含运费应付总额为 107.99 元"}
       ],
       "assertions": [{"target": "运费", "equals": "8.00", "unit": "元"}]
     },
@@ -30,7 +30,7 @@
       "preconditions": "Web 结算页；会员账号；优惠后应付 119.99 元",
       "test_data": {"member": true, "payable_after_discount": "119.99"},
       "steps": [
-        {"action": "打开结算页并查看运费与应付总额", "expected": "运费为 8.00 元，应付总额为 127.99 元"}
+        {"action": "打开结算页并查看运费与应付总额", "expected": "优惠后商品金额为 119.99 元，运费为 8.00 元，含运费应付总额为 127.99 元"}
       ],
       "assertions": [{"target": "运费", "equals": "8.00", "unit": "元"}]
     },
@@ -44,7 +44,7 @@
       "preconditions": "Web 结算页；会员账号；优惠后应付 120.00 元",
       "test_data": {"member": true, "payable_after_discount": "120.00"},
       "steps": [
-        {"action": "打开结算页并查看运费与应付总额", "expected": "运费为 0.00 元，应付总额为 120.00 元"}
+        {"action": "打开结算页并查看运费与应付总额", "expected": "优惠后商品金额为 120.00 元，运费为 0.00 元，含运费应付总额为 120.00 元"}
       ],
       "assertions": [{"target": "运费", "equals": "0.00", "unit": "元"}]
     },
@@ -58,7 +58,7 @@
       "preconditions": "Web 结算页；会员账号；优惠后应付 120.01 元",
       "test_data": {"member": true, "payable_after_discount": "120.01"},
       "steps": [
-        {"action": "打开结算页并查看运费与应付总额", "expected": "运费为 0.00 元，应付总额为 120.01 元"}
+        {"action": "打开结算页并查看运费与应付总额", "expected": "优惠后商品金额为 120.01 元，运费为 0.00 元，含运费应付总额为 120.01 元"}
       ],
       "assertions": [{"target": "运费", "equals": "0.00", "unit": "元"}]
     },
@@ -72,7 +72,7 @@
       "preconditions": "Web 结算页；会员账号；优惠后应付 100.00 元",
       "test_data": {"member": true, "payable_after_discount": "100.00"},
       "steps": [
-        {"action": "打开结算页并查看运费与应付总额", "expected": "运费为 8.00 元，应付总额为 108.00 元"}
+        {"action": "打开结算页并查看运费与应付总额", "expected": "优惠后商品金额为 100.00 元，运费为 8.00 元，含运费应付总额为 108.00 元"}
       ],
       "assertions": [{"target": "运费", "equals": "8.00", "unit": "元"}]
     },
@@ -101,7 +101,7 @@
       "preconditions": "Web 结算页；非会员；应付 150.00 元",
       "test_data": {"member": false, "payable_after_discount": "150.00"},
       "steps": [
-        {"action": "以非会员进入结算页并查看运费", "expected": "运费为 8.00 元，应付总额为 158.00 元"}
+        {"action": "以非会员进入结算页并查看运费", "expected": "优惠后商品金额为 150.00 元，运费为 8.00 元，含运费应付总额为 158.00 元"}
       ],
       "assertions": [{"target": "运费", "equals": "8.00", "unit": "元"}]
     }

@@ -7,7 +7,6 @@
       "module": "静态说明页",
       "title": "打开页面后展示公司介绍与联系方式",
       "priority": "P1",
-      "platforms": ["Web"],
       "steps": [
         {"action": "打开公司介绍页", "expected": "页面展示公司介绍正文与联系方式文本"}
       ]
