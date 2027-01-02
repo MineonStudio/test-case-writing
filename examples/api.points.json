@@ -1,0 +1,40 @@
+{
+  "points": [
+    {
+      "id": "TP-001",
+      "module": "异步任务接口",
+      "requirement_id": "REQ-JOB-001",
+      "target": "合法 POST /jobs 返回 202 与非空 jobId",
+      "dimension": "happy_path",
+      "priority": "P1",
+      "platforms": ["API"]
+    },
+    {
+      "id": "TP-002",
+      "module": "异步任务接口",
+      "requirement_id": "REQ-JOB-002",
+      "target": "同调用方同 requestId 同内容重试返回原 jobId",
+      "dimension": "state",
+      "priority": "P1",
+      "platforms": ["API"]
+    },
+    {
+      "id": "TP-003",
+      "module": "异步任务接口",
+      "requirement_id": "REQ-JOB-003",
+      "target": "使用已返回的 jobId 查询任务状态",
+      "dimension": "happy_path",
+      "priority": "P1",
+      "platforms": ["API"]
+    },
+    {
+      "id": "TP-004",
+      "module": "异步任务接口",
+      "requirement_id": "REQ-JOB-004",
+      "target": "仅 text 为空时拒绝创建任务",
+      "dimension": "negative",
+      "priority": "P2",
+      "platforms": ["API"]
+    }
+  ]
+}

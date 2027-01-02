@@ -12,6 +12,7 @@
   "cases": [
     {
       "id": "TEST-001",
+      "test_point_id": "TP-001",
       "module": "省流量开关",
       "title": "新安装后省流量开关默认关闭并展示约定文案",
       "priority": "P1",
@@ -28,6 +29,7 @@
     },
     {
       "id": "TEST-002",
+      "test_point_id": "TP-002",
       "module": "省流量开关",
       "title": "开启省流量后重启应用仍保持开启",
       "priority": "P1",
@@ -43,6 +45,7 @@
     },
     {
       "id": "TEST-003",
+      "test_point_id": "TP-003",
       "module": "省流量开关",
       "title": "关闭省流量后重启应用仍保持关闭",
       "priority": "P1",
@@ -58,6 +61,7 @@
     },
     {
       "id": "TEST-004",
+      "test_point_id": "TP-004",
       "module": "省流量开关",
       "title": "覆盖升级后保留开启状态",
       "priority": "P1",
@@ -72,6 +76,7 @@
     },
     {
       "id": "TEST-005",
+      "test_point_id": "TP-005",
       "module": "省流量开关",
       "title": "覆盖升级后保留关闭状态",
       "priority": "P1",
@@ -86,6 +91,7 @@
     },
     {
       "id": "TEST-006",
+      "test_point_id": "TP-006",
       "module": "省流量开关",
       "title": "两台设备上的开关状态相互独立",
       "priority": "P1",

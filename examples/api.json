@@ -11,6 +11,7 @@
   "cases": [
     {
       "id": "TEST-001",
+      "test_point_id": "TP-001",
       "module": "异步任务接口",
       "title": "提交合法任务返回 202 与 jobId",
       "priority": "P1",
@@ -31,6 +32,7 @@
     },
     {
       "id": "TEST-002",
+      "test_point_id": "TP-002",
       "module": "异步任务接口",
       "title": "相同调用方、requestId 与内容重试返回原 jobId",
       "priority": "P1",
@@ -50,6 +52,7 @@
     },
     {
       "id": "TEST-003",
+      "test_point_id": "TP-003",
       "module": "异步任务接口",
       "title": "使用已返回的 jobId 查询任务状态",
       "priority": "P1",
@@ -65,6 +68,7 @@
     },
     {
       "id": "TEST-004",
+      "test_point_id": "TP-004",
       "module": "异步任务接口",
       "title": "仅 text 为空时拒绝创建任务",
       "priority": "P2",

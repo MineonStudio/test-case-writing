@@ -1,0 +1,58 @@
+{
+  "points": [
+    {
+      "id": "TP-001",
+      "module": "省流量开关",
+      "requirement_id": "REQ-SAVE-001",
+      "target": "新安装后省流量开关默认关闭并展示约定文案",
+      "dimension": "happy_path",
+      "priority": "P1",
+      "platforms": ["Android", "iOS"]
+    },
+    {
+      "id": "TP-002",
+      "module": "省流量开关",
+      "requirement_id": "REQ-SAVE-002",
+      "target": "开启省流量后重启应用仍保持开启",
+      "dimension": "state",
+      "priority": "P1",
+      "platforms": ["Android", "iOS"]
+    },
+    {
+      "id": "TP-003",
+      "module": "省流量开关",
+      "requirement_id": "REQ-SAVE-003",
+      "target": "关闭省流量后重启应用仍保持关闭",
+      "dimension": "state",
+      "priority": "P1",
+      "platforms": ["Android", "iOS"]
+    },
+    {
+      "id": "TP-004",
+      "module": "省流量开关",
+      "requirement_id": "REQ-SAVE-004",
+      "target": "覆盖升级后保留开启状态",
+      "dimension": "recovery",
+      "priority": "P1",
+      "platforms": ["Android", "iOS"]
+    },
+    {
+      "id": "TP-005",
+      "module": "省流量开关",
+      "requirement_id": "REQ-SAVE-004",
+      "target": "覆盖升级后保留关闭状态",
+      "dimension": "recovery",
+      "priority": "P1",
+      "platforms": ["Android", "iOS"]
+    },
+    {
+      "id": "TP-006",
+      "module": "省流量开关",
+      "requirement_id": "REQ-SAVE-006",
+      "target": "两台设备上的开关状态相互独立",
+      "dimension": "state",
+      "priority": "P1",
+      "platforms": ["Android", "iOS"]
+    }
+  ]
+}

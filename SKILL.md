@@ -13,7 +13,7 @@ description: "Design, review, and incrementally maintain structured test cases, 
 
 | 任务 | 读取 |
 | --- | --- |
-| 简单设计或补字段 | `references/case-format.md`；需要时再读对应专项 |
+| 简单设计或补字段 | `references/case-format.md`；需要时再读对应专项。设计仍先写 `test-points.json` 再 1:1 展开用例 |
 | 正式设计 / 补漏 | `references/case-format.md`、`references/task-modes.md`、`references/coverage-rules.md`；复杂规则再读 `references/design-methods.md`、`references/risk-and-priority.md`、`references/architecture-guide.md` |
 | 评审 | `references/case-format.md`、`references/task-modes.md` |
 | 增量维护 | `references/incremental-design.md`、`references/case-format.md` |
@@ -26,9 +26,9 @@ description: "Design, review, and incrementally maintain structured test cases, 
 
 ## 三条路径
 
-1. **设计用例**：默认写出用户项目中的 `test-cases.json` 并运行 `python3 scripts/validate_cases.py test-cases.json`。用户要求仅会话展示时不写文件。
-2. **评审用例**：默认只读，不改原文件，不新建 `test-cases.json`。仅当用户明确要求修改时才写。
-3. **增量维护**：只读保护原输入，不擅自覆盖同名文件。新结果写入新文件或用户指定路径。
+1. **设计用例**：无论需求大小，先写出原子测试点清单 `test-points.json`，再按测试点 1:1 实例化 `test-cases.json`，并运行 `python3 scripts/validate_cases.py test-cases.json --points test-points.json`。用户要求仅会话展示时不写文件。
+2. **评审用例**：默认只读，不改原文件，不新建 `test-cases.json` 或 `test-points.json`。仅当用户明确要求修改时才写。
+3. **增量维护**：只读保护原输入，不擅自覆盖同名文件。按需先产出增量 `test-points.json`，再展开为新的用例文件或用户指定路径。
 
 不要写入本 Skill 安装目录。
 
@@ -38,7 +38,7 @@ description: "Design, review, and incrementally maintain structured test cases, 
 
 ## 设计流程
 
-正式设计走 S0–S4：定界 → 拆解 → 适用性/风险/深度/可执行性 → 实例化 → 覆盖审查。评审和增量维护不重跑无关全套设计。
+正式设计走 S0–S4：定界 → 拆解 → 适用性/风险/深度/可执行性并产出原子 `test-points.json` → 按测试点 1:1 实例化 `test-cases.json` → 覆盖审查与 `--points` 闭环校验。大需求与小需求使用同一两阶段流水线；可按模块分批实例化再合并。评审保持只读。增量维护按需先列增量测试点再展开。评审和增量维护不重跑无关全套设计。
 
 ## 红线
 
