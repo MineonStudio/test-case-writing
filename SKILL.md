@@ -13,8 +13,8 @@ description: "Design, review, and incrementally maintain structured test cases, 
 
 | 任务 | 读取 |
 | --- | --- |
-| 简单设计或补字段 | `references/case-format.md`；需要时再读对应专项。设计仍先写 `test-points.json` 再 1:1 展开用例 |
-| 正式设计 / 补漏 | `references/case-format.md`、`references/task-modes.md`、`references/coverage-rules.md`；复杂规则再读 `references/design-methods.md`、`references/risk-and-priority.md`、`references/architecture-guide.md` |
+| 简单设计或补字段 | `references/case-format.md`；需要时再读对应专项。设计仍先按两遍扫描写 `test-points.json` 再 1:1 展开用例 |
+| 正式设计 / 补漏 | `references/case-format.md`、`references/task-modes.md`、`references/coverage-rules.md`、`references/design-methods.md`；复杂规则再读 `references/risk-and-priority.md`、`references/architecture-guide.md` |
 | 评审 | `references/case-format.md`、`references/task-modes.md` |
 | 增量维护 | `references/incremental-design.md`、`references/case-format.md` |
 | 规则冲突 | `references/conflict-resolution.md` |
@@ -26,7 +26,7 @@ description: "Design, review, and incrementally maintain structured test cases, 
 
 ## 三条路径
 
-1. **设计用例**：无论需求大小，先写出原子测试点清单 `test-points.json`，再按测试点 1:1 实例化 `test-cases.json`，并运行 `python3 scripts/validate_cases.py test-cases.json --points test-points.json`。用户要求仅会话展示时不写文件。
+1. **设计用例**：无论需求大小，先按两遍扫描写出原子测试点清单 `test-points.json`（含 `sweep_audit`），再按测试点 1:1 实例化 `test-cases.json`，并运行 `python3 scripts/validate_cases.py test-cases.json --points test-points.json`。用户要求仅会话展示时不写文件。
 2. **评审用例**：默认只读，不改原文件，不新建 `test-cases.json` 或 `test-points.json`。仅当用户明确要求修改时才写。
 3. **增量维护**：只读保护原输入，不擅自覆盖同名文件。按需先产出增量 `test-points.json`，再展开为新的用例文件或用户指定路径。
 
@@ -39,6 +39,13 @@ description: "Design, review, and incrementally maintain structured test cases, 
 ## 设计流程
 
 正式设计走 S0–S4：定界 → 拆解 → 适用性/风险/深度/可执行性并产出原子 `test-points.json` → 按测试点 1:1 实例化 `test-cases.json` → 覆盖审查与 `--points` 闭环校验。大需求与小需求使用同一两阶段流水线；可按模块分批实例化再合并。评审保持只读。增量维护按需先列增量测试点再展开。评审和增量维护不重跑无关全套设计。
+
+阶段 A 无论需求大小，统一两遍扫描后再进入阶段 B：
+
+1. **Pass 1 · 纵向功能与完整主链路**：按需求/能力拆完整闭环（入口 → 核心操作 → 状态落库/变更 → 关联页面刷新/返回 → 边界值与异常拦截）。禁止只孤立测改动控件而脱离所属主链路。例如改动播放控制须覆盖连播、切换、进度保持与权限切换；改动限额提示须覆盖付费或解限后的即时恢复。
+2. **Pass 2 · 横向 6 大通用盲区扫盲**：对照本次涉及的实体、接口、状态与端，逐项扫 `identity_sync`、`data_consistency`、`race_and_recovery`、`security_abuse`、`observability_stats`、`protocol_and_boundary`。适用则落成独立 `TP-*`；不适用写原因。结果写入 `test-points.json` 顶层 `sweep_audit`，进入阶段 B 前可审计。
+
+原子边界见 `references/design-methods.md`：不同前置状态/账号、不同等价类或输入边界、不同触发路径或错误码分支、不同失败恢复路径、存在真实行为差异的平台必须拆成独立 `TP-*`；同一操作后同一页面或同一接口响应中的静态同源展示字段，以及多端行为完全一致的功能点，不得机械拆碎。
 
 ## 红线
 

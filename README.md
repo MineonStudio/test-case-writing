@@ -13,7 +13,7 @@ python3 scripts/query_framework.py --role R3 --category 金额与数值计算 --
 python3 -m unittest discover -s tests -v
 ```
 
-设计类任务无论需求大小，统一先产出 `test-points.json`，再按测试点 1:1 实例化 `test-cases.json`，最后运行：
+设计类任务无论需求大小，统一先按两遍扫描产出 `test-points.json`（正式设计写入 `sweep_audit`），再按测试点 1:1 实例化 `test-cases.json`，最后运行：
 
 ```bash
 python3 scripts/validate_cases.py test-cases.json --points test-points.json

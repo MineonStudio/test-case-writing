@@ -54,5 +54,31 @@
       "priority": "P1",
       "platforms": ["Android", "iOS"]
     }
-  ]
+  ],
+  "sweep_audit": {
+    "identity_sync": {
+      "status": "applicable",
+      "point_ids": ["TP-006"]
+    },
+    "data_consistency": {
+      "status": "na",
+      "reason": "本样例仅为单机本地开关，不涉及后台改配置后的前台多入口联动"
+    },
+    "race_and_recovery": {
+      "status": "applicable",
+      "point_ids": ["TP-002", "TP-003"]
+    },
+    "security_abuse": {
+      "status": "na",
+      "reason": "本样例未涉及绕过、越权、篡改或注入"
+    },
+    "observability_stats": {
+      "status": "na",
+      "reason": "本样例材料未要求埋点或统计口径"
+    },
+    "protocol_and_boundary": {
+      "status": "applicable",
+      "point_ids": ["TP-004", "TP-005"]
+    }
+  }
 }

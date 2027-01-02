@@ -388,5 +388,112 @@ class ValidatePointsClosedLoopTests(unittest.TestCase):
         self.assertFalse([item for item in findings if item["level"] == "ERROR"], findings)
 
 
+def validate_points_only(points):
+    findings = []
+    point_ids = VALIDATE.validate_points(copy.deepcopy(points), findings)
+    errors = [item for item in findings if item["level"] == "ERROR"]
+    warnings = [item for item in findings if item["level"] == "WARNING"]
+    return point_ids, findings, errors, warnings
+
+
+class ValidateSweepAuditTests(unittest.TestCase):
+    def test_example_sweep_audit_passes(self):
+        for cases_path, points_path in EXAMPLE_PAIRS:
+            points = load_json(points_path)
+            self.assertIn("sweep_audit", points, points_path)
+            self.assertEqual(set(points["sweep_audit"]), set(VALIDATE.SWEEP_DIMENSIONS), points_path)
+            point_ids, findings, errors, warnings = validate_points_only(points)
+            self.assertIsNotNone(point_ids, points_path)
+            self.assertFalse(errors, findings)
+            self.assertFalse(warnings, findings)
+            check_points_closed_loop(load_json(cases_path), copy.deepcopy(points))
+            proc = run(ROOT / cases_path, points=ROOT / points_path)
+            self.assertEqual(proc.returncode, 0, cases_path + proc.stdout + proc.stderr)
+            payload = json.loads(proc.stdout)
+            self.assertTrue(payload["ok"], payload)
+            self.assertEqual(payload["errors"], 0, payload)
+            self.assertEqual(payload["warnings"], 0, payload)
+
+    def test_missing_sweep_dimension_is_rejected(self):
+        original_cases = load_json("examples/web.json")
+        original_points = load_json("examples/web.points.json")
+        check_points_closed_loop(copy.deepcopy(original_cases), copy.deepcopy(original_points))
+        mutated_points = copy.deepcopy(original_points)
+        del mutated_points["sweep_audit"]["security_abuse"]
+        point_ids, findings, errors, warnings = validate_points_only(mutated_points)
+        self.assertIsNotNone(point_ids)
+        self.assertIn("SWEEP_AUDIT_INCOMPLETE", finding_codes(findings))
+        self.assertTrue(errors)
+        payload = assert_fail(self, write(original_cases), "SWEEP_AUDIT_INCOMPLETE", points=write(mutated_points))
+        self.assertTrue(any(item["code"] == "SWEEP_AUDIT_INCOMPLETE" for item in payload["findings"]), payload)
+
+    def test_applicable_empty_point_ids_is_rejected(self):
+        original_cases = load_json("examples/api.json")
+        original_points = load_json("examples/api.points.json")
+        check_points_closed_loop(copy.deepcopy(original_cases), copy.deepcopy(original_points))
+        mutated_points = copy.deepcopy(original_points)
+        mutated_points["sweep_audit"]["race_and_recovery"]["point_ids"] = []
+        point_ids, findings, errors, warnings = validate_points_only(mutated_points)
+        self.assertIsNotNone(point_ids)
+        self.assertIn("SWEEP_AUDIT_INVALID", finding_codes(findings))
+        self.assertTrue(errors)
+        payload = assert_fail(self, write(original_cases), "SWEEP_AUDIT_INVALID", points=write(mutated_points))
+        self.assertTrue(any(item["code"] == "SWEEP_AUDIT_INVALID" for item in payload["findings"]), payload)
+
+    def test_applicable_missing_point_is_rejected(self):
+        original_cases = load_json("examples/mobile.json")
+        original_points = load_json("examples/mobile.points.json")
+        check_points_closed_loop(copy.deepcopy(original_cases), copy.deepcopy(original_points))
+        mutated_points = copy.deepcopy(original_points)
+        mutated_points["sweep_audit"]["identity_sync"]["point_ids"] = ["TP-404"]
+        point_ids, findings, errors, warnings = validate_points_only(mutated_points)
+        self.assertIsNotNone(point_ids)
+        self.assertIn("SWEEP_POINT_MISSING", finding_codes(findings))
+        self.assertTrue(errors)
+        payload = assert_fail(self, write(original_cases), "SWEEP_POINT_MISSING", points=write(mutated_points))
+        self.assertTrue(any("TP-404" in item["message"] for item in payload["findings"] if item["code"] == "SWEEP_POINT_MISSING"), payload)
+
+    def test_na_missing_or_empty_reason_is_rejected(self):
+        original_cases = load_json("examples/incremental.json")
+        original_points = load_json("examples/incremental.points.json")
+        check_points_closed_loop(copy.deepcopy(original_cases), copy.deepcopy(original_points))
+        for reason in (None, "", "   "):
+            mutated_points = copy.deepcopy(original_points)
+            if reason is None:
+                mutated_points["sweep_audit"]["security_abuse"].pop("reason", None)
+            else:
+                mutated_points["sweep_audit"]["security_abuse"]["reason"] = reason
+            point_ids, findings, errors, warnings = validate_points_only(mutated_points)
+            self.assertIsNotNone(point_ids)
+            self.assertIn("SWEEP_AUDIT_INVALID", finding_codes(findings), reason)
+            self.assertTrue(errors)
+            payload = assert_fail(self, write(original_cases), "SWEEP_AUDIT_INVALID", points=write(mutated_points))
+            self.assertTrue(any(item["code"] == "SWEEP_AUDIT_INVALID" for item in payload["findings"]), payload)
+        mutated_points = copy.deepcopy(original_points)
+        mutated_points["sweep_audit"]["observability_stats"]["reason"] = None
+        point_ids, findings, errors, warnings = validate_points_only(mutated_points)
+        self.assertIn("SWEEP_AUDIT_INVALID", finding_codes(findings))
+        assert_fail(self, write(original_cases), "SWEEP_AUDIT_INVALID", points=write(mutated_points))
+
+    def test_points_without_sweep_audit_remain_compatible(self):
+        original_cases = load_json("examples/web.json")
+        original_points = load_json("examples/web.points.json")
+        check_points_closed_loop(copy.deepcopy(original_cases), copy.deepcopy(original_points))
+        legacy_points = copy.deepcopy(original_points)
+        legacy_points.pop("sweep_audit", None)
+        self.assertNotIn("sweep_audit", legacy_points)
+        point_ids, findings, errors, warnings = validate_points_only(legacy_points)
+        self.assertIsNotNone(point_ids)
+        self.assertFalse(errors, findings)
+        self.assertFalse(warnings, findings)
+        check_points_closed_loop(copy.deepcopy(original_cases), copy.deepcopy(legacy_points))
+        proc = run(write(original_cases), points=write(legacy_points))
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        payload = json.loads(proc.stdout)
+        self.assertTrue(payload["ok"], payload)
+        self.assertEqual(payload["errors"], 0, payload)
+        self.assertEqual(payload["warnings"], 0, payload)
+
+
 if __name__ == "__main__":
     unittest.main()
