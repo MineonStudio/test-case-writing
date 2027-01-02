@@ -10,6 +10,15 @@ from collections import Counter
 from pathlib import Path
 
 PRIORITIES = {"P0", "P1", "P2", "P3"}
+SWEEP_DIMENSIONS = (
+    "identity_sync",
+    "data_consistency",
+    "race_and_recovery",
+    "security_abuse",
+    "observability_stats",
+    "protocol_and_boundary",
+)
+SWEEP_DIMENSION_SET = set(SWEEP_DIMENSIONS)
 VAGUE = ["正常显示", "运行正常", "符合预期", "无异常", "成功即可", "页面正确", "显示正常", "功能正常", "操作成功", "没有异常", "逻辑正确", "数据正常", "体验良好", "响应较快"]
 SECRET_MARKERS = ["password=", "passwd=", "token=", "cookie=", "authorization:", "bearer "]
 
@@ -217,6 +226,45 @@ def validate_optional_string_array(findings, owner, field, value):
     return True
 
 
+def validate_sweep_audit(data, point_ids, findings):
+    """Validate optional top-level sweep_audit. Missing field is backward compatible."""
+    if "sweep_audit" not in data:
+        return
+    audit = data.get("sweep_audit")
+    if not isinstance(audit, dict):
+        add(findings, "ERROR", "SWEEP_AUDIT_INVALID", "sweep_audit must be an object")
+        return
+    illegal = [key for key in audit if key not in SWEEP_DIMENSION_SET]
+    for key in illegal:
+        add(findings, "ERROR", "SWEEP_AUDIT_INVALID", f"sweep_audit has illegal dimension {key}")
+    missing = [name for name in SWEEP_DIMENSIONS if name not in audit]
+    if missing:
+        add(findings, "ERROR", "SWEEP_AUDIT_INCOMPLETE", f"sweep_audit missing dimensions {missing}")
+    known_ids = point_ids if isinstance(point_ids, set) else set()
+    for name in SWEEP_DIMENSIONS:
+        if name not in audit:
+            continue
+        item = audit.get(name)
+        if not isinstance(item, dict):
+            add(findings, "ERROR", "SWEEP_AUDIT_INVALID", f"sweep_audit.{name} must be an object")
+            continue
+        status = item.get("status")
+        if status not in {"applicable", "na"}:
+            add(findings, "ERROR", "SWEEP_AUDIT_INVALID", f"sweep_audit.{name} status must be applicable or na")
+            continue
+        if status == "applicable":
+            refs = item.get("point_ids")
+            if not isinstance(refs, list) or not refs or any(not nonempty_str(pid) for pid in refs):
+                add(findings, "ERROR", "SWEEP_AUDIT_INVALID", f"sweep_audit.{name} point_ids must be a non-empty string array")
+                continue
+            for pid in refs:
+                ref = pid.strip()
+                if ref not in known_ids:
+                    add(findings, "ERROR", "SWEEP_POINT_MISSING", f"sweep_audit.{name} references missing test point {ref}")
+        elif not nonempty_str(item.get("reason")):
+            add(findings, "ERROR", "SWEEP_AUDIT_INVALID", f"sweep_audit.{name} na requires a non-empty reason")
+
+
 def validate_points(data, findings):
     """Validate test-points.json. Return unique point ids, or None if the file is unusable."""
     if data is None:
@@ -263,7 +311,9 @@ def validate_points(data, findings):
     id_counts = Counter(i for i in ids if i)
     if any(count > 1 for count in id_counts.values()):
         add(findings, "ERROR", "DUP_ID", "duplicate test point ids")
-    return {i for i in ids if i}
+    unique_ids = {i for i in ids if i}
+    validate_sweep_audit(data, unique_ids, findings)
+    return unique_ids
 
 
 def validate_point_coverage(cases_data, point_ids, findings):

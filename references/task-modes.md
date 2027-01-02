@@ -2,7 +2,7 @@
 
 用户指定的范围、数量、格式和交付目标优先于默认全量策略。
 
-设计类任务无论需求大小，统一先产出 `test-points.json`，再按测试点 1:1 实例化 `test-cases.json`，并运行 `python3 scripts/validate_cases.py test-cases.json --points test-points.json`。默认交付上述文件与会话简短汇报。用户要求仅会话展示时不写文件。
+设计类任务无论需求大小，统一先按两遍扫描产出 `test-points.json`（正式设计写入 `sweep_audit`），再按测试点 1:1 实例化 `test-cases.json`，并运行 `python3 scripts/validate_cases.py test-cases.json --points test-points.json`。默认交付上述文件与会话简短汇报。用户要求仅会话展示时不写文件。
 
 各模式最小交付：
 
@@ -16,7 +16,7 @@
 
 ## 1. 全量设计
 
-完整 S0–S4。先写原子 `test-points.json`，再 1:1 实例化当前有效用例，输出待澄清和剩余风险。
+完整 S0–S4。先按两遍扫描写原子 `test-points.json` 并完成 `sweep_audit`，再 1:1 实例化当前有效用例，输出待澄清和剩余风险。
 
 ## 2. 增量设计
 

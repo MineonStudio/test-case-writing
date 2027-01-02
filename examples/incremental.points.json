@@ -63,5 +63,31 @@
       "priority": "P0",
       "platforms": ["Web"]
     }
-  ]
+  ],
+  "sweep_audit": {
+    "identity_sync": {
+      "status": "applicable",
+      "point_ids": ["TP-002"]
+    },
+    "data_consistency": {
+      "status": "na",
+      "reason": "本增量样例只验证新运费门槛与会员身份，未涉及后台改配置后的前台多入口联动"
+    },
+    "race_and_recovery": {
+      "status": "na",
+      "reason": "本增量样例未涉及连点防重、筛选竞态或弱网与中断恢复"
+    },
+    "security_abuse": {
+      "status": "na",
+      "reason": "本增量样例未涉及绕过前端、越权、参数篡改或注入"
+    },
+    "observability_stats": {
+      "status": "na",
+      "reason": "本增量样例材料未要求埋点或统计口径"
+    },
+    "protocol_and_boundary": {
+      "status": "applicable",
+      "point_ids": ["TP-001", "TP-003", "TP-004", "TP-005", "TP-006", "TP-007"]
+    }
+  }
 }
