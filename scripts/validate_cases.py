@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -265,6 +266,111 @@ def validate_sweep_audit(data, point_ids, findings):
             add(findings, "ERROR", "SWEEP_AUDIT_INVALID", f"sweep_audit.{name} na requires a non-empty reason")
 
 
+_ERROR_CONTEXT_RE = re.compile(
+    r"(错误码|状态码|响应码|异常码|HTTP|返回|响应|拒绝|拦截|报错|无权|未授权|error|status|\bcode\b)",
+    re.I,
+)
+_HTTP_CODE_RE = re.compile(r"(?<!\d)([45]\d{2})(?!\d)")
+_BIZ5_CODE_RE = re.compile(r"(?<!\d)([45]\d{4})(?!\d)")
+_BIZ4_CODE_RE = re.compile(r"(?<!\d)([45]\d{3})(?!\d)")
+_AMOUNT_AFTER_RE = re.compile(r"^(?:\.\d+|元|块|万|千|%|个|条|次|件|笔)")
+_AMOUNT_BEFORE_RE = re.compile(r"(金额|应付|价格|运费|满|减|上限|下限|数量|端口|port)\s*$", re.I)
+_CLAUSE_SPLIT_RE = re.compile(r"[，,、]")
+_SUCCESS_OUTCOME_RE = re.compile(r"(?<!不)(?:成功|生效|放行|校验通过|提交成功)")
+_FAILURE_OUTCOME_RE = re.compile(r"(?:失败|拦截|拒绝|不生效|报错|无权|未授权)")
+_RUO_ZE_RE = re.compile(r"若.+?则")
+_RUGUO_ZE_RE = re.compile(r"如果.+?则")
+_LEADING_PUNCT_RE = re.compile(r"^[\s，,、:：。；;]+")
+
+
+def _looks_like_amount_or_plain_number(text, start, end):
+    after = text[end:end + 6].lstrip()
+    before = text[max(0, start - 8):start]
+    if _AMOUNT_AFTER_RE.search(after):
+        return True
+    if _AMOUNT_BEFORE_RE.search(before):
+        return True
+    return False
+
+
+def _collect_error_codes(text):
+    """Collect distinct HTTP 4xx/5xx and business error codes with high precision."""
+    codes = set()
+    has_context = bool(_ERROR_CONTEXT_RE.search(text))
+
+    def accept(match, require_context):
+        token = match.group(1)
+        if _looks_like_amount_or_plain_number(text, match.start(1), match.end(1)):
+            return
+        if require_context and not has_context:
+            window = text[max(0, match.start(1) - 10):match.end(1) + 10]
+            if not _ERROR_CONTEXT_RE.search(window):
+                return
+        codes.add(token)
+
+    http_matches = list(_HTTP_CODE_RE.finditer(text))
+    distinct_http = {
+        match.group(1)
+        for match in http_matches
+        if not _looks_like_amount_or_plain_number(text, match.start(1), match.end(1))
+    }
+    # Two different 4xx/5xx tokens in one target are themselves a packing signature.
+    http_requires_context = not (has_context or len(distinct_http) >= 2)
+    for match in http_matches:
+        accept(match, require_context=http_requires_context)
+
+    for match in _BIZ5_CODE_RE.finditer(text):
+        # Explicit 4xxxx/5xxxx pattern; still skip amount-like uses.
+        accept(match, require_context=False)
+
+    for match in _BIZ4_CODE_RE.finditer(text):
+        accept(match, require_context=True)
+    return codes
+
+
+def _has_preceding_clause(text, index):
+    prefix = _LEADING_PUNCT_RE.sub("", text[:index]).strip(" ，,、:：")
+    return bool(prefix)
+
+
+def _detect_dual_branch(text):
+    if "否则" in text or "反之" in text:
+        return "dual-branch switch packed with 否则/反之"
+    ruo_matches = list(_RUO_ZE_RE.finditer(text))
+    ruguo_matches = list(_RUGUO_ZE_RE.finditer(text))
+    branch_matches = ruo_matches + ruguo_matches
+    if len(ruo_matches) >= 2 or len(ruguo_matches) >= 2 or (ruo_matches and ruguo_matches):
+        return "dual-branch switch packed with multiple 若/如果...则 clauses"
+    if branch_matches:
+        first = min(branch_matches, key=lambda item: item.start())
+        if _has_preceding_clause(text, first.start()):
+            return "dual-branch switch packed with a main clause plus 若/如果...则 fallback"
+    clauses = [part.strip() for part in _CLAUSE_SPLIT_RE.split(text) if part.strip()]
+    if len(clauses) >= 2:
+        success_idx = {idx for idx, clause in enumerate(clauses) if _SUCCESS_OUTCOME_RE.search(clause)}
+        failure_idx = {idx for idx, clause in enumerate(clauses) if _FAILURE_OUTCOME_RE.search(clause)}
+        if success_idx and failure_idx and success_idx != failure_idx:
+            return "dual-result packing of success and failure/intercept outcomes"
+    return None
+
+
+def point_multi_target_reasons(target):
+    """Return packing reasons for one test-point target. Empty list means atomic."""
+    if not nonempty_str(target):
+        return []
+    text = target.strip()
+    reasons = []
+    if "；" in text or ";" in text:
+        reasons.append("semicolon-separated multiple targets")
+    dual_branch = _detect_dual_branch(text)
+    if dual_branch:
+        reasons.append(dual_branch)
+    error_codes = sorted(_collect_error_codes(text))
+    if len(error_codes) >= 2:
+        reasons.append("multiple distinct error/status codes: " + ", ".join(error_codes))
+    return reasons
+
+
 def validate_points(data, findings):
     """Validate test-points.json. Return unique point ids, or None if the file is unusable."""
     if data is None:
@@ -299,6 +405,9 @@ def validate_points(data, findings):
         for field in ("module", "requirement_id", "target", "dimension"):
             if not nonempty_str(point.get(field)):
                 add(findings, "ERROR", "MISSING_FIELD", f"{label} empty {field}")
+        if nonempty_str(point.get("target")):
+            for reason in point_multi_target_reasons(point.get("target")):
+                add(findings, "ERROR", "POINT_MULTI_TARGET", f"{label} target packs multiple goals: {reason}")
         priority = point.get("priority")
         if not nonempty_str(priority) or priority.strip() not in PRIORITIES:
             add(findings, "ERROR", "ENUM", f"{label} invalid priority")
