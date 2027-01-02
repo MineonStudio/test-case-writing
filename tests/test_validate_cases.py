@@ -495,5 +495,84 @@ class ValidateSweepAuditTests(unittest.TestCase):
         self.assertEqual(payload["warnings"], 0, payload)
 
 
+class ValidatePointAtomicityTests(unittest.TestCase):
+    def _inject_target(self, points_path, target):
+        original_points = load_json(points_path)
+        mutated_points = copy.deepcopy(original_points)
+        mutated_points["points"][0]["target"] = target
+        return original_points, mutated_points
+
+    def _assert_multi_target_rejected(self, cases_path, points_path, target):
+        original_cases = load_json(cases_path)
+        original_points, mutated_points = self._inject_target(points_path, target)
+        check_points_closed_loop(copy.deepcopy(original_cases), copy.deepcopy(original_points))
+        self.assertTrue(VALIDATE.point_multi_target_reasons(target), target)
+        point_ids, findings, errors, warnings = validate_points_only(mutated_points)
+        self.assertIsNotNone(point_ids)
+        self.assertIn("POINT_MULTI_TARGET", finding_codes(findings), findings)
+        self.assertTrue(errors)
+        payload = assert_fail(self, write(original_cases), "POINT_MULTI_TARGET", points=write(mutated_points))
+        hits = [item for item in payload["findings"] if item["code"] == "POINT_MULTI_TARGET"]
+        self.assertTrue(hits, payload)
+        self.assertTrue(any(mutated_points["points"][0]["id"] in item["message"] for item in hits), payload)
+        return payload
+
+    def _assert_atomic_target_passes(self, cases_path, points_path, target):
+        original_cases = load_json(cases_path)
+        original_points, mutated_points = self._inject_target(points_path, target)
+        check_points_closed_loop(copy.deepcopy(original_cases), copy.deepcopy(original_points))
+        self.assertFalse(VALIDATE.point_multi_target_reasons(target), target)
+        point_ids, findings, errors, warnings = validate_points_only(mutated_points)
+        self.assertIsNotNone(point_ids)
+        self.assertNotIn("POINT_MULTI_TARGET", finding_codes(findings), findings)
+        self.assertFalse(errors, findings)
+        self.assertFalse(warnings, findings)
+        check_points_closed_loop(copy.deepcopy(original_cases), copy.deepcopy(mutated_points))
+        proc = run(write(original_cases), points=write(mutated_points))
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        payload = json.loads(proc.stdout)
+        self.assertTrue(payload["ok"], payload)
+        self.assertEqual(payload["errors"], 0, payload)
+        self.assertEqual(payload["warnings"], 0, payload)
+        self.assertFalse(any(item["code"] == "POINT_MULTI_TARGET" for item in payload["findings"]), payload)
+
+    def test_semicolon_packed_target_is_rejected(self):
+        self._assert_multi_target_rejected(
+            "examples/web.json",
+            "examples/web.points.json",
+            "A 生效；B 拦截",
+        )
+
+    def test_dual_branch_packed_targets_are_rejected(self):
+        for target in (
+            "优先保留原选项，否则回退默认项",
+            "优先保留同周期，若缺失则回退默认周期",
+        ):
+            self._assert_multi_target_rejected(
+                "examples/api.json",
+                "examples/api.points.json",
+                target,
+            )
+
+    def test_multi_error_code_packed_target_is_rejected(self):
+        self._assert_multi_target_rejected(
+            "examples/mobile.json",
+            "examples/mobile.points.json",
+            "提交不可用方式返回 44012、暂不能充值返回 44011",
+        )
+
+    def test_atomic_display_fields_and_amount_boundaries_pass(self):
+        positives = (
+            ("examples/web.json", "examples/web.points.json", "展示默认档、默认周期、实付总价与折合日均价"),
+            ("examples/incremental.json", "examples/incremental.points.json", "数量上限为 9999 时允许提交"),
+            ("examples/web.json", "examples/web.points.json", "数量上限为 10000 时允许提交"),
+            ("examples/incremental.json", "examples/incremental.points.json", "会员优惠后应付 120.00 元时免运费"),
+            ("examples/api.json", "examples/api.points.json", "若用户已过期，重购从到账起算"),
+            ("examples/mobile.json", "examples/mobile.points.json", "已过期会员重新购买时从到账时刻起算"),
+        )
+        for cases_path, points_path, target in positives:
+            self._assert_atomic_target_passes(cases_path, points_path, target)
+
+
 if __name__ == "__main__":
     unittest.main()

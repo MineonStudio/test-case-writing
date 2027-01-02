@@ -14,7 +14,7 @@
 - `id`：如 `TP-001`，文件内唯一
 - `module`
 - `requirement_id`：非空字符串
-- `target`：本测试点唯一主判定目标
+- `target`：本测试点唯一主判定目标，必须是单一主判定句
 - `dimension`：如 `happy_path`、`boundary`、`negative`、`state`、`security`、`analytics`、`compatibility`、`concurrency`、`recovery`
 - `priority`：`P0` / `P1` / `P2` / `P3`
 
@@ -26,6 +26,15 @@
 - `status == "na"`：必须提供非空 `reason`，说明本次需求确实不涉及该横切面。
 
 不提供 `sweep_audit` 时，校验器保持向后兼容，不因此报错。
+
+每条 `TP-*` 的 `target` 只写一个主判定句：
+
+- 禁止用中文分号 `；` 或英文分号 `;` 串联多个目标
+- 禁止在一条内合并正常分支与“否则 / 反之 / 若缺失则回退”等逆分支或兜底分支
+- 禁止在一条内写入两个及以上不同的 HTTP 4xx/5xx 状态码或业务错误码
+- 同一页面或同一响应中的静态同源展示字段可用顿号或逗号并列，单分支前置条件句保持 1 条
+
+阶段 A 产出大量测试点时，按模块分批产出并汇总，确保每条都保持单一判定目标且不压缩。`validate_cases.py --points` 对上述打包写法报 `POINT_MULTI_TARGET`。
 
 原子边界正反判据：
 
